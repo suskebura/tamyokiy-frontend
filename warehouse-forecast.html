@@ -1,0 +1,1517 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Warehouse Forecast | TAMYOKIY</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Inter', sans-serif; background: #050505; color: #fff; }
+        
+        .forecast-page {
+            min-height: 100vh;
+            padding-top: 120px;
+            background: radial-gradient(ellipse at top left, rgba(212,175,55,0.03), transparent 50%),
+                        radial-gradient(ellipse at bottom right, rgba(212,175,55,0.02), transparent 50%),
+                        #050505;
+        }
+        .forecast-container { max-width: 1400px; margin: 0 auto; padding: 0 20px; }
+        
+        .forecast-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        .forecast-header h1 {
+            color: #D4AF37;
+            font-size: 2rem;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        .forecast-header .subtitle {
+            color: #888;
+            font-size: 0.9rem;
+        }
+        .forecast-header .last-update {
+            color: #666;
+            font-size: 0.8rem;
+        }
+        .forecast-header .last-update span {
+            color: #D4AF37;
+        }
+        .header-actions {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        .btn-gold-premium {
+            background: linear-gradient(135deg, #D4AF37, #FFD700);
+            border: none;
+            color: #050505;
+            padding: 10px 22px;
+            border-radius: 40px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 0.85rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .btn-gold-premium:hover { transform: scale(1.05); box-shadow: 0 8px 25px rgba(212,175,55,0.4); }
+        .btn-outline-gold {
+            background: transparent;
+            border: 1px solid rgba(212,175,55,0.4);
+            color: #D4AF37;
+            padding: 10px 22px;
+            border-radius: 40px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 0.85rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .btn-outline-gold:hover { background: rgba(212,175,55,0.1); border-color: #D4AF37; }
+        
+        /* ===== STATS GRID ===== */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        .stat-card {
+            background: rgba(20,20,30,0.6);
+            backdrop-filter: blur(12px);
+            border-radius: 20px;
+            padding: 25px;
+            text-align: center;
+            border: 1px solid rgba(212,175,55,0.15);
+            transition: all 0.3s ease;
+        }
+        .stat-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(212,175,55,0.4);
+        }
+        .stat-card .stat-icon { font-size: 2rem; margin-bottom: 10px; }
+        .stat-card .stat-number {
+            font-size: 2.2rem;
+            font-weight: 800;
+            color: #fff;
+        }
+        .stat-card .stat-label {
+            color: #888;
+            font-size: 0.85rem;
+            margin-top: 5px;
+        }
+        .stat-card .stat-number.gold { color: #D4AF37; }
+        .stat-card .stat-number.green { color: #4caf50; }
+        .stat-card .stat-number.red { color: #ff6b6b; }
+        .stat-card .stat-number.orange { color: #ff9800; }
+        
+        /* ===== ACCURACY CARD ===== */
+        .accuracy-section {
+            margin-bottom: 30px;
+        }
+        .accuracy-card {
+            background: rgba(20,20,30,0.6);
+            backdrop-filter: blur(12px);
+            border-radius: 20px;
+            padding: 25px;
+            border: 1px solid rgba(212,175,55,0.15);
+        }
+        .accuracy-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        .accuracy-header h4 {
+            color: #D4AF37;
+            margin: 0;
+        }
+        .accuracy-badge {
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+        .accuracy-badge.high { background: rgba(76,175,80,0.2); color: #4caf50; }
+        .accuracy-badge.medium { background: rgba(255,165,0,0.2); color: #ffa500; }
+        .accuracy-badge.low { background: rgba(255,107,107,0.2); color: #ff6b6b; }
+
+        .accuracy-meter {
+            width: 100%;
+            height: 8px;
+            background: rgba(255,255,255,0.05);
+            border-radius: 10px;
+            overflow: hidden;
+            margin: 10px 0;
+        }
+        .accuracy-fill {
+            height: 100%;
+            border-radius: 10px;
+            transition: width 1.5s ease;
+            background: linear-gradient(90deg, #ff6b6b, #ffa500, #4caf50);
+        }
+
+        .accuracy-stats {
+            display: flex;
+            justify-content: space-between;
+            color: #888;
+            font-size: 0.85rem;
+        }
+        .accuracy-stats span:first-child {
+            color: #D4AF37;
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
+
+        .accuracy-details {
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 1px solid rgba(255,255,255,0.05);
+        }
+        .accuracy-month {
+            display: flex;
+            justify-content: space-between;
+            padding: 5px 0;
+            font-size: 0.8rem;
+            color: #b0b0b0;
+            border-bottom: 1px solid rgba(255,255,255,0.03);
+        }
+        .accuracy-month .month {
+            color: #e0e0e0;
+        }
+        .accuracy-month .error {
+            font-weight: 600;
+        }
+        .accuracy-month .error.good { color: #4caf50; }
+        .accuracy-month .error.ok { color: #ffa500; }
+        .accuracy-month .error.bad { color: #ff6b6b; }
+        
+        /* ===== ALERT BANNER ===== */
+        .alert-banner {
+            background: rgba(255,107,107,0.1);
+            border: 1px solid rgba(255,107,107,0.3);
+            border-radius: 16px;
+            padding: 20px 25px;
+            margin-bottom: 25px;
+            display: none;
+            animation: slideDown 0.5s ease;
+        }
+        .alert-banner.show { display: flex; align-items: center; gap: 15px; flex-wrap: wrap; }
+        .alert-banner .alert-icon { font-size: 2rem; }
+        .alert-banner .alert-content { flex: 1; }
+        .alert-banner .alert-title { font-weight: 700; color: #ff6b6b; font-size: 1.1rem; }
+        .alert-banner .alert-message { color: #b0b0b0; font-size: 0.9rem; }
+        .alert-banner .alert-close {
+            background: transparent;
+            border: none;
+            color: #888;
+            font-size: 1.2rem;
+            cursor: pointer;
+        }
+        .alert-banner .alert-close:hover { color: #ff6b6b; }
+        @keyframes slideDown {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        /* ===== WAREHOUSE GRID ===== */
+        .warehouse-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+        .warehouse-forecast-card {
+            background: rgba(20,20,30,0.5);
+            backdrop-filter: blur(16px);
+            border-radius: 24px;
+            border: 1px solid rgba(212,175,55,0.1);
+            padding: 25px;
+            transition: all 0.4s ease;
+        }
+        .warehouse-forecast-card:hover {
+            transform: translateY(-8px);
+            border-color: rgba(212,175,55,0.4);
+            box-shadow: 0 20px 60px rgba(212,175,55,0.08);
+        }
+        .warehouse-forecast-card .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 15px;
+        }
+        .warehouse-forecast-card .wh-name {
+            color: #D4AF37;
+            font-size: 1.2rem;
+            font-weight: 700;
+        }
+        .warehouse-forecast-card .wh-code {
+            color: #888;
+            font-size: 0.75rem;
+        }
+        .warehouse-forecast-card .wh-month {
+            color: #666;
+            font-size: 0.7rem;
+            margin-top: 3px;
+        }
+        .warehouse-forecast-card .alert-badge {
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.7rem;
+            font-weight: 600;
+        }
+        .alert-badge-green { background: rgba(76,175,80,0.2); color: #4caf50; }
+        .alert-badge-yellow { background: rgba(255,165,0,0.2); color: #ffa500; }
+        .alert-badge-orange { background: rgba(255,152,0,0.2); color: #ff9800; }
+        .alert-badge-red { background: rgba(255,107,107,0.2); color: #ff6b6b; }
+        
+        .forecast-metrics {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 12px;
+            margin: 15px 0;
+        }
+        .metric-item {
+            background: rgba(255,255,255,0.02);
+            border-radius: 12px;
+            padding: 12px;
+            text-align: center;
+        }
+        .metric-item .metric-value {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: #fff;
+        }
+        .metric-item .metric-value.gold { color: #D4AF37; }
+        .metric-item .metric-value.green { color: #4caf50; }
+        .metric-item .metric-value.red { color: #ff6b6b; }
+        .metric-item .metric-label {
+            color: #888;
+            font-size: 0.7rem;
+            margin-top: 3px;
+        }
+        
+        .capacity-bar {
+            margin: 15px 0;
+        }
+        .capacity-bar .bar-track {
+            width: 100%;
+            height: 8px;
+            background: rgba(255,255,255,0.05);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        .capacity-bar .bar-fill {
+            height: 100%;
+            border-radius: 10px;
+            transition: width 1.5s ease;
+        }
+        .capacity-bar .bar-fill.green { background: linear-gradient(90deg, #4caf50, #8bc34a); }
+        .capacity-bar .bar-fill.yellow { background: linear-gradient(90deg, #ffa500, #ffc107); }
+        .capacity-bar .bar-fill.orange { background: linear-gradient(90deg, #ff9800, #ff5722); }
+        .capacity-bar .bar-fill.red { background: linear-gradient(90deg, #ff6b6b, #ff0000); }
+        .capacity-bar .bar-labels {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.7rem;
+            color: #888;
+            margin-top: 5px;
+        }
+        
+        .trend-indicator {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+        .trend-up { color: #4caf50; }
+        .trend-down { color: #ff6b6b; }
+        .trend-stable { color: #ffa500; }
+        
+        .forecast-factors {
+            margin-top: 12px;
+            padding-top: 12px;
+            border-top: 1px solid rgba(255,255,255,0.05);
+        }
+        .factor-tag {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.7rem;
+            background: rgba(255,255,255,0.04);
+            color: #b0b0b0;
+            margin: 3px 4px 3px 0;
+            border: 1px solid rgba(255,255,255,0.04);
+        }
+        .factor-tag .impact { font-weight: 700; }
+        .factor-tag .impact.positive { color: #4caf50; }
+        .factor-tag .impact.negative { color: #ff6b6b; }
+        
+        .confidence-indicator {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 10px;
+        }
+        .confidence-indicator .conf-bar {
+            flex: 1;
+            height: 4px;
+            background: rgba(255,255,255,0.05);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        .confidence-indicator .conf-bar .fill {
+            height: 100%;
+            border-radius: 10px;
+            transition: width 1.5s ease;
+            background: linear-gradient(90deg, #ff6b6b, #ffa500, #4caf50);
+        }
+        .confidence-indicator .conf-text {
+            color: #888;
+            font-size: 0.75rem;
+            min-width: 45px;
+        }
+        
+        /* ===== CHART SECTION ===== */
+        .chart-section {
+            background: rgba(20,20,30,0.5);
+            backdrop-filter: blur(16px);
+            border-radius: 24px;
+            border: 1px solid rgba(212,175,55,0.1);
+            padding: 25px;
+            margin-top: 30px;
+        }
+        .chart-section .chart-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        .chart-section .chart-header h3 {
+            color: #D4AF37;
+            font-size: 1.1rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .chart-section .chart-header select {
+            padding: 8px 16px;
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(212,175,55,0.2);
+            border-radius: 30px;
+            color: white;
+            font-size: 0.85rem;
+            cursor: pointer;
+            font-family: 'Inter', sans-serif;
+        }
+        .chart-section .chart-header select:focus {
+            outline: none;
+            border-color: #D4AF37;
+        }
+        .chart-section .chart-header select option {
+            background: #1a1a2e;
+            color: white;
+        }
+        .chart-wrapper {
+            height: 300px;
+            position: relative;
+        }
+        .chart-wrapper canvas {
+            width: 100% !important;
+            height: 100% !important;
+        }
+        
+        /* ===== LOADING ===== */
+        .loading {
+            text-align: center;
+            padding: 60px 20px;
+            color: rgba(255,255,255,0.4);
+        }
+        .loading i { font-size: 2.5rem; color: #D4AF37; animation: spin 1s linear infinite; }
+        @keyframes spin { to { transform: rotate(360deg); } }
+        
+        .empty-state {
+            text-align: center;
+            padding: 80px 20px;
+            color: rgba(255,255,255,0.4);
+        }
+        .empty-state i { font-size: 4rem; margin-bottom: 20px; opacity: 0.3; }
+        
+        /* ===== TOAST ===== */
+        #toastContainer {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            z-index: 99999;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            max-width: 400px;
+        }
+        .toast-message {
+            background: #1a1a2e;
+            color: #fff;
+            padding: 14px 20px;
+            border-radius: 12px;
+            border-left: 4px solid #D4AF37;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.4);
+            animation: slideInToast 0.4s ease;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .toast-message.success { border-left-color: #4caf50; }
+        .toast-message.error { border-left-color: #ff6b6b; }
+        .toast-message.warning { border-left-color: #ff9800; }
+        @keyframes slideInToast {
+            from { opacity: 0; transform: translateX(40px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+        @keyframes slideOutToast {
+            from { opacity: 1; transform: translateX(0); }
+            to { opacity: 0; transform: translateX(40px); }
+        }
+        
+        /* ===== AUTO-UPDATE INDICATOR ===== */
+        .auto-update-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(76,175,80,0.15);
+            color: #4caf50;
+            padding: 4px 14px;
+            border-radius: 20px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            border: 1px solid rgba(76,175,80,0.2);
+        }
+        .auto-update-badge .dot {
+            width: 8px;
+            height: 8px;
+            background: #4caf50;
+            border-radius: 50%;
+            display: inline-block;
+            animation: pulseDot 2s infinite;
+        }
+        @keyframes pulseDot {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.5; transform: scale(0.8); }
+        }
+        
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 1024px) {
+            .stats-grid { grid-template-columns: repeat(3, 1fr); }
+        }
+        @media (max-width: 768px) {
+            .stats-grid { grid-template-columns: repeat(2, 1fr); }
+            .warehouse-grid { grid-template-columns: 1fr; }
+            .forecast-header { flex-direction: column; align-items: stretch; }
+            .header-actions { flex-direction: column; }
+            .forecast-metrics { grid-template-columns: 1fr 1fr; }
+            .chart-section .chart-header { flex-direction: column; align-items: stretch; }
+            .chart-wrapper { height: 220px; }
+            .accuracy-header { flex-direction: column; align-items: stretch; gap: 10px; }
+        }
+        @media (max-width: 480px) {
+            .stats-grid { grid-template-columns: 1fr; }
+            .forecast-metrics { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <div class="mouse-glow" id="mouseGlow"></div>
+    <div id="particles"></div>
+
+    <!-- Navigation -->
+    <nav class="clean-nav">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <img src="logo.png" alt="TAMYOKIY Logistics Logo" class="brand-logo-img">
+                <div class="brand-name">
+                    <span class="brand-main">TAMYOKIY</span>
+                    <span class="brand-sub">LOGISTICS INC.</span>
+                </div>
+            </div>
+            <div class="nav-links">
+                <a href="index.html" class="nav-link"><i class="fas fa-home"></i> Home</a>
+                <a href="dashboard.html" class="nav-link"><i class="fas fa-tachometer-alt"></i> Dashboard</a>
+                <a href="warehouse-dashboard.html" class="nav-link"><i class="fas fa-warehouse"></i> Warehouse</a>
+                <a href="warehouse-forecast.html" class="nav-link active"><i class="fas fa-chart-line"></i> Capacity Forecast</a>
+                <a href="admin.html" class="nav-link"><i class="fas fa-crown"></i> Admin</a>
+                <a href="#" id="authNavLink" class="nav-link"><i class="fas fa-sign-in-alt"></i> Login</a>
+                <span id="userNameDisplay" style="display: none;"></span>
+            </div>
+        </div>
+    </nav>
+
+    <section class="forecast-page">
+        <div class="forecast-container">
+            <!-- Header -->
+            <div class="forecast-header">
+                <div>
+                    <h1><i class="fas fa-warehouse"></i> Capacity Forecast</h1>
+                    <div class="subtitle">Predictive capacity & demand forecasting for all warehouses</div>
+                    <div class="last-update">
+                        📅 Last Update: <span id="lastUpdateTime">Loading...</span>
+                        <span class="auto-update-badge" style="margin-left: 12px;">
+                            <span class="dot"></span> Auto-updates monthly
+                        </span>
+                    </div>
+                </div>
+                <div class="header-actions">
+                    <button onclick="generateForecasts()" class="btn-gold-premium">
+                        <i class="fas fa-sync-alt"></i> Generate Forecasts
+                    </button>
+                    <button onclick="refreshData()" class="btn-outline-gold">
+                        <i class="fas fa-redo"></i> Refresh
+                    </button>
+                </div>
+            </div>
+
+            <!-- Alert Banner -->
+            <div id="alertBanner" class="alert-banner">
+                <div class="alert-icon">🚨</div>
+                <div class="alert-content">
+                    <div class="alert-title" id="alertTitle">Capacity Alert!</div>
+                    <div class="alert-message" id="alertMessage">One or more warehouses are approaching capacity limits.</div>
+                </div>
+                <button class="alert-close" onclick="dismissAlert()">✕</button>
+            </div>
+
+            <!-- Stats -->
+            <div class="stats-grid" id="statsGrid">
+                <div class="stat-card">
+                    <div class="stat-icon">🏢</div>
+                    <div class="stat-number" id="totalWarehouses">0</div>
+                    <div class="stat-label">Total Warehouses</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">📦</div>
+                    <div class="stat-number gold" id="totalForecasts">0</div>
+                    <div class="stat-label">Monthly Forecasts</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">🚨</div>
+                    <div class="stat-number red" id="alertCount">0</div>
+                    <div class="stat-label">Active Alerts</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">📊</div>
+                    <div class="stat-number" id="avgConfidence">0%</div>
+                    <div class="stat-label">Avg Confidence</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">📈</div>
+                    <div class="stat-number green" id="forecastedGrowth">0%</div>
+                    <div class="stat-label">Forecasted Growth</div>
+                </div>
+            </div>
+
+            <!-- ===== ACCURACY CARD ===== -->
+            <div class="accuracy-section" id="accuracySection" style="display: none;">
+                <div class="accuracy-card">
+                    <div class="accuracy-header">
+                        <h4>🎯 Forecast Accuracy</h4>
+                        <span class="accuracy-badge" id="accuracyBadge">Calculating...</span>
+                    </div>
+                    <div class="accuracy-meter">
+                        <div class="accuracy-fill" id="accuracyFill" style="width: 0%;"></div>
+                    </div>
+                    <div class="accuracy-stats">
+                        <span id="accuracyRate">0%</span>
+                        <span id="accuracyCount">0/0 months accurate</span>
+                    </div>
+                    <div class="accuracy-details" id="accuracyDetails">
+                        <!-- Will be populated by JS -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Warehouse Forecast Cards -->
+            <div id="forecastContainer">
+                <div class="loading"><i class="fas fa-spinner fa-pulse"></i> Loading forecasts...</div>
+            </div>
+
+            <!-- Chart Section -->
+            <div class="chart-section" id="chartSection" style="display: none;">
+                <div class="chart-header">
+                    <h3><i class="fas fa-chart-bar"></i> Monthly Trend</h3>
+                    <select id="chartWarehouseSelect" onchange="loadTrendChart()">
+                        <option value="">Select Warehouse</option>
+                    </select>
+                </div>
+                <div class="chart-wrapper">
+                    <canvas id="trendChart"></canvas>
+                </div>
+                <div style="margin-top: 15px; display: flex; gap: 20px; flex-wrap: wrap; justify-content: center;">
+                    <span style="color: #888; font-size: 0.75rem;">
+                        <span style="display: inline-block; width: 12px; height: 12px; background: #D4AF37; border-radius: 3px; vertical-align: middle; margin-right: 5px;"></span>
+                        Received
+                    </span>
+                    <span style="color: #888; font-size: 0.75rem;">
+                        <span style="display: inline-block; width: 12px; height: 12px; background: #2196F3; border-radius: 3px; vertical-align: middle; margin-right: 5px;"></span>
+                        Dispatched
+                    </span>
+                    <span style="color: #888; font-size: 0.75rem;">
+                        <span style="display: inline-block; width: 12px; height: 12px; background: #4caf50; border-radius: 3px; vertical-align: middle; margin-right: 5px;"></span>
+                        Delivered
+                    </span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="gold-divider">━━━━━━━━━━━━ ✦ ━━━━━━━━━━━━</div>
+
+    <footer>
+        <div class="footer-slogan">WE MOVE FREIGHT. YOU MOVE FORWARD.</div>
+        <p>TAMYOKIY Logistics Inc. © 2026 | Built on Trust. Powered by Precision. Driven by Excellence.</p>
+        <div class="footer-social">
+            <a href="#" target="_blank"><i class="fab fa-telegram"></i></a>
+            <a href="#" target="_blank"><i class="fab fa-instagram"></i></a>
+            <a href="#" target="_blank"><i class="fab fa-tiktok"></i></a>
+            <a href="#" target="_blank"><i class="fab fa-whatsapp"></i></a>
+            <a href="#" target="_blank"><i class="fab fa-facebook"></i></a>
+        </div>
+    </footer>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init();
+
+        // ============================================================
+        // 📊 WAREHOUSE FORECAST DASHBOARD - AUTO-UPDATING MONTHLY
+        // ============================================================
+
+        const token = localStorage.getItem('token');
+        if (!token) {
+            window.location.href = 'login.html';
+        }
+
+        let allForecasts = [];
+        let trendChart = null;
+        let selectedWarehouseId = null;
+        let autoUpdateInterval = null;
+
+        // ============================================================
+        // API BASE URL
+        // ============================================================
+        const API_BASE = 'http://localhost:5000/api';
+
+        // ============================================================
+        // CHECK IF MONTHLY UPDATE IS NEEDED
+        // ============================================================
+        function checkMonthlyUpdate() {
+            const lastUpdate = localStorage.getItem('warehouseForecastLastUpdate');
+            const now = new Date();
+            const currentMonth = now.getMonth();
+            const currentYear = now.getFullYear();
+            
+            if (!lastUpdate) {
+                // First time - update now
+                console.log('📊 First time loading - generating forecast');
+                generateForecasts();
+                return true;
+            }
+            
+            const lastDate = new Date(lastUpdate);
+            const lastMonth = lastDate.getMonth();
+            const lastYear = lastDate.getFullYear();
+            
+            // Check if it's a new month
+            if (currentYear > lastYear || currentMonth > lastMonth) {
+                console.log(`📊 New month detected! Last: ${lastMonth}/${lastYear}, Current: ${currentMonth}/${currentYear}`);
+                generateForecasts();
+                return true;
+            }
+            
+            console.log('✅ Forecast up to date for this month');
+            return false;
+        }
+
+        // ============================================================
+        // GET MONTH LABEL
+        // ============================================================
+        function getMonthLabel() {
+            const now = new Date();
+            const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+            return `${months[now.getMonth()]} ${now.getFullYear()}`;
+        }
+
+        // ============================================================
+        // LOAD FORECASTS
+        // ============================================================
+        async function loadForecasts() {
+            const container = document.getElementById('forecastContainer');
+            container.innerHTML = `<div class="loading"><i class="fas fa-spinner fa-pulse"></i> Loading forecasts...</div>`;
+
+            try {
+                const res = await fetch(`${API_BASE}/warehouse-forecast/all?month=${getMonthLabel()}`, {
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+                
+                if (!res.ok) {
+                    throw new Error(`HTTP ${res.status}: ${res.statusText}`);
+                }
+                
+                const data = await res.json();
+
+                if (!data.success) {
+                    container.innerHTML = `
+                        <div class="empty-state">
+                            <i class="fas fa-exclamation-triangle" style="color:#ff6b6b;"></i>
+                            <p style="color:#ff6b6b;">${data.message || 'Error loading forecasts'}</p>
+                            <button onclick="generateForecasts()" class="btn-gold-premium" style="margin-top:15px;">
+                                <i class="fas fa-sync-alt"></i> Generate Monthly Forecast
+                            </button>
+                        </div>
+                    `;
+                    return;
+                }
+
+                allForecasts = data.forecasts || [];
+                
+                // Update last update time
+                const now = new Date();
+                document.getElementById('lastUpdateTime').textContent = now.toLocaleString();
+                localStorage.setItem('warehouseForecastLastUpdate', now.toISOString());
+                
+                renderForecasts(allForecasts);
+                updateStats(allForecasts);
+                checkAlerts(allForecasts);
+                populateWarehouseSelect(allForecasts);
+                
+                const chartSection = document.getElementById('chartSection');
+                if (allForecasts.length > 0) {
+                    chartSection.style.display = 'block';
+                    if (allForecasts[0]?.warehouse?._id) {
+                        document.getElementById('chartWarehouseSelect').value = allForecasts[0].warehouse._id;
+                        loadTrendChart();
+                    }
+                } else {
+                    chartSection.style.display = 'none';
+                }
+
+                // ===== LOAD ACCURACY FOR FIRST WAREHOUSE =====
+                if (allForecasts.length > 0 && allForecasts[0]?.warehouse?._id) {
+                    loadAccuracy(allForecasts[0].warehouse._id);
+                }
+
+            } catch (err) {
+                console.error('Error loading forecasts:', err);
+                container.innerHTML = `
+                    <div class="empty-state">
+                        <i class="fas fa-exclamation-triangle" style="color:#ff6b6b;"></i>
+                        <p style="color:#ff6b6b;">Connection error: ${err.message}</p>
+                        <button onclick="loadForecasts()" class="btn-gold-premium" style="margin-top:15px;">Retry</button>
+                    </div>
+                `;
+            }
+        }
+
+        // ============================================================
+        // LOAD ACCURACY DATA
+        // ============================================================
+        async function loadAccuracy(warehouseId) {
+            try {
+                const res = await fetch(`${API_BASE}/warehouse-forecast/accuracy/${warehouseId}`, {
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+                
+                if (!res.ok) {
+                    throw new Error(`HTTP ${res.status}`);
+                }
+                
+                const data = await res.json();
+                
+                if (data.success && data.accuracyData && data.accuracyData.length > 0) {
+                    const section = document.getElementById('accuracySection');
+                    section.style.display = 'block';
+                    
+                    // Update accuracy meter
+                    const rate = data.summary.accuracyRate || 0;
+                    document.getElementById('accuracyFill').style.width = rate + '%';
+                    document.getElementById('accuracyRate').textContent = rate + '%';
+                    document.getElementById('accuracyCount').textContent = 
+                        `${data.summary.accurateCount}/${data.summary.totalCount} months accurate`;
+                    
+                    // Update badge
+                    const badge = document.getElementById('accuracyBadge');
+                    if (rate >= 80) {
+                        badge.textContent = '✅ Excellent';
+                        badge.className = 'accuracy-badge high';
+                    } else if (rate >= 50) {
+                        badge.textContent = '📊 Moderate';
+                        badge.className = 'accuracy-badge medium';
+                    } else {
+                        badge.textContent = '⚠️ Needs Improvement';
+                        badge.className = 'accuracy-badge low';
+                    }
+                    
+                    // Show details
+                    const details = document.getElementById('accuracyDetails');
+                    details.innerHTML = data.accuracyData.slice(0, 6).map(d => {
+                        const errorClass = Math.abs(d.error) < 10 ? 'good' : 
+                                          Math.abs(d.error) < 30 ? 'ok' : 'bad';
+                        return `
+                            <div class="accuracy-month">
+                                <span class="month">${d.month}</span>
+                                <span>Pred: ${d.predicted} | Actual: ${d.actual}</span>
+                                <span class="error ${errorClass}">${d.error > 0 ? '+' : ''}${d.error}%</span>
+                            </div>
+                        `;
+                    }).join('');
+                } else {
+                    document.getElementById('accuracySection').style.display = 'none';
+                }
+            } catch (err) {
+                console.error('Error loading accuracy:', err);
+                document.getElementById('accuracySection').style.display = 'none';
+            }
+        }
+
+        // ============================================================
+        // POPULATE WAREHOUSE SELECT
+        // ============================================================
+        function populateWarehouseSelect(forecasts) {
+            const select = document.getElementById('chartWarehouseSelect');
+            const currentValue = select.value;
+            
+            select.innerHTML = '<option value="">Select Warehouse</option>';
+            
+            forecasts.forEach(item => {
+                if (item.warehouse) {
+                    const option = document.createElement('option');
+                    option.value = item.warehouse._id;
+                    option.textContent = `${item.warehouse.name} (${item.warehouse.code})`;
+                    select.appendChild(option);
+                }
+            });
+            
+            if (currentValue && select.querySelector(`option[value="${currentValue}"]`)) {
+                select.value = currentValue;
+            }
+        }
+
+        // ============================================================
+        // LOAD TREND CHART
+        // ============================================================
+        async function loadTrendChart() {
+            const warehouseId = document.getElementById('chartWarehouseSelect').value;
+            if (!warehouseId) {
+                if (trendChart) {
+                    trendChart.destroy();
+                    trendChart = null;
+                }
+                return;
+            }
+
+            selectedWarehouseId = warehouseId;
+
+            try {
+                const res = await fetch(`${API_BASE}/warehouse-forecast/warehouse/${warehouseId}/trend`, {
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+                
+                if (!res.ok) {
+                    throw new Error(`HTTP ${res.status}`);
+                }
+                
+                const data = await res.json();
+
+                if (!data.success) {
+                    showToast('Error loading trend data', 'error');
+                    return;
+                }
+
+                renderTrendChart(data);
+
+            } catch (err) {
+                console.error('Error loading trend chart:', err);
+                showToast('Error loading trend chart: ' + err.message, 'error');
+            }
+        }
+
+        // ============================================================
+        // RENDER TREND CHART
+        // ============================================================
+        function renderTrendChart(data) {
+            const canvas = document.getElementById('trendChart');
+            if (!canvas) return;
+
+            if (trendChart) {
+                trendChart.destroy();
+                trendChart = null;
+            }
+
+            const ctx = canvas.getContext('2d');
+
+            const historical = data.historicalData || [];
+            const labels = historical.map(d => d.month || d.date || '');
+            const received = historical.map(d => d.received || 0);
+            const dispatched = historical.map(d => d.dispatched || 0);
+            const delivered = historical.map(d => d.delivered || 0);
+
+            if (labels.length === 0 || received.every(v => v === 0)) {
+                showToast('No trend data available for this warehouse', 'warning');
+                return;
+            }
+
+            trendChart = new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: labels,
+                    datasets: [
+                        {
+                            label: '📦 Received',
+                            data: received,
+                            borderColor: '#D4AF37',
+                            backgroundColor: 'rgba(212,175,55,0.1)',
+                            fill: true,
+                            tension: 0.4,
+                            pointRadius: 4,
+                            pointBackgroundColor: '#D4AF37'
+                        },
+                        {
+                            label: '🚚 Dispatched',
+                            data: dispatched,
+                            borderColor: '#2196F3',
+                            backgroundColor: 'rgba(33,150,243,0.1)',
+                            fill: true,
+                            tension: 0.4,
+                            pointRadius: 4,
+                            pointBackgroundColor: '#2196F3'
+                        },
+                        {
+                            label: '✅ Delivered',
+                            data: delivered,
+                            borderColor: '#4caf50',
+                            backgroundColor: 'rgba(76,175,80,0.1)',
+                            fill: true,
+                            tension: 0.4,
+                            pointRadius: 4,
+                            pointBackgroundColor: '#4caf50'
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            labels: {
+                                color: '#e0e0e0',
+                                font: { size: 11 }
+                            }
+                        },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    return context.dataset.label + ': ' + context.parsed.y;
+                                }
+                            }
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            ticks: {
+                                color: '#e0e0e0',
+                                stepSize: 1
+                            },
+                            grid: {
+                                color: 'rgba(255,255,255,0.05)'
+                            }
+                        },
+                        x: {
+                            ticks: {
+                                color: '#e0e0e0',
+                                maxRotation: 45,
+                                font: { size: 10 }
+                            },
+                            grid: {
+                                color: 'rgba(255,255,255,0.05)'
+                            }
+                        }
+                    }
+                }
+            });
+
+            if (data.warehouse) {
+                const utilization = data.warehouse.utilization || 0;
+                const statusColor = utilization >= 90 ? '#ff6b6b' : 
+                                   utilization >= 75 ? '#ff9800' : 
+                                   utilization >= 60 ? '#ffc107' : '#4caf50';
+                
+                document.querySelector('.chart-section .chart-header h3').innerHTML = `
+                    <i class="fas fa-chart-bar"></i> 
+                    ${data.warehouse.name} - Capacity: 
+                    <span style="color: ${statusColor}; font-weight: 700;">${Math.round(utilization)}%</span>
+                    <span style="color: #888; font-size: 0.7rem; font-weight: 400;">
+                        (${data.warehouse.currentInventory || 0}/${data.warehouse.totalCapacity || 100})
+                    </span>
+                `;
+            }
+        }
+
+        // ============================================================
+        // RENDER FORECASTS
+        // ============================================================
+        function renderForecasts(forecasts) {
+            const container = document.getElementById('forecastContainer');
+            const monthLabel = getMonthLabel();
+
+            if (!forecasts || forecasts.length === 0) {
+                container.innerHTML = `
+                    <div class="empty-state">
+                        <i class="fas fa-chart-line"></i>
+                        <p>No forecasts for ${monthLabel}</p>
+                        <p style="font-size:0.85rem; color:#666; margin-top:10px;">Generate monthly forecasts to see predictive analytics</p>
+                        <button onclick="generateForecasts()" class="btn-gold-premium" style="margin-top:15px;">
+                            <i class="fas fa-sync-alt"></i> Generate ${monthLabel} Forecast
+                        </button>
+                    </div>
+                `;
+                return;
+            }
+
+            let html = `<div class="warehouse-grid">`;
+
+            forecasts.forEach((item, index) => {
+                const f = item.latestForecast;
+                const w = item.warehouse;
+
+                if (!f) {
+                    html += `
+                        <div class="warehouse-forecast-card">
+                            <div class="card-header">
+                                <div>
+                                    <div class="wh-name">${w?.name || 'Unknown'}</div>
+                                    <div class="wh-code">${w?.code || 'N/A'}</div>
+                                    <div class="wh-month">📅 ${monthLabel}</div>
+                                </div>
+                                <span class="alert-badge alert-badge-yellow">⏳ No Data</span>
+                            </div>
+                            <p style="color:#888; text-align:center; padding:20px;">No forecast data for this month</p>
+                            <button onclick="generateSingleForecast('${w?._id}')" class="btn-gold-premium" style="width:100%; justify-content:center; padding:8px; font-size:0.8rem;">
+                                <i class="fas fa-sync-alt"></i> Generate Forecast
+                            </button>
+                        </div>
+                    `;
+                    return;
+                }
+
+                const alertClass = {
+                    'green': 'alert-badge-green',
+                    'yellow': 'alert-badge-yellow',
+                    'orange': 'alert-badge-orange',
+                    'red': 'alert-badge-red'
+                }[f.alertLevel] || 'alert-badge-green';
+
+                const alertLabel = {
+                    'green': '✅ Healthy',
+                    'yellow': '⚠️ Moderate',
+                    'orange': '⚡ High',
+                    'red': '🚨 Critical'
+                }[f.alertLevel] || '✅ Healthy';
+
+                const barColor = {
+                    'green': 'green',
+                    'yellow': 'yellow',
+                    'orange': 'orange',
+                    'red': 'red'
+                }[f.alertLevel] || 'green';
+
+                const utilization = f.predictedStorage || 0;
+                const capacity = w?.capacity?.total || 100;
+                const usedPercent = capacity > 0 ? Math.min(100, (utilization / capacity) * 100) : 0;
+
+                const trendIcon = f.trendDirection === 'up' ? '📈' : 
+                                 f.trendDirection === 'down' ? '📉' : '➡️';
+                const trendClass = f.trendDirection === 'up' ? 'trend-up' : 
+                                  f.trendDirection === 'down' ? 'trend-down' : 'trend-stable';
+
+                html += `
+                    <div class="warehouse-forecast-card" data-aos="fade-up" data-aos-delay="${index * 50}">
+                        <div class="card-header">
+                            <div>
+                                <div class="wh-name">${w?.name || 'Unknown'}</div>
+                                <div class="wh-code">${w?.code || 'N/A'}</div>
+                                <div class="wh-month">📅 ${monthLabel}</div>
+                            </div>
+                            <span class="alert-badge ${alertClass}">${alertLabel}</span>
+                        </div>
+
+                        <div class="forecast-metrics">
+                            <div class="metric-item">
+                                <div class="metric-value gold">${f.predictedIncoming || 0}</div>
+                                <div class="metric-label">📦 Incoming</div>
+                            </div>
+                            <div class="metric-item">
+                                <div class="metric-value">${f.predictedOutgoing || 0}</div>
+                                <div class="metric-label">🚚 Outgoing</div>
+                            </div>
+                            <div class="metric-item">
+                                <div class="metric-value ${usedPercent > 75 ? 'red' : usedPercent > 50 ? 'gold' : 'green'}">
+                                    ${Math.round(usedPercent)}%
+                                </div>
+                                <div class="metric-label">📊 Capacity</div>
+                            </div>
+                        </div>
+
+                        <div class="capacity-bar">
+                            <div class="bar-track">
+                                <div class="bar-fill ${barColor}" style="width: ${usedPercent}%;"></div>
+                            </div>
+                            <div class="bar-labels">
+                                <span>${Math.round(utilization)} used</span>
+                                <span>${Math.round(capacity - utilization)} available</span>
+                            </div>
+                        </div>
+
+                        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
+                            <div>
+                                <span class="trend-indicator ${trendClass}">
+                                    ${trendIcon} ${f.trendPercentage > 0 ? '+' : ''}${f.trendPercentage}%
+                                </span>
+                                <span style="color:#888; font-size:0.75rem; margin-left:10px;">
+                                    🎯 ${Math.round(f.confidence || 70)}% confidence
+                                </span>
+                            </div>
+                            <div class="confidence-indicator">
+                                <div class="conf-bar">
+                                    <div class="fill" style="width: ${f.confidence || 70}%;"></div>
+                                </div>
+                                <span class="conf-text">${Math.round(f.confidence || 70)}%</span>
+                            </div>
+                        </div>
+
+                        ${f.factors && f.factors.length > 0 ? `
+                            <div class="forecast-factors">
+                                ${f.factors.map(factor => `
+                                    <span class="factor-tag">
+                                        ${factor.name}
+                                        <span class="impact ${factor.impact >= 0 ? 'positive' : 'negative'}">
+                                            ${factor.impact >= 0 ? '+' : ''}${factor.impact}%
+                                        </span>
+                                    </span>
+                                `).join('')}
+                            </div>
+                        ` : ''}
+
+                        <div style="margin-top: 12px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;">
+                            <span style="font-size: 0.7rem; color: #666;">
+                                📅 ${new Date(f.generatedAt || f.forecastDate).toLocaleString()}
+                            </span>
+                            <button onclick="generateSingleForecast('${w?._id}')" class="btn-outline-gold" style="padding:4px 12px; font-size:0.65rem;">
+                                <i class="fas fa-sync-alt"></i> Update
+                            </button>
+                        </div>
+                    </div>
+                `;
+            });
+
+            html += `</div>`;
+            container.innerHTML = html;
+        }
+
+        // ============================================================
+        // GENERATE SINGLE FORECAST
+        // ============================================================
+        async function generateSingleForecast(warehouseId) {
+            if (!warehouseId) return;
+
+            try {
+                showToast('🔄 Generating monthly forecast...', 'info');
+                
+                const res = await fetch(`${API_BASE}/warehouse-forecast/warehouse/${warehouseId}/generate`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${token}`
+                    },
+                    body: JSON.stringify({ period: 'monthly' })
+                });
+                
+                if (!res.ok) {
+                    throw new Error(`HTTP ${res.status}`);
+                }
+                
+                const data = await res.json();
+
+                if (data.success) {
+                    showToast(`✅ ${data.message}`, 'success');
+                    loadForecasts();
+                } else {
+                    showToast('❌ ' + data.message, 'error');
+                }
+            } catch (err) {
+                console.error('Generate single forecast error:', err);
+                showToast('❌ Connection error: ' + err.message, 'error');
+            }
+        }
+
+        // ============================================================
+        // UPDATE STATS
+        // ============================================================
+        function updateStats(forecasts) {
+            const total = forecasts.length;
+            let alerts = 0;
+            let totalConfidence = 0;
+            let confCount = 0;
+            let totalGrowth = 0;
+            let growthCount = 0;
+
+            forecasts.forEach(item => {
+                const f = item.latestForecast;
+                if (f) {
+                    if (f.alertLevel === 'red' || f.alertLevel === 'orange') alerts++;
+                    if (f.confidence) {
+                        totalConfidence += f.confidence;
+                        confCount++;
+                    }
+                    if (f.trendPercentage) {
+                        totalGrowth += f.trendPercentage;
+                        growthCount++;
+                    }
+                }
+            });
+
+            document.getElementById('totalWarehouses').textContent = total;
+            document.getElementById('totalForecasts').textContent = total;
+            document.getElementById('alertCount').textContent = alerts;
+            document.getElementById('avgConfidence').textContent = confCount > 0 ? Math.round(totalConfidence / confCount) + '%' : '0%';
+            document.getElementById('forecastedGrowth').textContent = growthCount > 0 ? 
+                (totalGrowth / growthCount > 0 ? '+' : '') + Math.round(totalGrowth / growthCount) + '%' : '0%';
+        }
+
+        // ============================================================
+        // CHECK ALERTS
+        // ============================================================
+        function checkAlerts(forecasts) {
+            const banner = document.getElementById('alertBanner');
+            const title = document.getElementById('alertTitle');
+            const message = document.getElementById('alertMessage');
+
+            let redAlerts = [];
+            let orangeAlerts = [];
+
+            forecasts.forEach(item => {
+                const f = item.latestForecast;
+                const w = item.warehouse;
+                if (f && f.alertLevel === 'red') {
+                    redAlerts.push(w?.name || 'Unknown');
+                } else if (f && f.alertLevel === 'orange') {
+                    orangeAlerts.push(w?.name || 'Unknown');
+                }
+            });
+
+            if (redAlerts.length > 0) {
+                banner.className = 'alert-banner show';
+                title.textContent = `🚨 CRITICAL: ${redAlerts.length} warehouse(s) at capacity!`;
+                message.textContent = `${redAlerts.join(', ')} ${redAlerts.length > 1 ? 'are' : 'is'} at critical capacity. Immediate action required!`;
+            } else if (orangeAlerts.length > 0) {
+                banner.className = 'alert-banner show';
+                title.textContent = `⚡ Warning: ${orangeAlerts.length} warehouse(s) approaching capacity`;
+                message.textContent = `${orangeAlerts.join(', ')} ${orangeAlerts.length > 1 ? 'are' : 'is'} approaching capacity limits. Consider re-routing.`;
+            } else {
+                banner.className = 'alert-banner';
+            }
+        }
+
+        function dismissAlert() {
+            document.getElementById('alertBanner').className = 'alert-banner';
+        }
+
+        // ============================================================
+        // GENERATE FORECASTS (Monthly)
+        // ============================================================
+        async function generateForecasts() {
+            const btn = document.querySelector('[onclick="generateForecasts()"]');
+            const originalText = btn.innerHTML;
+            btn.innerHTML = '<i class="fas fa-spinner fa-pulse"></i> Generating monthly forecasts...';
+            btn.disabled = true;
+
+            try {
+                const res = await fetch(`${API_BASE}/warehouse-forecast/generate`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${token}`
+                    },
+                    body: JSON.stringify({ period: 'monthly' })
+                });
+                
+                if (!res.ok) {
+                    throw new Error(`HTTP ${res.status}`);
+                }
+                
+                const data = await res.json();
+
+                if (data.success) {
+                    // Save last update time
+                    const now = new Date();
+                    localStorage.setItem('warehouseForecastLastUpdate', now.toISOString());
+                    
+                    showToast(`✅ ${data.message || 'Monthly forecasts generated!'}`, 'success');
+                    loadForecasts();
+                } else {
+                    showToast('❌ ' + data.message, 'error');
+                }
+            } catch (err) {
+                console.error('Generate forecast error:', err);
+                showToast('❌ Connection error: ' + err.message, 'error');
+            } finally {
+                btn.innerHTML = originalText;
+                btn.disabled = false;
+            }
+        }
+
+        // ============================================================
+        // REFRESH
+        // ============================================================
+        function refreshData() {
+            loadForecasts();
+            showToast('🔄 Data refreshed', 'info');
+        }
+
+        // ============================================================
+        // TOAST SYSTEM
+        // ============================================================
+        function showToast(message, type = 'info') {
+            const existing = document.querySelectorAll('.toast-message');
+            existing.forEach(t => t.remove());
+
+            const toast = document.createElement('div');
+            toast.className = `toast-message ${type}`;
+            
+            const icons = { 
+                success: '✅', 
+                error: '❌', 
+                info: 'ℹ️', 
+                warning: '⚠️' 
+            };
+            
+            toast.innerHTML = `
+                <span style="font-size: 1.1rem;">${icons[type] || 'ℹ️'}</span>
+                <span>${message}</span>
+            `;
+            
+            document.body.appendChild(toast);
+
+            setTimeout(() => {
+                toast.style.animation = 'slideOutToast 0.4s ease forwards';
+                setTimeout(() => {
+                    if (toast.parentNode) {
+                        toast.remove();
+                    }
+                }, 400);
+            }, 3000);
+        }
+
+        // ============================================================
+        // UPDATE NAVIGATION
+        // ============================================================
+        const user = JSON.parse(localStorage.getItem('user') || '{}');
+        if (user.name) {
+            const authLink = document.getElementById('authNavLink');
+            if (authLink) {
+                authLink.innerHTML = '<i class="fas fa-sign-out-alt"></i> Logout';
+                authLink.href = '#';
+                authLink.onclick = function(e) {
+                    e.preventDefault();
+                    localStorage.removeItem('token');
+                    localStorage.removeItem('user');
+                    window.location.href = 'index.html';
+                };
+            }
+            const userNameSpan = document.getElementById('userNameDisplay');
+            if (userNameSpan) {
+                userNameSpan.style.display = 'inline-flex';
+                userNameSpan.style.alignItems = 'center';
+                userNameSpan.style.gap = '8px';
+                userNameSpan.style.background = 'rgba(212, 175, 55, 0.15)';
+                userNameSpan.style.padding = '5px 12px 5px 8px';
+                userNameSpan.style.borderRadius = '40px';
+                userNameSpan.innerHTML = `<i class="fas fa-user-circle" style="font-size: 1.2rem;"></i> ${user.name}`;
+            }
+        }
+
+        // ============================================================
+        // AUTO-UPDATE CHECKER (Runs every hour, but only updates monthly)
+        // ============================================================
+        function autoUpdateChecker() {
+            const lastUpdate = localStorage.getItem('warehouseForecastLastUpdate');
+            if (!lastUpdate) {
+                generateForecasts();
+                return;
+            }
+            
+            const lastDate = new Date(lastUpdate);
+            const now = new Date();
+            
+            // Check if it's a new month
+            if (now.getMonth() !== lastDate.getMonth() || now.getFullYear() !== lastDate.getFullYear()) {
+                console.log('📊 New month detected by auto-updater!');
+                generateForecasts();
+            }
+        }
+
+        // ============================================================
+        // MOUSE GLOW EFFECT
+        // ============================================================
+        const mouseGlow = document.getElementById('mouseGlow');
+        if (mouseGlow) {
+            document.addEventListener('mousemove', (e) => {
+                mouseGlow.style.left = e.clientX + 'px';
+                mouseGlow.style.top = e.clientY + 'px';
+            });
+        }
+
+        // ============================================================
+        // INIT
+        // ============================================================
+        console.log('📊 Warehouse Forecast Dashboard loaded!');
+        console.log('   🔄 Auto-checks for new month every hour');
+        console.log('   📅 Stores forecasts with month tracking');
+        console.log('   🎯 Accuracy tracking enabled');
+        console.log('   🏢 Powered by TAMYOKIY Logistics');
+
+        // Check if monthly update is needed
+        checkMonthlyUpdate();
+        
+        // Load forecasts
+        loadForecasts();
+
+        // Auto-check every hour for new month
+        setInterval(autoUpdateChecker, 60 * 60 * 1000);
+
+        // Also refresh when tab becomes visible
+        document.addEventListener('visibilitychange', function() {
+            if (!document.hidden) {
+                // Check for monthly update when tab becomes visible
+                checkMonthlyUpdate();
+                loadForecasts();
+            }
+        });
+    </script>
+</body>
+</html>

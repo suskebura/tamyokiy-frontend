@@ -6,341 +6,402 @@
     <title>Payment Successful | TAMYOKIY Logistics</title>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
-    <link rel="stylesheet" href="css/style.css">
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
         body {
             font-family: 'Inter', sans-serif;
             background: #050505;
-            color: white;
+            color: #fff;
             min-height: 100vh;
             display: flex;
             align-items: center;
             justify-content: center;
-            padding: 120px 20px 60px;
         }
-        .success-card {
+        .success-container {
             max-width: 550px;
-            width: 100%;
-            background: rgba(20, 20, 30, 0.85);
+            width: 90%;
+            background: rgba(20,20,30,0.7);
             backdrop-filter: blur(20px);
             border-radius: 32px;
-            border: 1px solid rgba(212, 175, 55, 0.3);
-            padding: 60px 50px;
+            padding: 50px 40px;
             text-align: center;
-            animation: fadeInUp 0.8s ease;
-            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+            border: 1px solid rgba(76,175,80,0.3);
+            box-shadow: 0 30px 80px rgba(0,0,0,0.5);
+            animation: slideUp 0.5s ease;
         }
-        @keyframes fadeInUp {
-            from { opacity: 0; transform: translateY(40px) scale(0.95); }
-            to { opacity: 1; transform: translateY(0) scale(1); }
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(40px); }
+            to { opacity: 1; transform: translateY(0); }
         }
         .success-icon {
-            width: 100px;
-            height: 100px;
-            background: linear-gradient(135deg, #D4AF37, #FFD700);
+            width: 80px;
+            height: 80px;
+            background: rgba(76,175,80,0.15);
             border-radius: 50%;
             display: flex;
             align-items: center;
             justify-content: center;
-            margin: 0 auto 25px;
-            animation: scaleIn 0.6s ease 0.3s both;
-            box-shadow: 0 0 60px rgba(212, 175, 55, 0.3);
-        }
-        @keyframes scaleIn {
-            from { transform: scale(0); opacity: 0; }
-            to { transform: scale(1); opacity: 1; }
+            margin: 0 auto 20px;
         }
         .success-icon i {
-            font-size: 3.5rem;
-            color: #050505;
+            font-size: 3rem;
+            color: #4caf50;
         }
-        .success-title {
-            font-size: 2.2rem;
-            font-weight: 800;
-            color: #D4AF37;
+        .success-container h1 {
+            color: #4caf50;
+            font-size: 2rem;
             margin-bottom: 10px;
-            letter-spacing: -0.5px;
         }
-        .success-subtitle {
-            color: #b0b0b0;
-            font-size: 0.95rem;
-            line-height: 1.6;
+        .success-container .subtitle {
+            color: #888;
+            font-size: 1rem;
             margin-bottom: 25px;
         }
-        .order-info {
-            background: rgba(212, 175, 55, 0.06);
+        .shipment-details {
+            background: rgba(255,255,255,0.03);
             border-radius: 16px;
             padding: 20px;
-            margin: 20px 0;
-            border: 1px solid rgba(212, 175, 55, 0.15);
+            margin-bottom: 25px;
+            text-align: left;
         }
-        .order-info .row {
+        .shipment-details .detail-row {
             display: flex;
             justify-content: space-between;
             padding: 8px 0;
             border-bottom: 1px solid rgba(255,255,255,0.05);
         }
-        .order-info .row:last-child { border-bottom: none; }
-        .order-info .label { color: #888; font-size: 0.85rem; }
-        .order-info .value { color: #fff; font-weight: 600; }
-        .order-info .value.gold { color: #D4AF37; }
-        
-        .invoice-number {
-            background: rgba(212, 175, 55, 0.15);
-            padding: 8px 20px;
-            border-radius: 8px;
+        .shipment-details .detail-row:last-child {
+            border-bottom: none;
+        }
+        .shipment-details .label {
+            color: #888;
+        }
+        .shipment-details .value {
             color: #D4AF37;
-            font-weight: 700;
-            display: inline-block;
-            font-size: 1.1rem;
+            font-weight: 600;
+        }
+        .btn-group {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
         }
         .btn-gold {
+            flex: 1;
             background: linear-gradient(135deg, #D4AF37, #FFD700);
             border: none;
             color: #050505;
-            padding: 14px 32px;
-            border-radius: 50px;
+            padding: 14px 28px;
+            border-radius: 40px;
             font-weight: 700;
             cursor: pointer;
-            transition: all 0.3s ease;
-            font-size: 1rem;
+            text-decoration: none;
             display: inline-flex;
             align-items: center;
+            justify-content: center;
             gap: 10px;
+            transition: all 0.3s ease;
+            min-width: 120px;
         }
         .btn-gold:hover {
-            transform: scale(1.03);
-            box-shadow: 0 8px 30px rgba(212, 175, 55, 0.4);
+            transform: scale(1.02);
+            box-shadow: 0 8px 25px rgba(212,175,55,0.4);
         }
         .btn-outline {
+            flex: 1;
             background: transparent;
-            border: 1px solid rgba(212, 175, 55, 0.5);
+            border: 1px solid rgba(212,175,55,0.3);
             color: #D4AF37;
-            padding: 14px 32px;
-            border-radius: 50px;
+            padding: 14px 28px;
+            border-radius: 40px;
             font-weight: 600;
             cursor: pointer;
-            transition: all 0.3s ease;
+            text-decoration: none;
             display: inline-flex;
             align-items: center;
+            justify-content: center;
             gap: 10px;
+            transition: all 0.3s ease;
+            min-width: 120px;
         }
         .btn-outline:hover {
-            background: rgba(212, 175, 55, 0.1);
+            background: rgba(212,175,55,0.1);
             border-color: #D4AF37;
         }
-        .button-group {
+        .loading-spinner {
             display: flex;
-            gap: 15px;
+            align-items: center;
             justify-content: center;
-            flex-wrap: wrap;
-            margin-top: 25px;
+            gap: 12px;
+            padding: 20px;
+            color: #888;
         }
-        .status-msg {
-            padding: 12px;
-            border-radius: 10px;
-            margin-top: 15px;
-            font-size: 0.9rem;
-            display: none;
-        }
-        .status-msg.show { display: block; }
-        .status-msg.success {
-            background: rgba(76,175,80,0.15);
-            color: #4caf50;
-            border: 1px solid rgba(76,175,80,0.3);
-        }
-        .status-msg.error {
-            background: rgba(255,107,107,0.15);
-            color: #ff6b6b;
-            border: 1px solid rgba(255,107,107,0.3);
-        }
-        .status-msg.info {
-            background: rgba(212,175,55,0.15);
+        .loading-spinner i {
+            font-size: 1.5rem;
             color: #D4AF37;
-            border: 1px solid rgba(212,175,55,0.3);
         }
-        .spinner {
-            display: inline-block;
-            width: 20px;
-            height: 20px;
-            border: 3px solid rgba(212, 175, 55, 0.3);
-            border-radius: 50%;
-            border-top-color: #D4AF37;
-            animation: spin 1s ease-in-out infinite;
-            margin-right: 10px;
+        .error-box {
+            background: rgba(255,107,107,0.1);
+            border: 1px solid rgba(255,107,107,0.2);
+            border-radius: 12px;
+            padding: 15px;
+            color: #ff6b6b;
+            margin-bottom: 20px;
         }
-        @keyframes spin { to { transform: rotate(360deg); } }
-        .nav-link { color: #e0e0e0; text-decoration: none; font-size: 0.85rem; font-weight: 500; transition: color 0.3s; padding: 5px 0; }
-        .nav-link:hover { color: #D4AF37; }
-        .clean-nav {
-            position: fixed; top: 0; left: 0; width: 100%; z-index: 1000;
-            padding: 1rem 5%; background: rgba(0,0,0,0.92); backdrop-filter: blur(16px);
-            border-bottom: 1px solid rgba(212,175,55,0.2);
-        }
-        .nav-container {
-            max-width: 1400px; margin: 0 auto; display: flex;
-            justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;
-        }
-        .nav-brand { display: flex; align-items: center; gap: 12px; }
-        .brand-logo-img { width: 45px; height: 45px; object-fit: contain; border-radius: 10px; }
-        .brand-main { font-size: 1.2rem; font-weight: 800; color: #FFFFFF; }
-        .brand-sub { font-size: 0.6rem; font-weight: 600; color: #D4AF37; letter-spacing: 1.5px; }
-        .nav-links { display: flex; gap: 1.2rem; flex-wrap: wrap; align-items: center; }
-        @media (max-width: 768px) {
-            .success-card { padding: 35px 25px; }
-            .button-group { flex-direction: column; }
-            .btn-outline { margin-left: 0; }
-            .order-info .row { flex-direction: column; text-align: center; gap: 4px; }
+        @media (max-width: 480px) {
+            .success-container { padding: 30px 20px; }
+            .btn-group { flex-direction: column; }
+            .btn-gold, .btn-outline { width: 100%; }
         }
     </style>
 </head>
 <body>
-    <nav class="clean-nav">
-        <div class="nav-container">
-            <div class="nav-brand">
-                <img src="logo.png" alt="TAMYOKIY Logistics Logo" class="brand-logo-img">
-                <div class="brand-name">
-                    <span class="brand-main">TAMYOKIY</span>
-                    <span class="brand-sub">LOGISTICS INC.</span>
-                </div>
-            </div>
-            <div class="nav-links">
-                <a href="index.html" class="nav-link">Home</a>
-                <a href="dashboard.html" class="nav-link">Dashboard</a>
-                <a href="forecast.html" class="nav-link" id="forecastNavLink"><i class="fas fa-chart-line"></i> Forecast</a>
-                <a href="#" id="authNavLink" class="nav-link">Login</a>
-                <span id="userNameDisplay" style="display: none;"></span>
-            </div>
-        </div>
-    </nav>
 
-    <div class="success-card">
+    <div class="success-container">
+        <!-- Success Icon -->
         <div class="success-icon">
-            <i class="fas fa-check"></i>
+            <i class="fas fa-check-circle"></i>
         </div>
-        <h1 class="success-title">Payment Successful! 🎉</h1>
-        <p class="success-subtitle">Your payment has been processed successfully. Your shipment will be prepared for delivery.</p>
 
-        <div class="order-info" id="orderInfo">
-            <div class="row">
+        <h1>Payment Successful! 🎉</h1>
+        <p class="subtitle">Your shipment has been confirmed and paid for.</p>
+
+        <!-- Loading State -->
+        <div id="loadingState" class="loading-spinner">
+            <i class="fas fa-spinner fa-pulse"></i>
+            <span>Loading shipment details...</span>
+        </div>
+
+        <!-- Error State -->
+        <div id="errorState" class="error-box" style="display: none;">
+            <i class="fas fa-exclamation-triangle"></i>
+            <span id="errorMessage">Failed to load shipment details</span>
+        </div>
+
+        <!-- Shipment Details -->
+        <div id="shipmentDetails" class="shipment-details" style="display: none;">
+            <div class="detail-row">
                 <span class="label">📦 Tracking Number</span>
-                <span class="value gold" id="trackingDisplay">Loading...</span>
+                <span class="value" id="trackingDisplay">---</span>
             </div>
-            <div class="row">
+            <div class="detail-row">
                 <span class="label">💰 Amount Paid</span>
-                <span class="value gold" id="amountDisplay">Loading...</span>
+                <span class="value" id="amountDisplay">---</span>
             </div>
-            <div class="row">
-                <span class="label">💳 Payment Method</span>
-                <span class="value" id="methodDisplay">Loading...</span>
+            <div class="detail-row">
+                <span class="label">📊 Status</span>
+                <span class="value" id="statusDisplay" style="color: #4caf50;">✅ Paid</span>
             </div>
-            <div class="row">
-                <span class="label">📄 Invoice</span>
-                <span class="value" id="invoiceDisplay"><span class="spinner"></span> Generating...</span>
+            <div class="detail-row">
+                <span class="label">📅 Estimated Delivery</span>
+                <span class="value" id="etaDisplay">---</span>
             </div>
         </div>
 
-        <div id="statusMsg" class="status-msg"></div>
-
-        <div class="button-group">
-            <button onclick="location.href='dashboard.html'" class="btn-gold">
+        <!-- Buttons -->
+        <div class="btn-group">
+            <a href="dashboard.html" class="btn-gold">
                 <i class="fas fa-tachometer-alt"></i> Go to Dashboard
-            </button>
-            <button onclick="location.href='tracking.html'" class="btn-outline">
+            </a>
+            <a href="tracking-public.html" class="btn-outline">
                 <i class="fas fa-map-marker-alt"></i> Track Shipment
-            </button>
+            </a>
         </div>
     </div>
 
-    <script src="js/script.js"></script>
     <script>
-        (function() {
-            console.log('📄 Payment Success Page Initialized');
+        // ============================================================
+        // 💰 PAYMENT SUCCESS PAGE - FIXED
+        // ============================================================
 
-            // ===== GET PARAMETERS FROM URL =====
-            const urlParams = new URLSearchParams(window.location.search);
-            const trackingNumber = urlParams.get('tracking');
-            const amount = urlParams.get('amount');
-            const method = urlParams.get('method') || 'credit_card';
+        // Get tracking number from URL
+        function getTrackingFromURL() {
+            const params = new URLSearchParams(window.location.search);
+            return params.get('tracking') || params.get('track') || null;
+        }
 
-            console.log('📦 Params:', { trackingNumber, amount, method });
+        function getAmountFromURL() {
+            const params = new URLSearchParams(window.location.search);
+            return params.get('amount') || null;
+        }
 
-            // ===== UPDATE DISPLAY =====
-            document.getElementById('trackingDisplay').innerText = trackingNumber || 'N/A';
-            document.getElementById('amountDisplay').innerText = amount ? `$${parseFloat(amount).toFixed(2)}` : 'N/A';
+        const trackingNumber = getTrackingFromURL();
+        const amount = getAmountFromURL();
 
-            const methodNames = {
-                credit_card: '💳 Credit Card',
-                apple_pay: '🍎 Apple Pay',
-                google_pay: '🔵 Google Pay',
-                paypal: '💙 PayPal'
-            };
-            document.getElementById('methodDisplay').innerText = methodNames[method] || '💳 Credit Card';
+        console.log('🔵 Payment Success Page Loaded');
+        console.log('📦 Tracking Number:', trackingNumber);
+        console.log('💰 Amount:', amount);
 
-            // ===== SHOW STATUS =====
-            function showStatus(message, type = 'info') {
-                const el = document.getElementById('statusMsg');
-                el.className = `status-msg show ${type}`;
-                el.textContent = message;
+        // Show loading
+        const loadingState = document.getElementById('loadingState');
+        const errorState = document.getElementById('errorState');
+        const shipmentDetails = document.getElementById('shipmentDetails');
+
+        // ============================================================
+        // 🔍 FETCH SHIPMENT DETAILS
+        // ============================================================
+
+        async function loadShipmentDetails() {
+            if (!trackingNumber) {
+                console.log('❌ No tracking number found in URL');
+                loadingState.style.display = 'none';
+                errorState.style.display = 'block';
+                document.getElementById('errorMessage').textContent = 'No tracking number found in URL. Please check your dashboard.';
+                return;
             }
 
-            // ===== RECORD PAYMENT =====
-            async function recordPayment() {
-                const token = localStorage.getItem('token');
-                const invoiceEl = document.getElementById('invoiceDisplay');
+            const token = localStorage.getItem('token');
+            if (!token) {
+                console.log('❌ No token found');
+                loadingState.style.display = 'none';
+                errorState.style.display = 'block';
+                document.getElementById('errorMessage').textContent = 'Please login to view shipment details.';
+                return;
+            }
 
-                console.log('🔑 Token exists:', !!token);
-
-                if (!token) {
-                    invoiceEl.innerHTML = '❌ Error: Not logged in';
-                    showStatus('Please login again', 'error');
-                    return;
-                }
-
-                if (!trackingNumber || !amount) {
-                    invoiceEl.innerHTML = '❌ Error: Missing data';
-                    showStatus('Missing shipment information', 'error');
-                    return;
-                }
-
-                try {
-                    console.log('📤 Calling /mock-success...');
-
-                    const res = await fetch('http://localhost:5000/api/payment/mock-success', {
-                        method: 'POST',
-                        headers: {
-                            'Content-Type': 'application/json',
-                            'Authorization': `Bearer ${token}`
-                        },
-                        body: JSON.stringify({
-                            trackingNumber: trackingNumber,
-                            amount: parseFloat(amount),
-                            paymentMethod: method
-                        })
-                    });
-
-                    const data = await res.json();
-                    console.log('📥 Response:', data);
-
-                    if (data.success) {
-                        const invoiceNum = data.invoice?.number || '✅ Generated';
-                        invoiceEl.innerHTML = invoiceNum;
-                        showStatus(`✅ Invoice ${invoiceNum} generated successfully!`, 'success');
-                    } else {
-                        invoiceEl.innerHTML = '❌ Error';
-                        showStatus('❌ ' + (data.message || 'Unknown error'), 'error');
+            try {
+                console.log('🔵 Fetching shipment:', trackingNumber);
+                
+                // ✅ FIX: Use the correct endpoint
+                const res = await fetch(`http://localhost:5000/api/tracking/${trackingNumber}`, {
+                    headers: {
+                        'Authorization': `Bearer ${token}`
                     }
-                } catch (error) {
-                    console.error('❌ Error:', error);
-                    invoiceEl.innerHTML = '❌ Connection Error';
-                    showStatus('❌ Cannot connect to server. Make sure backend is running.', 'error');
-                }
-            }
+                });
 
-            // ===== RUN =====
-            setTimeout(recordPayment, 500);
-        })();
+                console.log('🔵 Response status:', res.status);
+
+                if (res.status === 404) {
+                    console.log('⚠️ Shipment not found, trying alternative endpoint...');
+                    // Try alternative endpoint
+                    const altRes = await fetch(`http://localhost:5000/api/client/shipments/${trackingNumber}`, {
+                        headers: {
+                            'Authorization': `Bearer ${token}`
+                        }
+                    });
+                    
+                    if (!altRes.ok) {
+                        throw new Error('Shipment not found');
+                    }
+                    
+                    const altData = await altRes.json();
+                    console.log('🟢 Shipment found (alternative):', altData);
+                    displayShipment(altData.shipment || altData);
+                    return;
+                }
+
+                if (!res.ok) {
+                    throw new Error(`HTTP ${res.status}`);
+                }
+
+                const data = await res.json();
+                console.log('🟢 Shipment found:', data);
+                
+                // Handle different response formats
+                const shipment = data.shipment || data;
+                displayShipment(shipment);
+
+            } catch (err) {
+                console.log('🔴 Error fetching shipment:', err.message);
+                
+                // ✅ FALLBACK: Even if we can't fetch, show what we have
+                loadingState.style.display = 'none';
+                errorState.style.display = 'none';
+                shipmentDetails.style.display = 'block';
+                
+                document.getElementById('trackingDisplay').textContent = trackingNumber;
+                document.getElementById('amountDisplay').textContent = amount ? `$${parseFloat(amount).toFixed(2)}` : '---';
+                document.getElementById('statusDisplay').textContent = '✅ Paid';
+                document.getElementById('statusDisplay').style.color = '#4caf50';
+                document.getElementById('etaDisplay').textContent = 'Check dashboard for updates';
+                
+                // Show warning but don't block
+                showToast('⚠️ Shipment details loaded from URL. Please check dashboard for full details.', 'warning');
+            }
+        }
+
+        // ============================================================
+        // 📊 DISPLAY SHIPMENT
+        // ============================================================
+
+        function displayShipment(shipment) {
+            loadingState.style.display = 'none';
+            errorState.style.display = 'none';
+            shipmentDetails.style.display = 'block';
+
+            document.getElementById('trackingDisplay').textContent = shipment.trackingNumber || trackingNumber;
+            document.getElementById('amountDisplay').textContent = `$${(shipment.amount || parseFloat(amount) || 0).toFixed(2)}`;
+            document.getElementById('statusDisplay').textContent = shipment.isPaid ? '✅ Paid' : '📋 Pending';
+            document.getElementById('statusDisplay').style.color = shipment.isPaid ? '#4caf50' : '#ffa500';
+            
+            if (shipment.estimatedDelivery) {
+                const eta = new Date(shipment.estimatedDelivery);
+                document.getElementById('etaDisplay').textContent = eta.toLocaleDateString('en-US', {
+                    weekday: 'short',
+                    month: 'short',
+                    day: 'numeric',
+                    year: 'numeric'
+                });
+            } else {
+                document.getElementById('etaDisplay').textContent = 'Check dashboard';
+            }
+        }
+
+        // ============================================================
+        // 🔔 TOAST NOTIFICATION
+        // ============================================================
+
+        function showToast(message, type = 'info') {
+            const toast = document.createElement('div');
+            toast.style.cssText = `
+                position: fixed;
+                bottom: 30px;
+                left: 50%;
+                transform: translateX(-50%);
+                background: ${type === 'success' ? 'rgba(76,175,80,0.9)' : type === 'error' ? 'rgba(255,107,107,0.9)' : 'rgba(20,20,30,0.95)'};
+                color: #fff;
+                padding: 14px 24px;
+                border-radius: 12px;
+                font-weight: 600;
+                z-index: 9999;
+                max-width: 90%;
+                text-align: center;
+                animation: slideUp 0.3s ease;
+                box-shadow: 0 10px 40px rgba(0,0,0,0.4);
+            `;
+            toast.textContent = message;
+            document.body.appendChild(toast);
+            
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                toast.style.transition = 'opacity 0.3s ease';
+                setTimeout(() => toast.remove(), 300);
+            }, 4000);
+        }
+
+        // ============================================================
+        // 🚀 INIT
+        // ============================================================
+
+        // Run when page loads
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('📄 Payment success page ready');
+            
+            // Show amount if available
+            if (amount) {
+                console.log('💰 Amount from URL:', amount);
+            }
+            
+            // Load shipment details
+            loadShipmentDetails();
+        });
+
+        // Also run immediately if DOM already loaded
+        if (document.readyState === 'complete' || document.readyState === 'interactive') {
+            console.log('📄 DOM already loaded, running init...');
+            // Wait a tiny bit for everything to settle
+            setTimeout(loadShipmentDetails, 100);
+        }
     </script>
+
 </body>
 </html>

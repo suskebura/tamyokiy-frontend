@@ -8,7 +8,11 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
     <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
     <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <script src="https://cdn.jsdelivr.net/npm/sortablejs@1.15.0/Sortable.min.js"></script>
+    
     <style>
+        /* ===== ALL YOUR EXISTING STYLES - KEEP THEM ===== */
         * { margin: 0; padding: 0; box-sizing: border-box; }
         body { font-family: 'Inter', sans-serif; background: #050505; color: #fff; }
         .route-create-page { min-height: 100vh; padding-top: 120px; background: #050505; }
@@ -20,6 +24,7 @@
             flex-wrap: wrap;
             gap: 20px;
             margin-bottom: 30px;
+            padding: 0 20px;
         }
         .page-header h1 {
             color: #D4AF37;
@@ -28,7 +33,6 @@
             align-items: center;
             gap: 15px;
         }
-
         .admin-badge {
             background: linear-gradient(135deg, #D4AF37, #FFD700);
             color: #050505;
@@ -39,136 +43,334 @@
             margin-left: 10px;
         }
 
-        .form-container {
-            max-width: 900px;
+        .create-route-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            max-width: 1400px;
             margin: 0 auto;
-            background: rgba(20,20,30,0.5);
+        }
+
+        .form-container {
+            background: rgba(20, 20, 30, 0.7);
             backdrop-filter: blur(16px);
             border-radius: 24px;
-            border: 1px solid rgba(212,175,55,0.15);
-            padding: 40px;
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            padding: 30px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+            max-height: 85vh;
+            overflow-y: auto;
+        }
+        .form-container::-webkit-scrollbar { width: 4px; }
+        .form-container::-webkit-scrollbar-thumb { background: #D4AF37; border-radius: 10px; }
+
+        .map-container {
+            background: rgba(20, 20, 30, 0.7);
+            backdrop-filter: blur(16px);
+            border-radius: 24px;
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            padding: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+            position: sticky;
+            top: 140px;
+            height: calc(85vh);
+        }
+        .map-container h3 {
+            color: #D4AF37;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1rem;
+        }
+        #routeMap {
+            width: 100%;
+            height: calc(100% - 50px);
+            border-radius: 16px;
+            border: 1px solid rgba(212, 175, 55, 0.1);
+            background: #0a0a0a;
         }
 
         .form-group {
-            margin-bottom: 20px;
+            margin-bottom: 18px;
         }
         .form-group label {
             display: block;
             color: #D4AF37;
             font-weight: 600;
-            margin-bottom: 8px;
+            margin-bottom: 6px;
             font-size: 0.9rem;
         }
         .form-group input, .form-group textarea, .form-group select {
             width: 100%;
             padding: 12px 16px;
-            background: rgba(255,255,255,0.05);
-            border: 1px solid rgba(212,175,55,0.2);
+            background: rgba(255, 255, 255, 0.08);
+            border: 2px solid rgba(212, 175, 55, 0.25);
             border-radius: 12px;
-            color: white;
+            color: #ffffff;
             font-size: 0.95rem;
             transition: all 0.3s ease;
+            font-family: 'Inter', sans-serif;
+        }
+        .form-group input::placeholder, .form-group textarea::placeholder {
+            color: rgba(255, 255, 255, 0.4);
         }
         .form-group input:focus, .form-group textarea:focus, .form-group select:focus {
             outline: none;
             border-color: #D4AF37;
-            background: rgba(212,175,55,0.05);
+            background: rgba(212, 175, 55, 0.1);
+            box-shadow: 0 0 30px rgba(212, 175, 55, 0.05);
         }
         .form-group textarea {
             resize: vertical;
-            min-height: 60px;
+            min-height: 50px;
+        }
+        .form-group select {
+            cursor: pointer;
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23D4AF37' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 18px center;
+            padding-right: 40px;
         }
         .form-group select option {
             background: #1a1a2e;
+            color: #ffffff;
+            padding: 10px;
+        }
+
+        .vehicle-counter {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            background: rgba(255, 255, 255, 0.03);
+            padding: 12px 16px;
+            border-radius: 12px;
+            border: 1px solid rgba(212, 175, 55, 0.1);
+        }
+        .vehicle-counter .count {
+            font-size: 2rem;
+            font-weight: 800;
+            color: #D4AF37;
+            min-width: 50px;
+            text-align: center;
+        }
+        .vehicle-counter .btn-vehicle {
+            padding: 8px 16px;
+            min-width: 40px;
+            font-size: 1.2rem;
+            border-radius: 30px;
+            background: transparent;
+            border: 2px solid rgba(212, 175, 55, 0.3);
+            color: #D4AF37;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .vehicle-counter .btn-vehicle:hover {
+            background: rgba(212, 175, 55, 0.1);
+            border-color: #D4AF37;
+            transform: scale(1.05);
+        }
+        .vehicle-counter .btn-vehicle:disabled {
+            opacity: 0.3;
+            cursor: not-allowed;
+        }
+        .vehicle-counter .label {
+            color: #888;
+            font-size: 0.9rem;
+            margin-left: 10px;
+        }
+        .vehicle-counter .max-badge {
+            color: #555;
+            font-size: 0.75rem;
+            margin-left: auto;
+            background: rgba(255, 255, 255, 0.03);
+            padding: 4px 12px;
+            border-radius: 20px;
+        }
+        .vehicle-hint {
+            color: #666;
+            font-size: 0.75rem;
+            margin-top: 6px;
         }
 
         .stops-section {
-            margin: 30px 0;
+            margin: 20px 0;
             padding: 20px;
-            background: rgba(255,255,255,0.02);
+            background: rgba(255, 255, 255, 0.03);
             border-radius: 16px;
-            border: 1px solid rgba(212,175,55,0.08);
+            border: 1px solid rgba(212, 175, 55, 0.12);
         }
-        .stops-section h3 {
-            color: #D4AF37;
+        .stops-section .stops-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
             margin-bottom: 15px;
+        }
+        .stops-section .stops-header h3 {
+            color: #D4AF37;
+            margin: 0;
+            font-size: 1.1rem;
             display: flex;
             align-items: center;
             gap: 10px;
         }
+        .stops-section .stops-header .stop-count {
+            color: #888;
+            font-size: 0.85rem;
+        }
+        .stops-section .stops-header .stop-count span {
+            color: #D4AF37;
+            font-weight: 700;
+        }
 
         .stop-item {
-            background: rgba(20,20,30,0.4);
-            border-radius: 14px;
-            padding: 20px;
-            margin-bottom: 15px;
-            border: 1px solid rgba(212,175,55,0.08);
+            background: rgba(20, 20, 30, 0.6);
+            border-radius: 12px;
+            padding: 16px;
+            margin-bottom: 12px;
+            border: 1px solid rgba(212, 175, 55, 0.15);
             transition: all 0.3s ease;
             position: relative;
+            cursor: grab;
         }
         .stop-item:hover {
-            border-color: rgba(212,175,55,0.3);
+            border-color: rgba(212, 175, 55, 0.4);
+            box-shadow: 0 4px 20px rgba(212, 175, 55, 0.05);
+        }
+        .stop-item:active {
+            cursor: grabbing;
+        }
+        .stop-item.sortable-chosen {
+            border-color: #D4AF37;
+            box-shadow: 0 8px 30px rgba(212, 175, 55, 0.2);
+            transform: scale(1.02);
+        }
+        .stop-item.sortable-ghost {
+            opacity: 0.4;
+            border-style: dashed;
+        }
+        .stop-item .drag-handle {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            color: #666;
+            cursor: grab;
+            font-size: 0.9rem;
+            padding: 4px 6px;
+            border-radius: 4px;
+            transition: all 0.3s ease;
+        }
+        .stop-item .drag-handle:hover {
+            color: #D4AF37;
+            background: rgba(212, 175, 55, 0.1);
         }
         .stop-item .stop-number {
             color: #D4AF37;
             font-weight: 700;
             font-size: 0.8rem;
             margin-bottom: 10px;
+            margin-left: 28px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
         }
+        .stop-item .stop-number .stop-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            display: inline-block;
+        }
+        .stop-item .stop-number .stop-dot.pickup { background: #4caf50; }
+        .stop-item .stop-number .stop-dot.delivery { background: #2196F3; }
         .stop-item .stop-row {
             display: flex;
-            gap: 15px;
+            gap: 10px;
             flex-wrap: wrap;
+            margin-left: 28px;
         }
         .stop-item .stop-row > div {
             flex: 1;
-            min-width: 150px;
+            min-width: 120px;
         }
         .stop-item .stop-row select, .stop-item .stop-row input {
             width: 100%;
-            padding: 10px 14px;
-            background: rgba(255,255,255,0.04);
-            border: 1px solid rgba(212,175,55,0.15);
-            border-radius: 10px;
-            color: white;
+            padding: 8px 12px;
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            border-radius: 8px;
+            color: #ffffff;
             font-size: 0.85rem;
+            transition: all 0.3s ease;
         }
         .stop-item .stop-row select:focus, .stop-item .stop-row input:focus {
             outline: none;
             border-color: #D4AF37;
+            background: rgba(212, 175, 55, 0.08);
+        }
+        .stop-item .stop-row select option {
+            background: #1a1a2e;
+            color: #ffffff;
         }
         .stop-item .remove-stop {
             position: absolute;
-            top: 12px;
-            right: 12px;
-            background: transparent;
+            top: 10px;
+            right: 10px;
+            background: rgba(255, 107, 107, 0.1);
             border: none;
             color: #ff6b6b;
             cursor: pointer;
-            font-size: 1.2rem;
+            font-size: 1rem;
             padding: 4px 8px;
             border-radius: 50%;
             transition: all 0.3s ease;
         }
         .stop-item .remove-stop:hover {
-            background: rgba(255,107,107,0.1);
+            background: rgba(255, 107, 107, 0.25);
+            transform: scale(1.1);
         }
 
         .btn-add-stop {
             background: transparent;
-            border: 2px dashed rgba(212,175,55,0.3);
+            border: 2px dashed rgba(212, 175, 55, 0.3);
             color: #D4AF37;
             padding: 12px;
             border-radius: 12px;
             cursor: pointer;
             width: 100%;
-            font-size: 0.9rem;
+            font-size: 0.95rem;
             transition: all 0.3s ease;
             margin-top: 10px;
         }
         .btn-add-stop:hover {
             border-color: #D4AF37;
-            background: rgba(212,175,55,0.05);
+            background: rgba(212, 175, 55, 0.08);
+        }
+
+        .btn-optimize {
+            background: linear-gradient(135deg, #9c27b0, #7b1fa2);
+            border: none;
+            color: #ffffff;
+            padding: 10px 24px;
+            border-radius: 40px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 0.9rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .btn-optimize:hover {
+            transform: scale(1.03);
+            box-shadow: 0 8px 30px rgba(156, 39, 176, 0.4);
+        }
+        .btn-optimize:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
         }
 
         .btn-gold-premium {
@@ -180,57 +382,196 @@
             font-weight: 700;
             cursor: pointer;
             transition: all 0.3s ease;
-            font-size: 1rem;
+            font-size: 0.95rem;
             display: inline-flex;
             align-items: center;
             gap: 10px;
         }
-        .btn-gold-premium:hover { transform: scale(1.02); box-shadow: 0 8px 25px rgba(212,175,55,0.4); }
+        .btn-gold-premium:hover { transform: scale(1.03); box-shadow: 0 8px 30px rgba(212, 175, 55, 0.4); }
         .btn-outline-gold {
             background: transparent;
-            border: 1px solid rgba(212,175,55,0.4);
+            border: 2px solid rgba(212, 175, 55, 0.4);
             color: #D4AF37;
             padding: 12px 28px;
             border-radius: 40px;
             font-weight: 600;
             cursor: pointer;
             transition: all 0.3s ease;
-            font-size: 1rem;
+            font-size: 0.95rem;
             display: inline-flex;
             align-items: center;
             gap: 10px;
         }
-        .btn-outline-gold:hover { background: rgba(212,175,55,0.1); border-color: #D4AF37; }
+        .btn-outline-gold:hover { background: rgba(212, 175, 55, 0.1); border-color: #D4AF37; }
+
+        .optimization-stats {
+            display: none;
+            background: rgba(156, 39, 176, 0.12);
+            border: 1px solid rgba(156, 39, 176, 0.3);
+            border-radius: 12px;
+            padding: 14px 18px;
+            margin-top: 12px;
+            animation: fadeSlideUp 0.4s ease;
+        }
+        .optimization-stats.show { display: block; }
+        @keyframes fadeSlideUp {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .optimization-stats .stat-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 4px 0;
+            color: #e0e0e0;
+            font-size: 0.85rem;
+            border-bottom: 1px solid rgba(255,255,255,0.04);
+        }
+        .optimization-stats .stat-row:last-child { border-bottom: none; }
+        .optimization-stats .stat-row .label { color: #aaa; }
+        .optimization-stats .stat-row .value { color: #fff; font-weight: 600; }
+        .optimization-stats .stat-row .value.green { color: #4caf50; }
+        .optimization-stats .stat-row .value.gold { color: #D4AF37; }
+        .optimization-stats .stat-row .value.purple { color: #ce93d8; }
+
+        #routeSummaryCard {
+            display: none;
+            margin-top: 20px;
+            padding: 20px;
+            background: rgba(20, 20, 30, 0.5);
+            backdrop-filter: blur(16px);
+            border-radius: 16px;
+            border: 1px solid rgba(212, 175, 55, 0.2);
+        }
+        #routeSummaryCard .summary-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        #routeSummaryCard .summary-grid .stat-box {
+            background: rgba(255, 255, 255, 0.03);
+            padding: 15px;
+            border-radius: 12px;
+            text-align: center;
+        }
+        #routeSummaryCard .summary-grid .stat-box .number {
+            color: #D4AF37;
+            font-size: 1.5rem;
+            font-weight: 800;
+        }
+        #routeSummaryCard .summary-grid .stat-box .label {
+            color: #888;
+            font-size: 0.75rem;
+        }
+        #routeSummaryCard .vehicle-breakdown {
+            margin-top: 10px;
+        }
+        #routeSummaryCard .vehicle-breakdown .vehicle-item {
+            background: rgba(255, 255, 255, 0.02);
+            border-radius: 12px;
+            padding: 15px;
+            margin-bottom: 10px;
+            border-left: 4px solid #D4AF37;
+        }
+        #routeSummaryCard .vehicle-breakdown .vehicle-item .stops-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 8px;
+        }
+        #routeSummaryCard .vehicle-breakdown .vehicle-item .stops-list span {
+            background: rgba(255, 255, 255, 0.04);
+            padding: 2px 10px;
+            border-radius: 12px;
+            font-size: 0.7rem;
+            color: #b0b0b0;
+        }
+
+        .auto-optimize-toggle {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 12px;
+            padding: 10px 14px;
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 10px;
+            border: 1px solid rgba(212, 175, 55, 0.08);
+        }
+        .auto-optimize-toggle label {
+            color: #b0b0b0;
+            font-size: 0.85rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .auto-optimize-toggle input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+            accent-color: #D4AF37;
+            cursor: pointer;
+        }
 
         .form-actions {
             display: flex;
-            gap: 15px;
-            margin-top: 30px;
+            gap: 12px;
+            margin-top: 20px;
             flex-wrap: wrap;
         }
 
         .empty-state {
             text-align: center;
-            padding: 40px 20px;
-            color: rgba(255,255,255,0.4);
+            padding: 30px 20px;
+            color: rgba(255, 255, 255, 0.4);
         }
         .empty-state i {
-            font-size: 3rem;
-            margin-bottom: 15px;
+            font-size: 2.5rem;
+            margin-bottom: 10px;
             opacity: 0.3;
             color: #D4AF37;
         }
+        .empty-state p { color: #888; font-size: 0.9rem; }
 
+        .toast-message {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            padding: 14px 24px;
+            border-radius: 12px;
+            font-weight: 600;
+            z-index: 99999;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.5);
+            animation: slideIn 0.3s ease;
+            max-width: 400px;
+        }
+        .toast-success { background: linear-gradient(135deg, #1a1a2e, #2a2a3e); border-left: 4px solid #4caf50; color: #fff; }
+        .toast-error { background: linear-gradient(135deg, #1a1a2e, #2a2a3e); border-left: 4px solid #ff6b6b; color: #fff; }
+        .toast-info { background: linear-gradient(135deg, #1a1a2e, #2a2a3e); border-left: 4px solid #D4AF37; color: #fff; }
+        @keyframes slideIn { from { opacity: 0; transform: translateX(40px); } to { opacity: 1; transform: translateX(0); } }
+        @keyframes slideOut { from { opacity: 1; transform: translateX(0); } to { opacity: 0; transform: translateX(40px); } }
+
+        @media (max-width: 1024px) {
+            .create-route-grid { grid-template-columns: 1fr; }
+            .map-container { position: relative; top: 0; height: 400px; }
+            #routeMap { height: calc(100% - 40px); }
+            .form-container { max-height: none; overflow-y: visible; }
+        }
         @media (max-width: 768px) {
-            .form-container { padding: 20px; }
+            .form-container { padding: 16px; margin: 0 10px; }
             .stop-item .stop-row { flex-direction: column; }
             .form-actions { flex-direction: column; }
             .form-actions button { width: 100%; justify-content: center; }
+            .page-header h1 { font-size: 1.3rem; }
+            .map-container { height: 300px; padding: 12px; }
+            .create-route-grid { gap: 15px; }
+            #routeSummaryCard .summary-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+        @media (max-width: 480px) {
+            #routeSummaryCard .summary-grid { grid-template-columns: 1fr; }
         }
     </style>
 </head>
 <body>
-    <!-- ===== 🔐 ADMIN ONLY ACCESS CHECK ===== -->
     <script>
     (function() {
         const token = localStorage.getItem('token');
@@ -298,76 +639,422 @@
                 </button>
             </div>
 
-            <div class="form-container">
-                <form id="routeForm">
-                    <!-- Route Name -->
-                    <div class="form-group">
-                        <label>Route Name <span style="color:#ff6b6b;">*</span></label>
-                        <input type="text" id="routeName" placeholder="e.g., Morning Downtown Delivery" required>
-                    </div>
+            <div class="create-route-grid">
+                <!-- LEFT: FORM -->
+                <div class="form-container">
+                    <form id="routeForm">
+                        <div class="form-group">
+                            <label>📌 Route Name <span style="color:#ff6b6b;">*</span></label>
+                            <input type="text" id="routeName" placeholder="e.g., Morning Downtown Delivery" required>
+                        </div>
 
-                    <!-- Description -->
-                    <div class="form-group">
-                        <label>Description</label>
-                        <textarea id="routeDescription" placeholder="Describe this route..."></textarea>
-                    </div>
+                        <div class="form-group">
+                            <label>📝 Description</label>
+                            <textarea id="routeDescription" placeholder="Describe this route..."></textarea>
+                        </div>
 
-                    <!-- Stops Section -->
-                    <div class="stops-section">
-                        <h3><i class="fas fa-map-pin"></i> Stops</h3>
-                        <div id="stopsContainer">
-                            <div class="empty-state" id="emptyStops">
-                                <i class="fas fa-plus-circle"></i>
-                                <p>No stops added yet. Click "Add Stop" below.</p>
+                        <div class="stops-section">
+                            <div class="stops-header">
+                                <h3><i class="fas fa-map-pin"></i> Stops</h3>
+                                <span class="stop-count">Total: <span id="stopCountDisplay">0</span></span>
+                            </div>
+                            
+                            <div class="auto-optimize-toggle">
+                                <label>
+                                    <input type="checkbox" id="autoOptimize" checked>
+                                    🤖 Auto-optimize when stops change
+                                </label>
+                            </div>
+                            
+                            <div id="stopsContainer">
+                                <div class="empty-state" id="emptyStops">
+                                    <i class="fas fa-plus-circle"></i>
+                                    <p>No stops added yet. Click "Add Stop" below.</p>
+                                </div>
+                            </div>
+                            
+                            <div id="optimizationStats" class="optimization-stats">
+                                <div class="stat-row">
+                                    <span class="label">📏 Original Distance</span>
+                                    <span class="value" id="optOriginalDistance">0 km</span>
+                                </div>
+                                <div class="stat-row">
+                                    <span class="label">✅ Optimized Distance</span>
+                                    <span class="value green" id="optOptimizedDistance">0 km</span>
+                                </div>
+                                <div class="stat-row">
+                                    <span class="label">💰 Savings</span>
+                                    <span class="value gold" id="optSavings">0 km</span>
+                                </div>
+                                <div class="stat-row">
+                                    <span class="label">📊 Savings Percentage</span>
+                                    <span class="value purple" id="optSavingsPercent">0%</span>
+                                </div>
+                                <div class="stat-row">
+                                    <span class="label">⏱️ Time Saved</span>
+                                    <span class="value green" id="optTimeSaved">0 min</span>
+                                </div>
+                            </div>
+                            
+                            <div style="display: flex; gap: 10px; margin-top: 10px; flex-wrap: wrap;">
+                                <button type="button" class="btn-add-stop" onclick="window.addStop()" style="flex:1;">
+                                    <i class="fas fa-plus"></i> Add Stop
+                                </button>
+                                <button type="button" id="optimizeBtn" onclick="window.optimizeRoute()" class="btn-optimize">
+                                    <i class="fas fa-route"></i> 🧠 Optimize
+                                </button>
                             </div>
                         </div>
-                        <button type="button" class="btn-add-stop" onclick="addStop()">
-                            <i class="fas fa-plus"></i> Add Stop
-                        </button>
-                    </div>
 
-                    <!-- Driver Assignment -->
-                    <div class="form-group">
-                        <label>🚚 Assign Driver (Optional)</label>
-                        <select id="driverSelect">
-                            <option value="">-- Select Driver --</option>
-                        </select>
-                    </div>
+                        <div class="form-group">
+                            <label>🚛 Number of Vehicles</label>
+                            <div class="vehicle-counter">
+                                <button type="button" onclick="changeVehicles(-1)" class="btn-vehicle" id="vehicleMinusBtn">
+                                    <i class="fas fa-minus"></i>
+                                </button>
+                                <span class="count" id="vehicleCountDisplay">1</span>
+                                <button type="button" onclick="changeVehicles(1)" class="btn-vehicle" id="vehiclePlusBtn">
+                                    <i class="fas fa-plus"></i>
+                                </button>
+                                <span class="label">vehicle<span id="vehiclePlural">s</span></span>
+                                <span class="max-badge">Max 8</span>
+                            </div>
+                            <div class="vehicle-hint">
+                                <i class="fas fa-info-circle"></i> 
+                                More vehicles = faster delivery, split stops across multiple drivers
+                            </div>
+                        </div>
 
-                    <!-- Form Actions -->
-                    <div class="form-actions">
-                        <button type="submit" class="btn-gold-premium" id="submitBtn">
-                            <i class="fas fa-save"></i> Create Route
-                        </button>
-                        <button type="button" onclick="location.href='route-dashboard.html'" class="btn-outline-gold">
-                            <i class="fas fa-times"></i> Cancel
-                        </button>
+                        <div class="form-group">
+                            <label>🚚 Assign Driver (Optional)</label>
+                            <select id="driverSelect">
+                                <option value="">-- Select Driver --</option>
+                            </select>
+                        </div>
+
+                        <div class="form-actions">
+                            <button type="submit" class="btn-gold-premium" id="submitBtn">
+                                <i class="fas fa-save"></i> Create Route
+                            </button>
+                            <button type="button" onclick="location.href='route-dashboard.html'" class="btn-outline-gold">
+                                <i class="fas fa-times"></i> Cancel
+                            </button>
+                        </div>
+                    </form>
+
+                    <!-- ✅ ROUTE SUMMARY CARD - FIXED: Added this element -->
+                    <div id="routeSummaryCard" style="display: none;">
+                        <div id="summaryContent"></div>
                     </div>
-                </form>
+                </div>
+
+                <!-- RIGHT: MAP -->
+                <div class="map-container">
+                    <h3><i class="fas fa-map"></i> Live Route Map</h3>
+                    <div id="routeMap"></div>
+                </div>
             </div>
         </div>
     </section>
 
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
     <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
     <script src="js/script.js"></script>
+    
     <script>
-        AOS.init();
-        
-        // Admin check already done at top
         const token = localStorage.getItem('token');
-
         let stopCount = 0;
         let isEditing = false;
         let editRouteId = null;
         let availableShipments = [];
+        let isOptimizing = false;
+        let optimizeTimeout = null;
+        let numVehicles = 1;
+
+        let map = null;
+        let routeLine = null;
+        let mapMarkers = [];
+        let mapInitialized = false;
+
+        const VEHICLE_COLORS = ['#D4AF37', '#2196F3', '#4caf50', '#ff6b6b', '#9c27b0', '#ff9800', '#00bcd4', '#e91e63'];
+
+        function displayMultiVehicleRoutes(data) {
+            if (!mapInitialized) return;
+            
+            mapMarkers.forEach(m => map.removeLayer(m));
+            mapMarkers = [];
+            if (routeLine) {
+                map.removeLayer(routeLine);
+                routeLine = null;
+            }
+            
+            const oldLegend = document.querySelector('.vehicle-legend');
+            if (oldLegend) oldLegend.remove();
+
+            const routes = data.vehicle_routes || [data.optimized_stops];
+            const allCoords = [];
+            
+            routes.forEach((route, vehicleIndex) => {
+                if (!route || route.length === 0) return;
+                
+                const color = VEHICLE_COLORS[vehicleIndex % VEHICLE_COLORS.length];
+                const coords = route.map(s => [s.lat, s.lng]);
+                allCoords.push(...coords);
+                
+                if (coords.length > 1) {
+                    const line = L.polyline(coords, {
+                        color: color,
+                        weight: 4,
+                        opacity: 0.9,
+                        dashArray: '8, 4'
+                    }).addTo(map);
+                    mapMarkers.push(line);
+                }
+                
+                route.forEach((s, i) => {
+                    const icon = L.divIcon({
+                        html: `<div style="background:${color}; color:#fff; border-radius:50%; width:28px; height:28px; display:flex; align-items:center; justify-content:center; font-weight:700; font-size:10px; border:2px solid #fff; box-shadow:0 4px 12px rgba(0,0,0,0.5);">${vehicleIndex + 1}-${i+1}</div>`,
+                        iconSize: [28, 28],
+                        iconAnchor: [14, 14],
+                        className: 'custom-marker'
+                    });
+                    
+                    const marker = L.marker([s.lat, s.lng], { icon })
+                        .addTo(map)
+                        .bindPopup(`
+                            <b style="color:${color};">🚛 Vehicle ${vehicleIndex + 1}</b><br>
+                            <b>Stop ${i+1}</b><br>
+                            ${s.name || 'Unknown'}<br>
+                            ${s.address || ''}<br>
+                            <small style="color:#888;">${s.lat.toFixed(6)}, ${s.lng.toFixed(6)}</small>
+                        `);
+                    
+                    mapMarkers.push(marker);
+                });
+            });
+            
+            addVehicleLegend(routes);
+            
+            if (allCoords.length > 0) {
+                map.fitBounds(allCoords, { padding: [40, 40] });
+            }
+        }
+
+        function addVehicleLegend(routes) {
+            let legendHtml = `
+                <div style="position:absolute; bottom:20px; right:20px; background:rgba(0,0,0,0.85); backdrop-filter:blur(12px); padding:14px 18px; border-radius:12px; border:1px solid rgba(212,175,55,0.2); z-index:1000; min-width:160px;">
+                    <div style="color:#D4AF37; font-size:0.8rem; font-weight:700; margin-bottom:10px; display:flex; align-items:center; gap:8px;">
+                        <i class="fas fa-truck"></i> Vehicles
+                    </div>
+            `;
+            
+            routes.forEach((route, index) => {
+                if (!route || route.length === 0) return;
+                const color = VEHICLE_COLORS[index % VEHICLE_COLORS.length];
+                legendHtml += `
+                    <div style="display:flex; align-items:center; gap:10px; margin:5px 0; padding:2px 0;">
+                        <div style="width:24px; height:4px; background:${color}; border-radius:2px;"></div>
+                        <span style="color:#e0e0e0; font-size:0.75rem; flex:1;">Vehicle ${index + 1}</span>
+                        <span style="color:#888; font-size:0.65rem;">${route.length} stops</span>
+                    </div>
+                `;
+            });
+            
+            legendHtml += `
+                    <div style="border-top:1px solid rgba(255,255,255,0.05); margin-top:8px; padding-top:8px; display:flex; justify-content:space-between;">
+                        <span style="color:#888; font-size:0.65rem;">Total: ${routes.reduce((sum, r) => sum + r.length, 0)} stops</span>
+                        <span style="color:#888; font-size:0.65rem;">${routes.length} vehicles</span>
+                    </div>
+                </div>
+            `;
+            
+            const legendDiv = document.createElement('div');
+            legendDiv.className = 'vehicle-legend';
+            legendDiv.innerHTML = legendHtml;
+            
+            const mapContainer = document.getElementById('routeMap');
+            if (mapContainer) {
+                mapContainer.parentElement.appendChild(legendDiv);
+            }
+        }
+
+        function changeVehicles(delta) {
+            numVehicles = Math.max(1, Math.min(8, numVehicles + delta));
+            document.getElementById('vehicleCountDisplay').textContent = numVehicles;
+            
+            const pluralEl = document.getElementById('vehiclePlural');
+            if (pluralEl) {
+                pluralEl.textContent = numVehicles > 1 ? 's' : '';
+            }
+            
+            const optimizeBtn = document.getElementById('optimizeBtn');
+            if (optimizeBtn && !optimizeBtn.disabled) {
+                optimizeBtn.innerHTML = `<i class="fas fa-route"></i> 🧠 Optimize (${numVehicles} vehicle${numVehicles > 1 ? 's' : ''})`;
+            }
+            
+            console.log(`🚛 Vehicle count changed to: ${numVehicles}`);
+            showToast(`🚛 ${numVehicles} vehicle${numVehicles > 1 ? 's' : ''} selected`, 'info');
+        }
+
+        // ✅ FIXED: showRouteSummary - no longer looking for missing elements
+        function showRouteSummary(data) {
+            console.log('📊 Showing route summary...');
+            
+            const card = document.getElementById('routeSummaryCard');
+            if (!card) {
+                console.warn('⚠️ Route summary card not found');
+                return;
+            }
+            
+            const routes = data.vehicle_routes || [data.optimized_stops];
+            const totalStops = routes.reduce((sum, r) => sum + r.length, 0);
+            
+            let vehiclesHtml = '';
+            routes.forEach((route, index) => {
+                const color = VEHICLE_COLORS[index % VEHICLE_COLORS.length];
+                vehiclesHtml += `
+                    <div class="vehicle-item" style="border-left-color: ${color};">
+                        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
+                            <div>
+                                <span style="color: ${color}; font-weight: 700;">🚛 Vehicle ${index + 1}</span>
+                                <span style="color: #888; font-size: 0.85rem; margin-left: 10px;">${route.length} stops</span>
+                            </div>
+                            <span style="color: #888; font-size: 0.75rem;">
+                                <i class="fas fa-route"></i> ${route.length > 1 ? (route.length * 2.5).toFixed(1) : 0} km
+                            </span>
+                        </div>
+                        <div class="stops-list">
+                            ${route.map((stop, i) => `
+                                <span>${i+1}. ${stop.name || 'Stop'}</span>
+                            `).join('')}
+                        </div>
+                    </div>
+                `;
+            });
+            
+            card.innerHTML = `
+                <div class="summary-grid">
+                    <div class="stat-box">
+                        <div class="number">${totalStops}</div>
+                        <div class="label">Total Stops</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="number">${data.num_vehicles || 1}</div>
+                        <div class="label">Vehicles</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="number" style="color: #4caf50;">${data.total_distance || 0} km</div>
+                        <div class="label">Total Distance</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="number" style="color: #ff9800;">${data.savings_percent || 0}%</div>
+                        <div class="label">Savings</div>
+                    </div>
+                </div>
+                
+                <div class="vehicle-breakdown">
+                    <h4 style="color: #D4AF37; font-size: 0.9rem; margin-bottom: 12px;">
+                        <i class="fas fa-truck"></i> Vehicle Breakdown
+                    </h4>
+                    ${vehiclesHtml}
+                </div>
+                
+                ${data.time_saved ? `
+                    <div style="margin-top: 15px; padding: 12px; background: rgba(76, 175, 80, 0.05); border-radius: 12px; border: 1px solid rgba(76, 175, 80, 0.15); text-align: center;">
+                        <span style="color: #4caf50;">⏱️ Time Saved: ${data.time_saved} minutes</span>
+                        <span style="color: #888; margin-left: 15px;">Original: ${data.original_minutes || 0} min → Optimized: ${data.total_minutes || 0} min</span>
+                    </div>
+                ` : ''}
+            `;
+            
+            card.style.display = 'block';
+            console.log('✅ Route summary displayed!');
+        }
+
+        function initMap() {
+            if (mapInitialized) return;
+            
+            map = L.map('routeMap', {
+                center: [9.0245, 38.7485],
+                zoom: 12,
+                zoomControl: true
+            });
+
+            L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
+                maxZoom: 19
+            }).addTo(map);
+
+            mapInitialized = true;
+            console.log('🗺️ Map initialized');
+        }
+
+        function updateMap() {
+            if (!mapInitialized) return;
+            
+            mapMarkers.forEach(m => map.removeLayer(m));
+            mapMarkers = [];
+            if (routeLine) {
+                map.removeLayer(routeLine);
+                routeLine = null;
+            }
+
+            const stops = getCurrentStops();
+            document.getElementById('stopCountDisplay').textContent = stops.length;
+
+            if (stops.length === 0) {
+                map.setView([9.0245, 38.7485], 12);
+                return;
+            }
+
+            const coords = stops.map(s => [s.lat, s.lng]);
+            
+            if (coords.length > 1) {
+                routeLine = L.polyline(coords, {
+                    color: '#D4AF37',
+                    weight: 4,
+                    opacity: 0.8,
+                    dashArray: '8, 4'
+                }).addTo(map);
+            }
+
+            stops.forEach((s, i) => {
+                const isFirst = i === 0;
+                const isLast = i === stops.length - 1;
+                const color = isFirst ? '#4caf50' : isLast ? '#ff6b6b' : '#D4AF37';
+                
+                const icon = L.divIcon({
+                    html: `<div style="background:${color}; color:#fff; border-radius:50%; width:32px; height:32px; display:flex; align-items:center; justify-content:center; font-weight:700; font-size:12px; border:2px solid #fff; box-shadow:0 4px 12px rgba(0,0,0,0.5);">${i+1}</div>`,
+                    iconSize: [32, 32],
+                    iconAnchor: [16, 16],
+                    className: 'custom-marker'
+                });
+                
+                const marker = L.marker([s.lat, s.lng], { icon })
+                    .addTo(map)
+                    .bindPopup(`
+                        <b>Stop ${i+1}</b><br>
+                        ${s.name || 'Unknown'}<br>
+                        ${s.address || ''}<br>
+                        <small style="color:#888;">${s.lat.toFixed(6)}, ${s.lng.toFixed(6)}</small>
+                    `);
+                
+                mapMarkers.push(marker);
+            });
+
+            if (coords.length > 0) {
+                map.fitBounds(coords, { padding: [40, 40] });
+            }
+        }
 
         async function loadShipments() {
             try {
-                const res = await fetch('http://localhost:5000/api/tracking/my/shipments', {
+                const res = await fetch(`${API_BASE_URL}/tracking/my/shipments`, {
                     headers: { 'Authorization': `Bearer ${token}` }
                 });
                 const shipments = await res.json();
                 availableShipments = shipments || [];
+                console.log('📦 Shipments loaded:', availableShipments.length);
             } catch (err) {
                 console.error('Error loading shipments:', err);
             }
@@ -375,7 +1062,7 @@
 
         async function loadDrivers() {
             try {
-                const res = await fetch('http://localhost:5000/api/admin/drivers', {
+                const res = await fetch(`${API_BASE_URL}/admin/drivers`, {
                     headers: { 'Authorization': `Bearer ${token}` }
                 });
                 const data = await res.json();
@@ -391,7 +1078,67 @@
             }
         }
 
-        function addStop(stopData = null) {
+        function setupSortable() {
+            const container = document.getElementById('stopsContainer');
+            if (!container) return;
+            
+            if (window._sortableInstance) {
+                window._sortableInstance.destroy();
+            }
+            
+            window._sortableInstance = new Sortable(container, {
+                animation: 150,
+                handle: '.drag-handle, .stop-item',
+                filter: '.remove-stop',
+                ghostClass: 'sortable-ghost',
+                chosenClass: 'sortable-chosen',
+                dragClass: 'sortable-drag',
+                onEnd: function(evt) {
+                    console.log('🔄 Drag & Drop reordered');
+                    const stops = document.querySelectorAll('.stop-item');
+                    stops.forEach((el, index) => {
+                        const num = el.querySelector('.stop-number');
+                        if (num) {
+                            const dot = num.querySelector('.stop-dot');
+                            const dotClass = dot ? dot.className : 'stop-dot delivery';
+                            num.innerHTML = `<span class="${dotClass}"></span> Stop #${index + 1}`;
+                        }
+                    });
+                    updateMap();
+                    
+                    if (document.getElementById('autoOptimize')?.checked) {
+                        triggerDebouncedOptimize();
+                    }
+                }
+            });
+            console.log('🔄 SortableJS initialized for drag & drop');
+        }
+
+        function triggerDebouncedOptimize() {
+            if (optimizeTimeout) {
+                clearTimeout(optimizeTimeout);
+                console.log('🔄 Cleared previous auto-optimize timer');
+                optimizeTimeout = null;
+            }
+            
+            optimizeTimeout = setTimeout(() => {
+                const stopCount = document.querySelectorAll('.stop-item').length;
+                if (stopCount >= 3) {
+                    if (!isOptimizing) {
+                        console.log(`🤖 Auto-optimizing ${stopCount} stops...`);
+                        window.optimizeRoute();
+                    } else {
+                        console.log('⏳ Optimizer already running, skipping...');
+                    }
+                } else {
+                    console.log(`⏳ Need at least 3 stops, currently ${stopCount}`);
+                }
+                optimizeTimeout = null;
+            }, 1200);
+        }
+
+        window.addStop = function(stopData = null) {
+            console.log('📍 Adding stop...');
             stopCount++;
             const container = document.getElementById('stopsContainer');
             const emptyStops = document.getElementById('emptyStops');
@@ -407,19 +1154,23 @@
             stopDiv.className = 'stop-item';
             stopDiv.id = `stop-${stopCount}`;
             stopDiv.innerHTML = `
-                <div class="stop-number">📍 Stop #${stopCount}</div>
-                <button type="button" class="remove-stop" onclick="removeStop(${stopCount})">
+                <div class="drag-handle"><i class="fas fa-grip-vertical"></i></div>
+                <div class="stop-number">
+                    <span class="stop-dot ${stopData?.type === 'pickup' ? 'pickup' : 'delivery'}"></span>
+                    Stop #${stopCount}
+                </div>
+                <button type="button" class="remove-stop" onclick="window.removeStop(${stopCount})">
                     <i class="fas fa-times"></i>
                 </button>
                 <div class="stop-row">
                     <div>
-                        <select id="stopShipment_${stopCount}" onchange="updateStopAddress(${stopCount})">
+                        <select id="stopShipment_${stopCount}" onchange="window.updateStopAddress(${stopCount})">
                             <option value="">Select Shipment</option>
                             ${shipmentOptions}
                         </select>
                     </div>
                     <div>
-                        <select id="stopType_${stopCount}">
+                        <select id="stopType_${stopCount}" onchange="window.updateStopType(${stopCount})">
                             <option value="delivery" ${stopData?.type === 'delivery' ? 'selected' : ''}>🚚 Delivery</option>
                             <option value="pickup" ${stopData?.type === 'pickup' ? 'selected' : ''}>📦 Pickup</option>
                         </select>
@@ -430,22 +1181,49 @@
                     <div>
                         <input type="text" id="stopReceiver_${stopCount}" placeholder="Receiver Name" value="${stopData?.receiverName || ''}">
                     </div>
+                    <div style="display:none;">
+                        <input type="hidden" id="stopLat_${stopCount}" value="${stopData?.lat || 9.0245}">
+                        <input type="hidden" id="stopLng_${stopCount}" value="${stopData?.lng || 38.7485}">
+                    </div>
                 </div>
             `;
 
             container.appendChild(stopDiv);
+            console.log(`✅ Stop #${stopCount} added`);
 
             if (stopData) {
                 document.getElementById(`stopAddress_${stopCount}`).value = stopData.address || '';
                 document.getElementById(`stopReceiver_${stopCount}`).value = stopData.receiverName || '';
+                document.getElementById(`stopLat_${stopCount}`).value = stopData.lat || 9.0245;
+                document.getElementById(`stopLng_${stopCount}`).value = stopData.lng || 38.7485;
             }
-        }
+            
+            document.getElementById('optimizationStats').classList.remove('show');
+            updateMap();
+            setupSortable();
 
-        function updateStopAddress(stopId) {
+            if (document.getElementById('autoOptimize')?.checked) {
+                triggerDebouncedOptimize();
+            }
+        };
+
+        window.updateStopType = function(stopId) {
+            const typeSelect = document.getElementById(`stopType_${stopId}`);
+            const stopDiv = document.getElementById(`stop-${stopId}`);
+            const dot = stopDiv?.querySelector('.stop-dot');
+            if (dot) {
+                dot.className = `stop-dot ${typeSelect.value === 'pickup' ? 'pickup' : 'delivery'}`;
+            }
+            updateMap();
+        };
+
+        window.updateStopAddress = function(stopId) {
             const shipmentSelect = document.getElementById(`stopShipment_${stopId}`);
             const shipmentId = shipmentSelect.value;
             const addressInput = document.getElementById(`stopAddress_${stopId}`);
             const receiverInput = document.getElementById(`stopReceiver_${stopId}`);
+            const latInput = document.getElementById(`stopLat_${stopId}`);
+            const lngInput = document.getElementById(`stopLng_${stopId}`);
 
             if (shipmentId) {
                 const shipment = availableShipments.find(s => s._id === shipmentId);
@@ -454,15 +1232,20 @@
                     if (type === 'delivery') {
                         addressInput.value = shipment.receiverAddress || '';
                         receiverInput.value = shipment.receiverName || '';
+                        if (shipment.receiverLat) latInput.value = shipment.receiverLat;
+                        if (shipment.receiverLng) lngInput.value = shipment.receiverLng;
                     } else {
                         addressInput.value = shipment.senderAddress || '';
                         receiverInput.value = shipment.senderName || '';
+                        if (shipment.senderLat) latInput.value = shipment.senderLat;
+                        if (shipment.senderLng) lngInput.value = shipment.senderLng;
                     }
+                    updateMap();
                 }
             }
-        }
+        };
 
-        function removeStop(stopId) {
+        window.removeStop = function(stopId) {
             const element = document.getElementById(`stop-${stopId}`);
             if (element) {
                 element.remove();
@@ -470,21 +1253,182 @@
                 stops.forEach((el, index) => {
                     const num = el.querySelector('.stop-number');
                     if (num) {
-                        num.textContent = `📍 Stop #${index + 1}`;
+                        const dot = num.querySelector('.stop-dot');
+                        const dotClass = dot ? dot.className : 'stop-dot delivery';
+                        num.innerHTML = `<span class="${dotClass}"></span> Stop #${index + 1}`;
                     }
                 });
+                document.getElementById('optimizationStats').classList.remove('show');
+                updateMap();
+                console.log(`🗑️ Stop #${stopId} removed`);
+                setupSortable();
+
+                if (document.getElementById('autoOptimize')?.checked) {
+                    triggerDebouncedOptimize();
+                }
             }
+        };
+
+        function getCurrentStops() {
+            const stopElements = document.querySelectorAll('.stop-item');
+            const stops = [];
+            stopElements.forEach((el) => {
+                const id = el.id.replace('stop-', '');
+                const nameInput = document.getElementById(`stopReceiver_${id}`);
+                const addressInput = document.getElementById(`stopAddress_${id}`);
+                const latInput = document.getElementById(`stopLat_${id}`);
+                const lngInput = document.getElementById(`stopLng_${id}`);
+                
+                let name = nameInput?.value || `Stop`;
+                let address = addressInput?.value || '';
+                let lat = parseFloat(latInput?.value) || 9.0245;
+                let lng = parseFloat(lngInput?.value) || 38.7485;
+                
+                stops.push({ 
+                    lat: lat, 
+                    lng: lng, 
+                    name: name,
+                    address: address,
+                    receiverName: name
+                });
+            });
+            return stops;
         }
+
+        function reorderStops(optimizedStops) {
+            const container = document.getElementById('stopsContainer');
+            container.innerHTML = '';
+            stopCount = 0;
+            
+            optimizedStops.forEach((stop, index) => {
+                const stopData = {
+                    shipmentId: null,
+                    type: index === 0 ? 'pickup' : 'delivery',
+                    address: stop.address || stop.name || `Stop ${index + 1}`,
+                    receiverName: stop.receiverName || stop.name || `Stop ${index + 1}`,
+                    lat: stop.lat || 9.0245,
+                    lng: stop.lng || 38.7485
+                };
+                window.addStop(stopData);
+            });
+            
+            const stops = document.querySelectorAll('.stop-item');
+            stops.forEach((el, index) => {
+                const num = el.querySelector('.stop-number');
+                if (num) {
+                    const dot = num.querySelector('.stop-dot');
+                    const dotClass = dot ? dot.className : 'stop-dot delivery';
+                    num.innerHTML = `<span class="${dotClass}"></span> Stop #${index + 1}`;
+                }
+            });
+            updateMap();
+            setupSortable();
+            console.log('✅ Stops reordered!');
+        }
+
+        function showOptimizationStats(data) {
+            const statsDiv = document.getElementById('optimizationStats');
+            document.getElementById('optOriginalDistance').textContent = data.original_distance + ' km';
+            document.getElementById('optOptimizedDistance').textContent = data.total_distance + ' km';
+            document.getElementById('optSavings').textContent = data.savings + ' km';
+            document.getElementById('optSavingsPercent').textContent = data.savings_percent + '%';
+            document.getElementById('optTimeSaved').textContent = data.time_saved + ' min';
+            
+            const vehicleCount = data.num_vehicles || 1;
+            const statsHtml = `
+                <div class="stat-row">
+                    <span class="label">🚛 Vehicles</span>
+                    <span class="value gold">${vehicleCount}</span>
+                </div>
+            `;
+            const timeSavedRow = statsDiv.querySelector('.stat-row:last-child');
+            if (timeSavedRow) {
+                timeSavedRow.insertAdjacentHTML('afterend', statsHtml);
+            }
+            
+            statsDiv.classList.add('show');
+            console.log('📊 Optimization stats displayed:', data);
+        }
+
+        window.optimizeRoute = async function() {
+            console.log('🧠 optimizeRoute() called!');
+            
+            if (isOptimizing) {
+                console.log('⏳ Optimizer already running, skipping duplicate call...');
+                return;
+            }
+
+            const stops = getCurrentStops();
+            console.log('📋 Current stops:', stops.length);
+            
+            if (stops.length < 3) {
+                showToast('Need at least 3 stops to optimize', 'error');
+                return;
+            }
+            
+            const numVehicles = parseInt(document.getElementById('vehicleCountDisplay')?.textContent) || 1;
+            console.log(`🚛 Using ${numVehicles} vehicle${numVehicles > 1 ? 's' : ''}`);
+            
+            isOptimizing = true;
+            
+            const btn = document.getElementById('optimizeBtn');
+            btn.disabled = true;
+            btn.innerHTML = `<i class="fas fa-spinner fa-spin"></i> Optimizing with ${numVehicles} vehicles...`;
+            
+            try {
+                console.log(`📤 Sending optimization request with ${stops.length} stops and ${numVehicles} vehicles...`);
+                const res = await fetch(`${API_BASE_URL}/optimize`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${token}`
+                    },
+                    body: JSON.stringify({ 
+                        stops: stops,
+                        depotIndex: 0,
+                        numVehicles: numVehicles
+                    })
+                });
+                
+                const data = await res.json();
+                console.log('📥 Optimizer response:', data);
+                
+                if (data.success) {
+                    displayMultiVehicleRoutes(data);
+                    reorderStops(data.optimized_stops);
+                    showOptimizationStats(data);
+                    showRouteSummary(data);
+                    
+                    const vehicleMsg = data.num_vehicles > 1 ? 
+                        `with ${data.num_vehicles} vehicles` : '';
+                    showToast(`🎯 Optimized ${vehicleMsg}! Saved ${data.savings_percent}% (${data.time_saved} min)`, 'success');
+                } else {
+                    showToast('❌ ' + (data.message || 'Optimization failed'), 'error');
+                }
+            } catch (err) {
+                console.error('❌ Optimization error:', err);
+                showToast('❌ Optimization error: ' + err.message, 'error');
+            } finally {
+                isOptimizing = false;
+                btn.disabled = false;
+                btn.innerHTML = `<i class="fas fa-route"></i> 🧠 Optimize (${numVehicles} vehicle${numVehicles > 1 ? 's' : ''})`;
+                if (optimizeTimeout) {
+                    clearTimeout(optimizeTimeout);
+                    optimizeTimeout = null;
+                }
+            }
+        };
 
         function getFormData() {
             const stops = [];
             const stopElements = document.querySelectorAll('.stop-item');
             
-            stopElements.forEach((el, index) => {
-                const shipmentId = document.getElementById(`stopShipment_${index + 1}`)?.value;
-                const type = document.getElementById(`stopType_${index + 1}`)?.value;
-                const address = document.getElementById(`stopAddress_${index + 1}`)?.value;
-                const receiverName = document.getElementById(`stopReceiver_${index + 1}`)?.value;
+            stopElements.forEach((el) => {
+                const id = el.id.replace('stop-', '');
+                const shipmentId = document.getElementById(`stopShipment_${id}`)?.value;
+                const type = document.getElementById(`stopType_${id}`)?.value;
+                const address = document.getElementById(`stopAddress_${id}`)?.value;
+                const receiverName = document.getElementById(`stopReceiver_${id}`)?.value;
 
                 if (shipmentId || address) {
                     stops.push({
@@ -492,7 +1436,7 @@
                         type: type || 'delivery',
                         address: address || '',
                         receiverName: receiverName || '',
-                        stopOrder: index + 1
+                        stopOrder: stops.length + 1
                     });
                 }
             });
@@ -527,8 +1471,8 @@
 
             try {
                 const url = isEditing ? 
-                    `http://localhost:5000/api/routes/${editRouteId}` : 
-                    'http://localhost:5000/api/routes';
+                    `${API_BASE_URL}/routes/${editRouteId}` : 
+                    `${API_BASE_URL}/routes`;
                 const method = isEditing ? 'PUT' : 'POST';
 
                 const res = await fetch(url, {
@@ -569,7 +1513,7 @@
                 document.getElementById('submitBtn').innerHTML = '<i class="fas fa-save"></i> Update Route';
 
                 try {
-                    const res = await fetch(`http://localhost:5000/api/routes/${routeId}`, {
+                    const res = await fetch(`${API_BASE_URL}/routes/${routeId}`, {
                         headers: { 'Authorization': `Bearer ${token}` }
                     });
                     const data = await res.json();
@@ -585,7 +1529,7 @@
 
                         if (route.stops && route.stops.length > 0) {
                             route.stops.forEach(stop => {
-                                addStop({
+                                window.addStop({
                                     shipmentId: stop.shipmentId?._id || stop.shipmentId,
                                     type: stop.type,
                                     address: stop.address,
@@ -593,6 +1537,8 @@
                                 });
                             });
                         }
+                        updateMap();
+                        setupSortable();
                     }
                 } catch (err) {
                     console.error('Error loading route for edit:', err);
@@ -603,26 +1549,7 @@
 
         function showToast(message, type = 'info') {
             const toast = document.createElement('div');
-            const colors = {
-                success: '#4caf50',
-                error: '#ff6b6b',
-                info: '#D4AF37'
-            };
-            toast.style.cssText = `
-                position: fixed;
-                bottom: 30px;
-                right: 30px;
-                background: #1a1a2e;
-                color: #fff;
-                padding: 14px 24px;
-                border-radius: 12px;
-                border-left: 4px solid ${colors[type] || '#D4AF37'};
-                z-index: 99999;
-                box-shadow: 0 8px 32px rgba(0,0,0,0.4);
-                font-size: 0.95rem;
-                animation: slideIn 0.3s ease;
-                max-width: 400px;
-            `;
+            toast.className = `toast-message toast-${type}`;
             toast.textContent = message;
             document.body.appendChild(toast);
             setTimeout(() => {
@@ -632,14 +1559,40 @@
         }
 
         async function init() {
+            console.log('🚀 Initializing Route Create page...');
             await loadShipments();
             await loadDrivers();
             await checkEditMode();
+            
+            setTimeout(() => {
+                initMap();
+                updateMap();
+            }, 500);
 
             if (!isEditing && document.querySelectorAll('.stop-item').length === 0) {
-                addStop();
+                window.addStop();
             }
+            
+            setTimeout(setupSortable, 600);
+            
+            console.log('✅ Route Create page ready!');
+            console.log('🧠 Click "Optimize" to use AI!');
+            console.log('🗺️ Map updates live as you add stops!');
+            console.log('🔄 Drag & Drop enabled!');
+            console.log('⏱️ Auto-optimize debounce: 1200ms');
+            console.log(`🚛 Multi-vehicle support: ${numVehicles} vehicle${numVehicles > 1 ? 's' : ''}`);
         }
+
+        const observer = new MutationObserver(() => {
+            updateMap();
+        });
+
+        document.addEventListener('DOMContentLoaded', function() {
+            const container = document.getElementById('stopsContainer');
+            if (container) {
+                observer.observe(container, { childList: true, subtree: true });
+            }
+        });
 
         init();
     </script>

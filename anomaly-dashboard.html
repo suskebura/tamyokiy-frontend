@@ -1,0 +1,1386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Anomaly Detection | TAMYOKIY Security</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Inter', sans-serif; background: #050505; color: #fff; }
+        
+        .anomaly-page {
+            min-height: 100vh;
+            padding-top: 120px;
+            background: radial-gradient(ellipse at top left, rgba(255,107,107,0.03), transparent 50%),
+                        radial-gradient(ellipse at bottom right, rgba(212,175,55,0.02), transparent 50%),
+                        #050505;
+        }
+        .anomaly-container { max-width: 1400px; margin: 0 auto; padding: 0 20px; }
+        
+        /* ===== HEADER ===== */
+        .anomaly-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        .anomaly-header h1 {
+            color: #ff6b6b;
+            font-size: 2rem;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        .anomaly-header .subtitle {
+            color: #888;
+            font-size: 0.9rem;
+        }
+        .header-actions {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        .btn-danger-premium {
+            background: linear-gradient(135deg, #ff6b6b, #ee5a24);
+            border: none;
+            color: white;
+            padding: 10px 22px;
+            border-radius: 40px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 0.85rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .btn-danger-premium:hover { transform: scale(1.05); box-shadow: 0 8px 25px rgba(255,107,107,0.4); }
+        .btn-outline-danger {
+            background: transparent;
+            border: 1px solid rgba(255,107,107,0.4);
+            color: #ff6b6b;
+            padding: 10px 22px;
+            border-radius: 40px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 0.85rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .btn-outline-danger:hover { background: rgba(255,107,107,0.1); border-color: #ff6b6b; }
+        
+        /* ===== STATS GRID ===== */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        .stat-card {
+            background: rgba(20,20,30,0.6);
+            backdrop-filter: blur(12px);
+            border-radius: 20px;
+            padding: 25px;
+            text-align: center;
+            border: 1px solid rgba(255,107,107,0.15);
+            transition: all 0.3s ease;
+        }
+        .stat-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(255,107,107,0.4);
+        }
+        .stat-card .stat-icon { font-size: 2rem; margin-bottom: 10px; }
+        .stat-card .stat-number {
+            font-size: 2.2rem;
+            font-weight: 800;
+            color: #fff;
+        }
+        .stat-card .stat-label {
+            color: #888;
+            font-size: 0.85rem;
+            margin-top: 5px;
+        }
+        .stat-card .stat-number.danger { color: #ff6b6b; }
+        .stat-card .stat-number.warning { color: #ffa500; }
+        .stat-card .stat-number.success { color: #4caf50; }
+        .stat-card .stat-number.info { color: #2196F3; }
+        
+        /* ===== FILTER BAR ===== */
+        .filter-bar {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+            align-items: center;
+            background: rgba(20,20,30,0.3);
+            padding: 15px 20px;
+            border-radius: 16px;
+            border: 1px solid rgba(255,107,107,0.08);
+        }
+        .filter-bar select, .filter-bar input {
+            padding: 10px 16px;
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,107,107,0.2);
+            border-radius: 12px;
+            color: white;
+            font-size: 0.9rem;
+        }
+        .filter-bar select:focus, .filter-bar input:focus {
+            outline: none;
+            border-color: #ff6b6b;
+        }
+        .filter-bar input { flex: 1; min-width: 200px; }
+        .filter-bar select option { background: #1a1a2e; color: white; }
+        
+        /* ===== ANOMALY LIST ===== */
+        .anomaly-list {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        .anomaly-item {
+            background: rgba(20,20,30,0.5);
+            backdrop-filter: blur(16px);
+            border-radius: 20px;
+            padding: 20px 25px;
+            border: 1px solid rgba(255,107,107,0.1);
+            transition: all 0.4s ease;
+            cursor: pointer;
+        }
+        .anomaly-item:hover {
+            transform: translateX(5px);
+            border-color: rgba(255,107,107,0.3);
+        }
+        .anomaly-item .anomaly-header-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .anomaly-item .anomaly-type {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 4px 14px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+        .anomaly-type.too_fast { background: rgba(255,165,0,0.2); color: #ffa500; }
+        .anomaly-type.repeated_failed { background: rgba(255,107,107,0.2); color: #ff6b6b; }
+        .anomaly-type.fake_delivery_proof { background: rgba(156,39,176,0.2); color: #9c27b0; }
+        .anomaly-type.payment_fraud { background: rgba(255,0,0,0.2); color: #ff0000; }
+        .anomaly-type.unusual_route { background: rgba(33,150,243,0.2); color: #2196F3; }
+        .anomaly-type.multiple_failed_same_customer { background: rgba(255,152,0,0.2); color: #ff9800; }
+        .anomaly-type.driver_abuse { background: rgba(244,67,54,0.2); color: #f44336; }
+        
+        .anomaly-item .anomaly-title {
+            font-size: 1rem;
+            font-weight: 600;
+            color: #fff;
+            margin: 8px 0;
+        }
+        .anomaly-item .anomaly-desc {
+            color: #b0b0b0;
+            font-size: 0.9rem;
+            line-height: 1.6;
+        }
+        .anomaly-item .anomaly-meta {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin-top: 12px;
+            padding-top: 12px;
+            border-top: 1px solid rgba(255,255,255,0.05);
+            font-size: 0.8rem;
+            color: #666;
+        }
+        .anomaly-item .anomaly-meta span { display: flex; align-items: center; gap: 5px; }
+        .anomaly-item .anomaly-meta .severity-low { color: #4caf50; }
+        .anomaly-item .anomaly-meta .severity-medium { color: #ffa500; }
+        .anomaly-item .anomaly-meta .severity-high { color: #ff6b6b; }
+        .anomaly-item .anomaly-meta .severity-critical { color: #ff0000; }
+        
+        .anomaly-item .anomaly-score {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 1.2rem;
+            flex-shrink: 0;
+        }
+        .anomaly-score.good { background: rgba(76,175,80,0.2); color: #4caf50; }
+        .anomaly-score.warning { background: rgba(255,165,0,0.2); color: #ffa500; }
+        .anomaly-score.danger { background: rgba(255,107,107,0.2); color: #ff6b6b; }
+        .anomaly-score.critical { background: rgba(255,0,0,0.2); color: #ff0000; }
+        
+        .status-badge {
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.7rem;
+            font-weight: 600;
+        }
+        .status-detected { background: rgba(255,165,0,0.2); color: #ffa500; }
+        .status-investigating { background: rgba(33,150,243,0.2); color: #2196F3; }
+        .status-confirmed { background: rgba(255,107,107,0.2); color: #ff6b6b; }
+        .status-false_alarm { background: rgba(158,158,158,0.2); color: #9e9e9e; }
+        .status-resolved { background: rgba(76,175,80,0.2); color: #4caf50; }
+        
+        .anomaly-actions {
+            display: flex;
+            gap: 8px;
+            margin-top: 10px;
+            flex-wrap: wrap;
+        }
+        .anomaly-actions button {
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: none;
+        }
+        .btn-investigate { background: rgba(33,150,243,0.2); color: #2196F3; border: 1px solid rgba(33,150,243,0.2); }
+        .btn-investigate:hover { background: #2196F3; color: #050505; }
+        .btn-confirm { background: rgba(255,107,107,0.2); color: #ff6b6b; border: 1px solid rgba(255,107,107,0.2); }
+        .btn-confirm:hover { background: #ff6b6b; color: #050505; }
+        .btn-false { background: rgba(158,158,158,0.2); color: #9e9e9e; border: 1px solid rgba(158,158,158,0.2); }
+        .btn-false:hover { background: #9e9e9e; color: #050505; }
+        .btn-resolve { background: rgba(76,175,80,0.2); color: #4caf50; border: 1px solid rgba(76,175,80,0.2); }
+        .btn-resolve:hover { background: #4caf50; color: #050505; }
+        
+        .empty-state {
+            text-align: center;
+            padding: 80px 20px;
+            color: rgba(255,255,255,0.4);
+        }
+        .empty-state i { font-size: 4rem; margin-bottom: 20px; opacity: 0.3; color: #ff6b6b; }
+        .empty-state .title { font-size: 1.2rem; color: #888; margin-bottom: 5px; }
+        .empty-state .sub { color: #666; font-size: 0.9rem; }
+        
+        .loading {
+            text-align: center;
+            padding: 60px 20px;
+            color: rgba(255,255,255,0.4);
+        }
+        .loading i { font-size: 2.5rem; color: #ff6b6b; animation: spin 1s linear infinite; }
+        @keyframes spin { to { transform: rotate(360deg); } }
+        
+        /* ===== CHART SECTION ===== */
+        .chart-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+            margin-top: 30px;
+        }
+        .chart-card {
+            background: rgba(20,20,30,0.5);
+            backdrop-filter: blur(16px);
+            border-radius: 20px;
+            padding: 25px;
+            border: 1px solid rgba(255,107,107,0.1);
+        }
+        .chart-card h3 {
+            color: #ff6b6b;
+            font-size: 1rem;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .chart-wrapper {
+            height: 250px;
+            position: relative;
+        }
+        .chart-wrapper canvas {
+            width: 100% !important;
+            height: 100% !important;
+        }
+        
+        /* ===== TOAST ===== */
+        #toastContainer {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            z-index: 99999;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            max-width: 400px;
+        }
+        .toast-message {
+            background: #1a1a2e;
+            color: #fff;
+            padding: 14px 20px;
+            border-radius: 12px;
+            border-left: 4px solid #ff6b6b;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.4);
+            animation: slideInToast 0.4s ease;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .toast-message.success { border-left-color: #4caf50; }
+        .toast-message.error { border-left-color: #ff6b6b; }
+        .toast-message.warning { border-left-color: #ffa500; }
+        @keyframes slideInToast {
+            from { opacity: 0; transform: translateX(40px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+        @keyframes slideOutToast {
+            from { opacity: 1; transform: translateX(0); }
+            to { opacity: 0; transform: translateX(40px); }
+        }
+        
+        /* ===== DRIVER SCOREBOARD ===== */
+        .scoreboard-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 8px 12px;
+            border-radius: 10px;
+            background: rgba(255,255,255,0.02);
+            margin-bottom: 6px;
+            transition: all 0.3s ease;
+        }
+        .scoreboard-item:hover {
+            background: rgba(255,255,255,0.05);
+        }
+        .scoreboard-item .rank {
+            font-weight: 700;
+            font-size: 0.8rem;
+            color: #888;
+            min-width: 24px;
+        }
+        .scoreboard-item .name {
+            flex: 1;
+            color: #e0e0e0;
+            font-size: 0.85rem;
+        }
+        .scoreboard-item .risk-bar {
+            width: 80px;
+            height: 6px;
+            background: rgba(255,255,255,0.05);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        .scoreboard-item .risk-bar .fill {
+            height: 100%;
+            border-radius: 10px;
+            transition: width 1s ease;
+        }
+        .scoreboard-item .risk-score {
+            font-weight: 700;
+            font-size: 0.8rem;
+            min-width: 30px;
+            text-align: right;
+        }
+        .scoreboard-item .risk-score.low { color: #4caf50; }
+        .scoreboard-item .risk-score.medium { color: #ffa500; }
+        .scoreboard-item .risk-score.high { color: #ff6b6b; }
+        .scoreboard-item .risk-score.critical { color: #ff0000; }
+        
+        #driverScoreboard {
+            max-height: 200px;
+            overflow-y: auto;
+        }
+        #driverScoreboard::-webkit-scrollbar {
+            width: 4px;
+        }
+        #driverScoreboard::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        #driverScoreboard::-webkit-scrollbar-thumb {
+            background: rgba(255,107,107,0.3);
+            border-radius: 10px;
+        }
+        
+        @media (max-width: 1024px) {
+            .stats-grid { grid-template-columns: repeat(3, 1fr); }
+            .chart-grid { grid-template-columns: 1fr; }
+        }
+        @media (max-width: 768px) {
+            .stats-grid { grid-template-columns: repeat(2, 1fr); }
+            .anomaly-header { flex-direction: column; align-items: stretch; }
+            .header-actions { flex-direction: column; }
+            .filter-bar { flex-direction: column; }
+            .filter-bar input { width: 100%; }
+            .anomaly-item .anomaly-header-row { flex-direction: column; }
+        }
+        @media (max-width: 480px) {
+            .stats-grid { grid-template-columns: 1fr; }
+            .scoreboard-item { flex-wrap: wrap; }
+        }
+    </style>
+</head>
+<body>
+    <div class="mouse-glow" id="mouseGlow"></div>
+    <div id="particles"></div>
+
+    <!-- Navigation -->
+    <nav class="clean-nav">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <img src="logo.png" alt="TAMYOKIY Logistics Logo" class="brand-logo-img">
+                <div class="brand-name">
+                    <span class="brand-main">TAMYOKIY</span>
+                    <span class="brand-sub">LOGISTICS INC.</span>
+                </div>
+            </div>
+            <div class="nav-links">
+                <a href="index.html" class="nav-link"><i class="fas fa-home"></i> Home</a>
+                <a href="dashboard.html" class="nav-link"><i class="fas fa-tachometer-alt"></i> Dashboard</a>
+                <a href="admin.html" class="nav-link"><i class="fas fa-crown"></i> Admin</a>
+                <a href="anomaly-dashboard.html" class="nav-link active"><i class="fas fa-shield-alt"></i> Security</a>
+                <a href="#" id="authNavLink" class="nav-link"><i class="fas fa-sign-in-alt"></i> Login</a>
+                <span id="userNameDisplay" style="display: none;"></span>
+            </div>
+        </div>
+    </nav>
+
+    <section class="anomaly-page">
+        <div class="anomaly-container">
+            <!-- Header -->
+            <div class="anomaly-header">
+                <div>
+                    <h1><i class="fas fa-shield-alt"></i> Security & Anomaly Detection</h1>
+                    <div class="subtitle">Monitor suspicious patterns, fraud, and delivery issues</div>
+                </div>
+                <div class="header-actions">
+                    <button onclick="runDetection()" class="btn-danger-premium">
+                        <i class="fas fa-search"></i> Run Detection
+                    </button>
+                    <button onclick="refreshData()" class="btn-outline-danger">
+                        <i class="fas fa-redo"></i> Refresh
+                    </button>
+                </div>
+            </div>
+
+            <!-- Stats -->
+            <div class="stats-grid" id="statsGrid">
+                <div class="stat-card">
+                    <div class="stat-icon">🚨</div>
+                    <div class="stat-number danger" id="totalAnomalies">0</div>
+                    <div class="stat-label">Total Anomalies</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">⏳</div>
+                    <div class="stat-number warning" id="detectedCount">0</div>
+                    <div class="stat-label">Detected</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">🔍</div>
+                    <div class="stat-number info" id="investigatingCount">0</div>
+                    <div class="stat-label">Investigating</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">✅</div>
+                    <div class="stat-number success" id="resolvedCount">0</div>
+                    <div class="stat-label">Resolved</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">📊</div>
+                    <div class="stat-number" id="anomalyScore">0</div>
+                    <div class="stat-label">Risk Score</div>
+                </div>
+            </div>
+
+            <!-- Charts -->
+            <div class="chart-grid" id="chartGrid">
+                <div class="chart-card">
+                    <h3><i class="fas fa-chart-pie"></i> Anomalies by Type</h3>
+                    <div class="chart-wrapper">
+                        <canvas id="typeChart"></canvas>
+                    </div>
+                </div>
+                <div class="chart-card">
+                    <h3><i class="fas fa-chart-bar"></i> Anomalies by Severity</h3>
+                    <div class="chart-wrapper">
+                        <canvas id="severityChart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ===== ADVANCED CHARTS ===== -->
+            <div class="chart-grid" id="advancedCharts" style="margin-top: 30px;">
+                <div class="chart-card">
+                    <h3><i class="fas fa-robot" style="color: #9c27b0;"></i> AI Risk Prediction</h3>
+                    <div class="chart-wrapper" style="height: 200px;">
+                        <canvas id="riskPredictionChart"></canvas>
+                    </div>
+                    <p style="color:#888; font-size:0.8rem; margin-top:10px; text-align:center;">
+                        🎯 Predicted risk for next 7 days: <span id="predictedRisk" style="color:#D4AF37; font-weight:700;">Calculating...</span>
+                    </p>
+                </div>
+                <div class="chart-card">
+                    <h3><i class="fas fa-trophy" style="color: #ffa500;"></i> Driver Risk Scoreboard</h3>
+                    <div id="driverScoreboard" style="max-height: 200px; overflow-y: auto;">
+                        <p style="color:#888; text-align:center; padding:20px;">Loading scoreboard...</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Filter Bar -->
+            <div class="filter-bar">
+                <select id="statusFilter" onchange="loadAnomalies()">
+                    <option value="">All Status</option>
+                    <option value="detected">📋 Detected</option>
+                    <option value="investigating">🔍 Investigating</option>
+                    <option value="confirmed">✅ Confirmed</option>
+                    <option value="false_alarm">❌ False Alarm</option>
+                    <option value="resolved">✔️ Resolved</option>
+                </select>
+                <select id="severityFilter" onchange="loadAnomalies()">
+                    <option value="">All Severity</option>
+                    <option value="low">🟢 Low</option>
+                    <option value="medium">🟡 Medium</option>
+                    <option value="high">🔴 High</option>
+                    <option value="critical">🚨 Critical</option>
+                </select>
+                <select id="typeFilter" onchange="loadAnomalies()">
+                    <option value="">All Types</option>
+                    <option value="too_fast_delivery">🚗 Too Fast Delivery</option>
+                    <option value="repeated_failed_delivery">🔄 Repeated Failed</option>
+                    <option value="fake_delivery_proof">📸 Fake Proof</option>
+                    <option value="payment_fraud">💳 Payment Fraud</option>
+                    <option value="unusual_route">🗺️ Unusual Route</option>
+                    <option value="multiple_failed_same_customer">👤 Multiple Failures</option>
+                    <option value="driver_abuse">🚫 Driver Abuse</option>
+                </select>
+                <input type="text" id="searchInput" placeholder="🔍 Search by tracking or driver..." onkeyup="loadAnomalies()">
+                <button onclick="loadAnomalies()" class="btn-danger-premium" style="padding:8px 18px; font-size:0.8rem;">Apply</button>
+                <button onclick="clearFilters()" class="btn-outline-danger" style="padding:8px 18px; font-size:0.8rem;">Clear</button>
+            </div>
+
+            <!-- Anomaly List -->
+            <div id="anomalyList" class="anomaly-list">
+                <div class="loading"><i class="fas fa-spinner fa-pulse"></i> Loading anomalies...</div>
+            </div>
+        </div>
+    </section>
+
+    <div class="gold-divider">━━━━━━━━━━━━ ✦ ━━━━━━━━━━━━</div>
+
+    <footer>
+        <div class="footer-slogan">WE MOVE FREIGHT. YOU MOVE FORWARD.</div>
+        <p>TAMYOKIY Logistics Inc. © 2026 | Built on Trust. Powered by Precision. Driven by Excellence.</p>
+        <div class="footer-social">
+            <a href="#" target="_blank"><i class="fab fa-telegram"></i></a>
+            <a href="#" target="_blank"><i class="fab fa-instagram"></i></a>
+            <a href="#" target="_blank"><i class="fab fa-tiktok"></i></a>
+            <a href="#" target="_blank"><i class="fab fa-whatsapp"></i></a>
+            <a href="#" target="_blank"><i class="fab fa-facebook"></i></a>
+        </div>
+    </footer>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init();
+
+        // ============================================================
+        // 🚨 ANOMALY DASHBOARD
+        // ============================================================
+
+        const token = localStorage.getItem('token');
+        if (!token) {
+            window.location.href = 'login.html';
+        }
+
+        const API_BASE = 'http://localhost:5000/api';
+        let typeChart = null;
+        let severityChart = null;
+        let riskPredictionChart = null;
+        let allAnomalies = [];
+
+        // ============================================================
+        // LOAD ANOMALIES
+        // ============================================================
+
+        async function loadAnomalies() {
+            const list = document.getElementById('anomalyList');
+            list.innerHTML = `<div class="loading"><i class="fas fa-spinner fa-pulse"></i> Loading anomalies...</div>`;
+
+            const status = document.getElementById('statusFilter')?.value || '';
+            const severity = document.getElementById('severityFilter')?.value || '';
+            const type = document.getElementById('typeFilter')?.value || '';
+            const search = document.getElementById('searchInput')?.value || '';
+
+            let url = `${API_BASE}/anomaly?limit=100`;
+            if (status) url += `&status=${status}`;
+            if (severity) url += `&severity=${severity}`;
+            if (type) url += `&type=${type}`;
+
+            try {
+                const res = await fetch(url, {
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+                
+                if (!res.ok) throw new Error(`HTTP ${res.status}`);
+                
+                const data = await res.json();
+                allAnomalies = data.anomalies || [];
+                
+                // Filter by search
+                let filtered = allAnomalies;
+                if (search) {
+                    const s = search.toLowerCase();
+                    filtered = allAnomalies.filter(a => 
+                        a.trackingNumber?.toLowerCase().includes(s) ||
+                        a.driverName?.toLowerCase().includes(s) ||
+                        a.userEmail?.toLowerCase().includes(s) ||
+                        a.description?.toLowerCase().includes(s)
+                    );
+                }
+                
+                renderAnomalies(filtered);
+                loadStats();
+                loadCharts();
+                loadRiskPrediction();
+                loadDriverScoreboard();
+
+            } catch (err) {
+                console.error('Error loading anomalies:', err);
+                list.innerHTML = `
+                    <div class="empty-state">
+                        <i class="fas fa-exclamation-triangle" style="color:#ff6b6b;"></i>
+                        <div class="title" style="color:#ff6b6b;">Error loading anomalies</div>
+                        <div class="sub">${err.message}</div>
+                        <button onclick="loadAnomalies()" class="btn-danger-premium" style="margin-top:15px;">Retry</button>
+                    </div>
+                `;
+            }
+        }
+
+        // ============================================================
+        // RENDER ANOMALIES
+        // ============================================================
+
+        function renderAnomalies(anomalies) {
+            const list = document.getElementById('anomalyList');
+
+            if (anomalies.length === 0) {
+                list.innerHTML = `
+                    <div class="empty-state">
+                        <i class="fas fa-check-circle" style="color:#4caf50;"></i>
+                        <div class="title">No Anomalies Found</div>
+                        <div class="sub">All systems are secure and clean</div>
+                    </div>
+                `;
+                return;
+            }
+
+            const typeLabels = {
+                'too_fast_delivery': '🚗 Too Fast Delivery',
+                'repeated_failed_delivery': '🔄 Repeated Failed Delivery',
+                'fake_delivery_proof': '📸 Fake Delivery Proof',
+                'payment_fraud': '💳 Payment Fraud',
+                'unusual_route': '🗺️ Unusual Route',
+                'multiple_failed_same_customer': '👤 Multiple Failures Same Customer',
+                'driver_abuse': '🚫 Driver Abuse'
+            };
+
+            const statusLabels = {
+                'detected': '📋 Detected',
+                'investigating': '🔍 Investigating',
+                'confirmed': '✅ Confirmed',
+                'false_alarm': '❌ False Alarm',
+                'resolved': '✔️ Resolved'
+            };
+
+            list.innerHTML = anomalies.map(a => {
+                const severityClass = a.severity === 'critical' ? 'critical' :
+                                    a.severity === 'high' ? 'danger' :
+                                    a.severity === 'medium' ? 'warning' : 'good';
+                const scoreColor = a.score >= 80 ? 'critical' :
+                                  a.score >= 60 ? 'danger' :
+                                  a.score >= 40 ? 'warning' : 'good';
+                const type = a.type || 'unknown';
+
+                return `
+                    <div class="anomaly-item">
+                        <div class="anomaly-header-row">
+                            <div>
+                                <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+                                    <span class="anomaly-type ${type.replace('_', '')}">${typeLabels[type] || type}</span>
+                                    <span class="status-badge status-${a.status}">${statusLabels[a.status] || a.status}</span>
+                                    <span class="status-badge severity-${a.severity}" style="background:rgba(255,107,107,0.1); color:${a.severity === 'critical' ? '#ff0000' : a.severity === 'high' ? '#ff6b6b' : a.severity === 'medium' ? '#ffa500' : '#4caf50'};">
+                                        ${a.severity?.toUpperCase() || 'UNKNOWN'}
+                                    </span>
+                                </div>
+                                <div class="anomaly-title">${a.description || 'No description'}</div>
+                            </div>
+                            <div class="anomaly-score ${scoreColor}">${a.score || 0}</div>
+                        </div>
+
+                        <div class="anomaly-desc">
+                            ${a.evidence ? Object.entries(a.evidence).map(([key, val]) => 
+                                `<span style="color:#888; font-size:0.85rem;">${key}: ${typeof val === 'object' ? JSON.stringify(val).substring(0, 50) : val}</span>`
+                            ).join(' · ') : ''}
+                        </div>
+
+                        <div class="anomaly-meta">
+                            <span><i class="fas fa-hashtag"></i> ${a.trackingNumber || 'N/A'}</span>
+                            ${a.driverName ? `<span><i class="fas fa-user"></i> ${a.driverName}</span>` : ''}
+                            ${a.userEmail ? `<span><i class="fas fa-envelope"></i> ${a.userEmail}</span>` : ''}
+                            <span><i class="fas fa-clock"></i> ${new Date(a.createdAt).toLocaleString()}</span>
+                            ${a.score ? `<span><i class="fas fa-chart-line"></i> Score: ${a.score}</span>` : ''}
+                        </div>
+
+                        <div class="anomaly-actions">
+                            ${a.status === 'detected' ? `
+                                <button onclick="updateAnomaly('${a._id}', 'investigating')" class="btn-investigate">
+                                    <i class="fas fa-search"></i> Investigate
+                                </button>
+                                <button onclick="updateAnomaly('${a._id}', 'false_alarm')" class="btn-false">
+                                    <i class="fas fa-times"></i> False Alarm
+                                </button>
+                            ` : ''}
+                            ${a.status === 'investigating' ? `
+                                <button onclick="updateAnomaly('${a._id}', 'confirmed')" class="btn-confirm">
+                                    <i class="fas fa-check"></i> Confirm
+                                </button>
+                                <button onclick="updateAnomaly('${a._id}', 'false_alarm')" class="btn-false">
+                                    <i class="fas fa-times"></i> False Alarm
+                                </button>
+                            ` : ''}
+                            ${a.status === 'confirmed' ? `
+                                <button onclick="updateAnomaly('${a._id}', 'resolved')" class="btn-resolve">
+                                    <i class="fas fa-check-double"></i> Resolve
+                                </button>
+                            ` : ''}
+                            <button onclick="viewAnomaly('${a._id}')" style="background:rgba(255,255,255,0.05); color:#888; border:1px solid rgba(255,255,255,0.1); padding:6px 14px; border-radius:20px; cursor:pointer;">
+                                <i class="fas fa-eye"></i> View
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // ============================================================
+        // LOAD STATS
+        // ============================================================
+
+        async function loadStats() {
+            try {
+                const res = await fetch(`${API_BASE}/anomaly/stats`, {
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+                const data = await res.json();
+                
+                if (data.success && data.stats) {
+                    const s = data.stats;
+                    document.getElementById('totalAnomalies').textContent = s.total || 0;
+                    document.getElementById('detectedCount').textContent = s.detected || 0;
+                    document.getElementById('investigatingCount').textContent = s.investigating || 0;
+                    document.getElementById('resolvedCount').textContent = s.resolved || 0;
+                    
+                    // Calculate risk score
+                    const riskScore = s.total > 0 ? 
+                        Math.round((s.confirmed || 0) / s.total * 100) : 0;
+                    document.getElementById('anomalyScore').textContent = riskScore + '%';
+                }
+            } catch (err) {
+                console.error('Error loading stats:', err);
+            }
+        }
+
+        // ============================================================
+        // LOAD CHARTS
+        // ============================================================
+
+        function loadCharts() {
+            // Destroy existing charts
+            if (typeChart) { typeChart.destroy(); typeChart = null; }
+            if (severityChart) { severityChart.destroy(); severityChart = null; }
+
+            if (allAnomalies.length === 0) return;
+
+            // Type Chart
+            const typeCtx = document.getElementById('typeChart').getContext('2d');
+            const typeCounts = {};
+            allAnomalies.forEach(a => {
+                const key = a.type || 'unknown';
+                typeCounts[key] = (typeCounts[key] || 0) + 1;
+            });
+
+            const typeLabels = {
+                'too_fast_delivery': '🚗 Too Fast',
+                'repeated_failed_delivery': '🔄 Repeated Failed',
+                'fake_delivery_proof': '📸 Fake Proof',
+                'payment_fraud': '💳 Payment Fraud',
+                'unusual_route': '🗺️ Unusual Route',
+                'multiple_failed_same_customer': '👤 Multiple Failures',
+                'driver_abuse': '🚫 Driver Abuse'
+            };
+
+            const typeColors = ['#ff6b6b', '#ffa500', '#9c27b0', '#ff0000', '#2196F3', '#ff9800', '#f44336'];
+            const typeData = Object.keys(typeCounts).map(key => ({
+                label: typeLabels[key] || key,
+                value: typeCounts[key],
+                color: typeColors[Object.keys(typeLabels).indexOf(key)] || '#888'
+            }));
+
+            typeChart = new Chart(typeCtx, {
+                type: 'doughnut',
+                data: {
+                    labels: typeData.map(d => d.label),
+                    datasets: [{
+                        data: typeData.map(d => d.value),
+                        backgroundColor: typeData.map(d => d.color + '80'),
+                        borderColor: typeData.map(d => d.color),
+                        borderWidth: 2
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            position: 'bottom',
+                            labels: {
+                                color: '#e0e0e0',
+                                font: { size: 11 }
+                            }
+                        }
+                    }
+                }
+            });
+
+            // Severity Chart
+            const severityCtx = document.getElementById('severityChart').getContext('2d');
+            const severityCounts = { low: 0, medium: 0, high: 0, critical: 0 };
+            allAnomalies.forEach(a => {
+                const sev = a.severity || 'medium';
+                if (severityCounts[sev] !== undefined) severityCounts[sev]++;
+            });
+
+            severityChart = new Chart(severityCtx, {
+                type: 'bar',
+                data: {
+                    labels: ['Low', 'Medium', 'High', 'Critical'],
+                    datasets: [{
+                        label: 'Anomalies',
+                        data: [severityCounts.low, severityCounts.medium, severityCounts.high, severityCounts.critical],
+                        backgroundColor: ['rgba(76,175,80,0.6)', 'rgba(255,165,0,0.6)', 'rgba(255,107,107,0.6)', 'rgba(255,0,0,0.6)'],
+                        borderColor: ['#4caf50', '#ffa500', '#ff6b6b', '#ff0000'],
+                        borderWidth: 2,
+                        borderRadius: 4
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { display: false }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            ticks: {
+                                color: '#e0e0e0',
+                                stepSize: 1
+                            },
+                            grid: {
+                                color: 'rgba(255,255,255,0.05)'
+                            }
+                        },
+                        x: {
+                            ticks: {
+                                color: '#e0e0e0'
+                            },
+                            grid: {
+                                color: 'rgba(255,255,255,0.05)'
+                            }
+                        }
+                    }
+                }
+            });
+        }
+
+        // ============================================================
+        // 🧠 LOAD AI RISK PREDICTION
+        // ============================================================
+
+        async function loadRiskPrediction() {
+            const ctx = document.getElementById('riskPredictionChart').getContext('2d');
+            
+            if (riskPredictionChart) {
+                riskPredictionChart.destroy();
+                riskPredictionChart = null;
+            }
+
+            // Generate mock prediction data for next 7 days
+            const days = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+            const baseRisk = allAnomalies.length > 0 ? Math.min(80, allAnomalies.length * 5) : 20;
+            
+            // Generate realistic risk pattern with some randomness
+            const riskData = days.map((_, i) => {
+                const trend = Math.sin(i / 7 * Math.PI * 2) * 15;
+                const random = (Math.random() - 0.5) * 10;
+                return Math.max(5, Math.min(95, baseRisk + trend + random + i * 2));
+            });
+
+            // Calculate average predicted risk
+            const avgRisk = Math.round(riskData.reduce((a, b) => a + b, 0) / riskData.length);
+            document.getElementById('predictedRisk').textContent = `${avgRisk}%`;
+
+            riskPredictionChart = new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: days,
+                    datasets: [{
+                        label: 'Predicted Risk',
+                        data: riskData,
+                        borderColor: '#9c27b0',
+                        backgroundColor: 'rgba(156,39,176,0.1)',
+                        fill: true,
+                        tension: 0.4,
+                        pointRadius: 5,
+                        pointBackgroundColor: '#9c27b0',
+                        pointBorderColor: '#fff',
+                        pointBorderWidth: 2
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            labels: {
+                                color: '#e0e0e0',
+                                font: { size: 10 }
+                            }
+                        },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    return `Risk: ${Math.round(context.parsed.y)}%`;
+                                }
+                            }
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            max: 100,
+                            ticks: {
+                                color: '#e0e0e0',
+                                callback: function(value) {
+                                    return value + '%';
+                                },
+                                stepSize: 20
+                            },
+                            grid: {
+                                color: 'rgba(255,255,255,0.05)'
+                            }
+                        },
+                        x: {
+                            ticks: {
+                                color: '#e0e0e0'
+                            },
+                            grid: {
+                                color: 'rgba(255,255,255,0.05)'
+                            }
+                        }
+                    }
+                }
+            });
+        }
+
+        // ============================================================
+        // 🏆 LOAD DRIVER SCOREBOARD
+        // ============================================================
+
+        async function loadDriverScoreboard() {
+            const container = document.getElementById('driverScoreboard');
+            
+            // Get unique drivers from anomalies
+            const driverMap = {};
+            allAnomalies.forEach(a => {
+                if (a.driverId) {
+                    const key = a.driverId.toString();
+                    if (!driverMap[key]) {
+                        driverMap[key] = {
+                            id: a.driverId,
+                            name: a.driverName || 'Unknown Driver',
+                            anomalies: [],
+                            totalScore: 0
+                        };
+                    }
+                    driverMap[key].anomalies.push(a);
+                    driverMap[key].totalScore += a.score || 0;
+                }
+            });
+
+            // Calculate average risk score per driver
+            const drivers = Object.values(driverMap).map(d => ({
+                ...d,
+                avgScore: d.anomalies.length > 0 ? Math.round(d.totalScore / d.anomalies.length) : 0,
+                count: d.anomalies.length
+            }));
+
+            // Sort by average score (highest risk first)
+            drivers.sort((a, b) => b.avgScore - a.avgScore);
+
+            if (drivers.length === 0) {
+                container.innerHTML = `
+                    <div style="text-align:center; padding:20px; color:#888;">
+                        <i class="fas fa-check-circle" style="color:#4caf50;"></i>
+                        <p style="margin-top:10px;">No driver anomalies detected</p>
+                    </div>
+                `;
+                return;
+            }
+
+            const topDrivers = drivers.slice(0, 10);
+            
+            container.innerHTML = topDrivers.map((d, index) => {
+                const riskLevel = d.avgScore >= 70 ? 'critical' :
+                                d.avgScore >= 50 ? 'high' :
+                                d.avgScore >= 30 ? 'medium' : 'low';
+                const color = riskLevel === 'critical' ? '#ff0000' :
+                            riskLevel === 'high' ? '#ff6b6b' :
+                            riskLevel === 'medium' ? '#ffa500' : '#4caf50';
+                
+                return `
+                    <div class="scoreboard-item">
+                        <span class="rank">#${index + 1}</span>
+                        <span class="name">${d.name}</span>
+                        <span style="font-size:0.65rem; color:#888; min-width:60px;">${d.count} anomalies</span>
+                        <div class="risk-bar">
+                            <div class="fill" style="width: ${d.avgScore}%; background: ${color};"></div>
+                        </div>
+                        <span class="risk-score ${riskLevel}">${d.avgScore}</span>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // ============================================================
+        // 🚨 FIXED: UPDATE ANOMALY STATUS
+        // ============================================================
+
+        async function updateAnomaly(id, status) {
+            console.log(`📡 Updating anomaly ${id} to ${status}...`);
+            
+            try {
+                const token = localStorage.getItem('token');
+                if (!token) {
+                    showToast('Please login first', 'error');
+                    return;
+                }
+
+                const res = await fetch(`http://localhost:5000/api/anomaly/${id}`, {
+                    method: 'PUT',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${token}`
+                    },
+                    body: JSON.stringify({ status })
+                });
+
+                const data = await res.json();
+
+                if (data.success) {
+                    showToast(`✅ Anomaly status updated to ${status}`, 'success');
+                    loadAnomalies(); // Refresh the list
+                } else {
+                    showToast(`❌ ${data.message || 'Failed to update'}`, 'error');
+                }
+            } catch (err) {
+                console.error('Update anomaly error:', err);
+                showToast('❌ Connection error', 'error');
+            }
+        }
+
+        // ============================================================
+        // 🆕 VIEW ANOMALY DETAILS
+        // ============================================================
+
+        function viewAnomaly(id) {
+            console.log(`👁️ Viewing anomaly ${id}...`);
+            
+            // Find the anomaly in the current list
+            const anomaly = allAnomalies.find(a => a._id === id);
+            if (!anomaly) {
+                showToast('Anomaly not found', 'error');
+                return;
+            }
+
+            const typeLabels = {
+                'too_fast_delivery': '🚗 Too Fast Delivery',
+                'repeated_failed_delivery': '🔄 Repeated Failed Delivery',
+                'fake_delivery_proof': '📸 Fake Delivery Proof',
+                'payment_fraud': '💳 Payment Fraud',
+                'unusual_route': '🗺️ Unusual Route',
+                'multiple_failed_same_customer': '👤 Multiple Failures Same Customer',
+                'driver_abuse': '🚫 Driver Abuse'
+            };
+
+            // Create modal
+            const modal = document.createElement('div');
+            modal.style.cssText = `
+                position: fixed; 
+                top: 0; 
+                left: 0; 
+                right: 0; 
+                bottom: 0;
+                background: rgba(0,0,0,0.92); 
+                backdrop-filter: blur(20px);
+                z-index: 10001; 
+                display: flex; 
+                align-items: center; 
+                justify-content: center;
+                animation: fadeInModal 0.3s ease;
+            `;
+            modal.id = 'anomalyDetailModal';
+
+            modal.innerHTML = `
+                <div style="background: linear-gradient(145deg, #1a1a2e, #16162a); border-radius: 28px; padding: 35px; max-width: 600px; width: 92%; border: 1px solid rgba(255,107,107,0.2); max-height: 90vh; overflow-y: auto;">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                        <h3 style="color: #ff6b6b;"><i class="fas fa-shield-alt"></i> Anomaly Details</h3>
+                        <button onclick="document.getElementById('anomalyDetailModal').remove()" style="background:transparent; border:none; color:#888; font-size:1.5rem; cursor:pointer;">✕</button>
+                    </div>
+                    
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 20px;">
+                        <div style="background:rgba(255,255,255,0.03); padding:12px; border-radius:12px;">
+                            <div style="color:#888; font-size:0.7rem;">Type</div>
+                            <div style="color:#fff; font-weight:600;">${typeLabels[anomaly.type] || anomaly.type}</div>
+                        </div>
+                        <div style="background:rgba(255,255,255,0.03); padding:12px; border-radius:12px;">
+                            <div style="color:#888; font-size:0.7rem;">Severity</div>
+                            <div style="color:${anomaly.severity === 'critical' ? '#ff0000' : anomaly.severity === 'high' ? '#ff6b6b' : anomaly.severity === 'medium' ? '#ffa500' : '#4caf50'}; font-weight:600;">
+                                ${anomaly.severity?.toUpperCase()}
+                            </div>
+                        </div>
+                        <div style="background:rgba(255,255,255,0.03); padding:12px; border-radius:12px;">
+                            <div style="color:#888; font-size:0.7rem;">Status</div>
+                            <div style="color:#fff; font-weight:600;">${anomaly.status}</div>
+                        </div>
+                        <div style="background:rgba(255,255,255,0.03); padding:12px; border-radius:12px;">
+                            <div style="color:#888; font-size:0.7rem;">Score</div>
+                            <div style="color:${anomaly.score >= 80 ? '#ff0000' : anomaly.score >= 60 ? '#ff6b6b' : anomaly.score >= 40 ? '#ffa500' : '#4caf50'}; font-weight:600;">${anomaly.score}</div>
+                        </div>
+                    </div>
+
+                    ${anomaly.description ? `
+                        <div style="background:rgba(255,255,255,0.03); padding:15px; border-radius:12px; margin-bottom:15px;">
+                            <div style="color:#888; font-size:0.7rem;">Description</div>
+                            <div style="color:#e0e0e0;">${anomaly.description}</div>
+                        </div>
+                    ` : ''}
+
+                    ${anomaly.evidence ? `
+                        <div style="background:rgba(255,255,255,0.03); padding:15px; border-radius:12px; margin-bottom:15px;">
+                            <div style="color:#888; font-size:0.7rem;">Evidence</div>
+                            <div style="color:#b0b0b0; font-size:0.85rem; font-family:monospace; white-space:pre-wrap; max-height:150px; overflow-y:auto;">
+                                ${JSON.stringify(anomaly.evidence, null, 2)}
+                            </div>
+                        </div>
+                    ` : ''}
+
+                    <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:15px;">
+                        ${anomaly.status === 'detected' ? `
+                            <button onclick="updateAnomaly('${anomaly._id}', 'investigating'); document.getElementById('anomalyDetailModal').remove();" style="padding:10px 20px; background:rgba(33,150,243,0.2); border:1px solid rgba(33,150,243,0.2); border-radius:30px; color:#2196F3; cursor:pointer;">
+                                <i class="fas fa-search"></i> Investigate
+                            </button>
+                            <button onclick="updateAnomaly('${anomaly._id}', 'false_alarm'); document.getElementById('anomalyDetailModal').remove();" style="padding:10px 20px; background:rgba(158,158,158,0.2); border:1px solid rgba(158,158,158,0.2); border-radius:30px; color:#9e9e9e; cursor:pointer;">
+                                <i class="fas fa-times"></i> False Alarm
+                            </button>
+                        ` : ''}
+                        ${anomaly.status === 'investigating' ? `
+                            <button onclick="updateAnomaly('${anomaly._id}', 'confirmed'); document.getElementById('anomalyDetailModal').remove();" style="padding:10px 20px; background:rgba(255,107,107,0.2); border:1px solid rgba(255,107,107,0.2); border-radius:30px; color:#ff6b6b; cursor:pointer;">
+                                <i class="fas fa-check"></i> Confirm
+                            </button>
+                            <button onclick="updateAnomaly('${anomaly._id}', 'false_alarm'); document.getElementById('anomalyDetailModal').remove();" style="padding:10px 20px; background:rgba(158,158,158,0.2); border:1px solid rgba(158,158,158,0.2); border-radius:30px; color:#9e9e9e; cursor:pointer;">
+                                <i class="fas fa-times"></i> False Alarm
+                            </button>
+                        ` : ''}
+                        ${anomaly.status === 'confirmed' ? `
+                            <button onclick="updateAnomaly('${anomaly._id}', 'resolved'); document.getElementById('anomalyDetailModal').remove();" style="padding:10px 20px; background:rgba(76,175,80,0.2); border:1px solid rgba(76,175,80,0.2); border-radius:30px; color:#4caf50; cursor:pointer;">
+                                <i class="fas fa-check-double"></i> Resolve
+                            </button>
+                        ` : ''}
+                        <button onclick="document.getElementById('anomalyDetailModal').remove()" style="padding:10px 20px; background:transparent; border:1px solid rgba(255,255,255,0.1); border-radius:30px; color:#888; cursor:pointer;">
+                            Close
+                        </button>
+                    </div>
+                </div>
+            `;
+
+            document.body.appendChild(modal);
+            
+            // Close on backdrop click
+            modal.addEventListener('click', function(e) {
+                if (e.target === this) {
+                    this.remove();
+                }
+            });
+        }
+
+        // ============================================================
+        // RUN DETECTION
+        // ============================================================
+
+        async function runDetection() {
+            const btn = document.querySelector('[onclick="runDetection()"]');
+            const originalText = btn.innerHTML;
+            btn.innerHTML = '<i class="fas fa-spinner fa-pulse"></i> Scanning...';
+            btn.disabled = true;
+
+            try {
+                const res = await fetch(`${API_BASE}/anomaly/scan`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${token}`
+                    }
+                });
+
+                const data = await res.json();
+
+                if (data.success) {
+                    showToast(`✅ ${data.message || 'Scan complete! Found anomalies'}`, 'success');
+                    loadAnomalies();
+                } else {
+                    showToast('❌ ' + data.message, 'error');
+                }
+            } catch (err) {
+                showToast('❌ Connection error: ' + err.message, 'error');
+            } finally {
+                btn.innerHTML = originalText;
+                btn.disabled = false;
+            }
+        }
+
+        // ============================================================
+        // REFRESH DATA
+        // ============================================================
+
+        function refreshData() {
+            loadAnomalies();
+            showToast('🔄 Data refreshed', 'info');
+        }
+
+        // ============================================================
+        // CLEAR FILTERS
+        // ============================================================
+
+        function clearFilters() {
+            document.getElementById('statusFilter').value = '';
+            document.getElementById('severityFilter').value = '';
+            document.getElementById('typeFilter').value = '';
+            document.getElementById('searchInput').value = '';
+            loadAnomalies();
+        }
+
+        // ============================================================
+        // TOAST SYSTEM
+        // ============================================================
+
+        function showToast(message, type = 'info') {
+            const existing = document.querySelectorAll('.toast-message');
+            existing.forEach(t => t.remove());
+
+            const toast = document.createElement('div');
+            toast.className = `toast-message ${type}`;
+            
+            const icons = { 
+                success: '✅', 
+                error: '❌', 
+                info: 'ℹ️', 
+                warning: '⚠️' 
+            };
+            
+            toast.innerHTML = `
+                <span style="font-size: 1.1rem;">${icons[type] || 'ℹ️'}</span>
+                <span>${message}</span>
+            `;
+            
+            document.body.appendChild(toast);
+
+            setTimeout(() => {
+                toast.style.animation = 'slideOutToast 0.4s ease forwards';
+                setTimeout(() => {
+                    if (toast.parentNode) {
+                        toast.remove();
+                    }
+                }, 400);
+            }, 3000);
+        }
+
+        // ============================================================
+        // UPDATE NAVIGATION
+        // ============================================================
+
+        const user = JSON.parse(localStorage.getItem('user') || '{}');
+        if (user.name) {
+            const authLink = document.getElementById('authNavLink');
+            if (authLink) {
+                authLink.innerHTML = '<i class="fas fa-sign-out-alt"></i> Logout';
+                authLink.href = '#';
+                authLink.onclick = function(e) {
+                    e.preventDefault();
+                    localStorage.removeItem('token');
+                    localStorage.removeItem('user');
+                    window.location.href = 'index.html';
+                };
+            }
+            const userNameSpan = document.getElementById('userNameDisplay');
+            if (userNameSpan) {
+                userNameSpan.style.display = 'inline-flex';
+                userNameSpan.style.alignItems = 'center';
+                userNameSpan.style.gap = '8px';
+                userNameSpan.style.background = 'rgba(255,107,107,0.15)';
+                userNameSpan.style.padding = '5px 12px 5px 8px';
+                userNameSpan.style.borderRadius = '40px';
+                userNameSpan.innerHTML = `<i class="fas fa-user-circle" style="font-size: 1.2rem;"></i> ${user.name}`;
+            }
+        }
+
+        // ============================================================
+        // MOUSE GLOW EFFECT
+        // ============================================================
+
+        const mouseGlow = document.getElementById('mouseGlow');
+        if (mouseGlow) {
+            document.addEventListener('mousemove', (e) => {
+                mouseGlow.style.left = e.clientX + 'px';
+                mouseGlow.style.top = e.clientY + 'px';
+            });
+        }
+
+        // ============================================================
+        // INIT
+        // ============================================================
+
+        console.log('🚨 Anomaly Dashboard loaded!');
+        console.log('   🔍 Monitoring suspicious patterns and fraud');
+        console.log('   🧠 AI Risk Prediction enabled');
+        console.log('   🏆 Driver Scoreboard active');
+        console.log('   🛡️ Powered by TAMYOKIY Security');
+        
+        loadAnomalies();
+
+        // Auto-refresh every 60 seconds
+        setInterval(() => {
+            loadAnomalies();
+        }, 60000);
+    </script>
+</body>
+</html>

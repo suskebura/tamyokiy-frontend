@@ -1,0 +1,818 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>💬 Live Chat | TAMYOKIY Logistics</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #050505;
+            color: white;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* ===== NAVIGATION ===== */
+        .clean-nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            padding: 0.8rem 5%;
+            background: rgba(0, 0, 0, 0.95);
+            backdrop-filter: blur(16px);
+            border-bottom: 1px solid rgba(212, 175, 55, 0.15);
+        }
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 0.8rem;
+        }
+        .nav-brand { display: flex; align-items: center; gap: 10px; }
+        .brand-logo-img { width: 40px; height: 40px; object-fit: contain; border-radius: 8px; }
+        .brand-main { font-size: 1.1rem; font-weight: 800; color: #FFFFFF; }
+        .brand-sub { font-size: 0.55rem; font-weight: 600; color: #D4AF37; letter-spacing: 1.5px; }
+        .nav-links { display: flex; gap: 1rem; flex-wrap: wrap; align-items: center; }
+        .nav-link { color: #e0e0e0; text-decoration: none; font-size: 0.8rem; font-weight: 500; transition: color 0.3s; padding: 4px 0; }
+        .nav-link:hover, .nav-link.active { color: #D4AF37; }
+
+        /* ===== CHAT CONTAINER ===== */
+        .chat-wrapper {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            padding: 100px 20px 40px;
+            width: 100%;
+        }
+        .chat-container {
+            max-width: 1100px;
+            width: 100%;
+            background: rgba(15, 15, 25, 0.92);
+            backdrop-filter: blur(20px);
+            border-radius: 28px;
+            border: 1px solid rgba(212, 175, 55, 0.15);
+            overflow: hidden;
+            box-shadow: 0 30px 80px rgba(0, 0, 0, 0.6);
+            animation: fadeInUp 0.5s ease;
+        }
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ===== CHAT HEADER ===== */
+        .chat-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 18px 28px;
+            background: rgba(212, 175, 55, 0.04);
+            border-bottom: 1px solid rgba(212, 175, 55, 0.08);
+        }
+        .chat-header-left { display: flex; align-items: center; gap: 14px; }
+        .chat-header-left .icon {
+            width: 44px; height: 44px;
+            background: linear-gradient(135deg, #D4AF37, #FFD700);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            color: #050505;
+        }
+        .chat-header-left h1 { color: #D4AF37; font-size: 1.4rem; font-weight: 700; }
+        .chat-header-left h1 span { color: #888; font-weight: 400; font-size: 0.85rem; }
+        .chat-header-right { display: flex; align-items: center; gap: 14px; }
+        .unread-badge {
+            background: #ff6b6b;
+            color: white;
+            padding: 4px 16px;
+            border-radius: 30px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            animation: pulseBadge 2s infinite;
+        }
+        @keyframes pulseBadge { 0%,100% { transform: scale(1); } 50% { transform: scale(1.05); } }
+        .close-btn { color: #888; background: none; border: none; font-size: 1.3rem; cursor: pointer; transition: color 0.3s; }
+        .close-btn:hover { color: #ff6b6b; }
+
+        /* ===== CHAT BODY ===== */
+        .chat-body {
+            display: grid;
+            grid-template-columns: 320px 1fr;
+            min-height: 520px;
+            max-height: 600px;
+        }
+
+        /* ===== SIDEBAR ===== */
+        .chat-sidebar {
+            background: rgba(0, 0, 0, 0.2);
+            border-right: 1px solid rgba(212, 175, 55, 0.06);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+        .chat-sidebar-header {
+            padding: 14px 20px;
+            background: rgba(212, 175, 55, 0.04);
+            border-bottom: 1px solid rgba(212, 175, 55, 0.06);
+            font-weight: 600;
+            color: #D4AF37;
+            font-size: 0.85rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-shrink: 0;
+        }
+        .chat-sidebar-header .count { font-size: 0.65rem; color: #666; font-weight: 400; }
+        .conversation-list {
+            overflow-y: auto;
+            flex: 1;
+            padding: 6px 8px;
+        }
+        .conversation-list::-webkit-scrollbar { width: 4px; }
+        .conversation-list::-webkit-scrollbar-thumb { background: rgba(212, 175, 55, 0.25); border-radius: 10px; }
+        .conversation-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 14px;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-bottom: 2px;
+        }
+        .conversation-item:hover { background: rgba(212, 175, 55, 0.06); }
+        .conversation-item.active { background: rgba(212, 175, 55, 0.1); border-left: 3px solid #D4AF37; }
+        .conversation-item .avatar {
+            width: 40px; height: 40px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #D4AF37, #FFD700);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            color: #050505;
+            flex-shrink: 0;
+            font-size: 0.85rem;
+        }
+        .conversation-item .info { flex: 1; min-width: 0; }
+        .conversation-item .info .name {
+            font-weight: 600;
+            font-size: 0.85rem;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .conversation-item .info .name .role-badge {
+            font-size: 0.5rem;
+            background: rgba(212, 175, 55, 0.12);
+            color: #D4AF37;
+            padding: 2px 8px;
+            border-radius: 8px;
+            font-weight: 500;
+        }
+        .conversation-item .info .last-msg {
+            font-size: 0.7rem;
+            color: #777;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            margin-top: 2px;
+        }
+        .conversation-item .info .last-msg .sender-name { color: #D4AF37; }
+        .conversation-item .unread-dot {
+            width: 9px; height: 9px;
+            background: #ff6b6b;
+            border-radius: 50%;
+            flex-shrink: 0;
+            animation: pulse 2s infinite;
+        }
+        .conversation-item .time { font-size: 0.55rem; color: #555; flex-shrink: 0; }
+
+        /* ===== CHAT MAIN ===== */
+        .chat-main {
+            display: flex;
+            flex-direction: column;
+            background: rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+        .chat-main-header {
+            padding: 14px 24px;
+            background: rgba(212, 175, 55, 0.03);
+            border-bottom: 1px solid rgba(212, 175, 55, 0.06);
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            flex-shrink: 0;
+        }
+        .chat-main-header .avatar {
+            width: 36px; height: 36px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #D4AF37, #FFD700);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            color: #050505;
+            font-size: 0.8rem;
+            flex-shrink: 0;
+        }
+        .chat-main-header .chat-user-info .name { font-weight: 600; font-size: 0.95rem; }
+        .chat-main-header .chat-user-info .status { font-size: 0.6rem; color: #888; }
+        .chat-main-header .chat-user-info .status.online { color: #4caf50; }
+        .chat-main-header .chat-user-info .status.offline { color: #888; }
+
+        .chat-messages {
+            flex: 1;
+            overflow-y: auto;
+            padding: 20px 24px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        .chat-messages::-webkit-scrollbar { width: 4px; }
+        .chat-messages::-webkit-scrollbar-thumb { background: rgba(212, 175, 55, 0.2); border-radius: 10px; }
+
+        .message-wrapper { display: flex; margin-bottom: 4px; }
+        .message-wrapper.sent { justify-content: flex-end; }
+        .message-wrapper.received { justify-content: flex-start; }
+        .message-bubble {
+            max-width: 75%;
+            padding: 10px 16px;
+            border-radius: 16px;
+            font-size: 0.9rem;
+            line-height: 1.5;
+            word-wrap: break-word;
+            animation: messageIn 0.25s ease;
+        }
+        @keyframes messageIn {
+            from { opacity: 0; transform: translateY(8px) scale(0.98); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+        .message-bubble.sent {
+            background: linear-gradient(135deg, #D4AF37, #FFD700);
+            color: #050505;
+            border-bottom-right-radius: 4px;
+        }
+        .message-bubble.received {
+            background: rgba(255, 255, 255, 0.06);
+            color: #e0e0e0;
+            border-bottom-left-radius: 4px;
+        }
+        .message-bubble .msg-subject { font-size: 0.6rem; font-weight: 600; margin-bottom: 3px; opacity: 0.6; }
+        .message-bubble .msg-sender { font-size: 0.6rem; font-weight: 600; margin-bottom: 3px; opacity: 0.5; }
+        .message-bubble .msg-time { font-size: 0.55rem; opacity: 0.4; margin-top: 4px; display: block; }
+        .message-bubble .msg-read { font-size: 0.5rem; color: #4caf50; margin-left: 4px; }
+
+        .empty-state {
+            text-align: center;
+            padding: 50px 20px;
+            color: #555;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+        .empty-state i { font-size: 3rem; display: block; margin-bottom: 12px; opacity: 0.15; color: #D4AF37; }
+        .empty-state .title { font-size: 1rem; color: #888; margin-bottom: 4px; }
+        .empty-state .sub { font-size: 0.8rem; color: #555; }
+
+        .typing-indicator {
+            display: none;
+            padding: 4px 24px 10px;
+            color: #888;
+            font-size: 0.75rem;
+        }
+        .typing-indicator.show { display: block; }
+        .typing-indicator .dots { display: inline-block; animation: dots 1.4s infinite; }
+
+        .chat-input-area {
+            padding: 14px 24px 18px;
+            border-top: 1px solid rgba(212, 175, 55, 0.06);
+            display: flex;
+            gap: 12px;
+            flex-shrink: 0;
+            background: rgba(0, 0, 0, 0.15);
+        }
+        .chat-input-area input {
+            flex: 1;
+            padding: 12px 18px;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(212, 175, 55, 0.12);
+            border-radius: 30px;
+            color: white;
+            font-size: 0.9rem;
+            outline: none;
+            transition: all 0.3s ease;
+            font-family: 'Inter', sans-serif;
+        }
+        .chat-input-area input:focus {
+            border-color: #D4AF37;
+            background: rgba(212, 175, 55, 0.05);
+            box-shadow: 0 0 30px rgba(212, 175, 55, 0.03);
+        }
+        .chat-input-area input::placeholder { color: #555; }
+        .chat-input-area input:disabled { opacity: 0.4; cursor: not-allowed; }
+        .chat-input-area .send-btn {
+            padding: 12px 26px;
+            background: linear-gradient(135deg, #D4AF37, #FFD700);
+            border: none;
+            border-radius: 30px;
+            color: #050505;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 0.85rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            white-space: nowrap;
+            font-family: 'Inter', sans-serif;
+        }
+        .chat-input-area .send-btn:hover {
+            transform: scale(1.03);
+            box-shadow: 0 4px 25px rgba(212, 175, 55, 0.35);
+        }
+        .chat-input-area .send-btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+
+        @media (max-width: 820px) {
+            .chat-body { grid-template-columns: 1fr; min-height: 480px; max-height: 550px; }
+            .chat-sidebar { border-right: none; border-bottom: 1px solid rgba(212, 175, 55, 0.06); max-height: 220px; }
+            .chat-main { min-height: 380px; max-height: 450px; }
+            .chat-header { padding: 14px 20px; flex-wrap: wrap; gap: 8px; }
+            .chat-header-left h1 { font-size: 1.1rem; }
+            .chat-header-left .icon { width: 36px; height: 36px; font-size: 1rem; }
+            .chat-messages { padding: 14px 16px; }
+            .message-bubble { max-width: 88%; font-size: 0.85rem; padding: 8px 14px; }
+            .chat-input-area { padding: 10px 16px 14px; flex-wrap: wrap; }
+            .chat-input-area input { font-size: 0.85rem; padding: 10px 14px; }
+            .chat-input-area .send-btn { padding: 10px 18px; font-size: 0.8rem; }
+            .conversation-item { padding: 10px 12px; }
+            .conversation-item .avatar { width: 34px; height: 34px; font-size: 0.7rem; }
+            .conversation-item .info .name { font-size: 0.8rem; }
+            .chat-sidebar-header { padding: 10px 16px; font-size: 0.8rem; }
+        }
+        @media (max-width: 480px) {
+            .chat-wrapper { padding: 80px 10px 20px; }
+            .chat-container { border-radius: 16px; }
+            .chat-header { padding: 12px 16px; }
+            .chat-header-left h1 { font-size: 0.95rem; }
+            .chat-header-left h1 span { display: none; }
+            .chat-header-left .icon { width: 32px; height: 32px; font-size: 0.85rem; }
+            .unread-badge { font-size: 0.6rem; padding: 3px 12px; }
+            .chat-body { min-height: 400px; max-height: 480px; }
+            .chat-sidebar { max-height: 160px; }
+            .chat-main { min-height: 300px; max-height: 380px; }
+            .message-bubble { max-width: 95%; font-size: 0.8rem; padding: 8px 12px; }
+            .chat-messages { padding: 10px 12px; }
+            .chat-input-area input { font-size: 0.8rem; padding: 8px 12px; }
+            .chat-input-area .send-btn { padding: 8px 14px; font-size: 0.75rem; }
+            .conversation-item .avatar { width: 30px; height: 30px; font-size: 0.65rem; }
+            .conversation-item .info .name { font-size: 0.75rem; }
+            .conversation-item .info .last-msg { font-size: 0.6rem; }
+            .chat-sidebar-header { padding: 8px 12px; font-size: 0.7rem; }
+            .empty-state i { font-size: 2rem; }
+            .empty-state .title { font-size: 0.85rem; }
+            .empty-state .sub { font-size: 0.7rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ===== NAVIGATION ===== -->
+    <nav class="clean-nav">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <img src="logo.png" alt="TAMYOKIY" class="brand-logo-img">
+                <div class="brand-name">
+                    <span class="brand-main">TAMYOKIY</span>
+                    <span class="brand-sub">LOGISTICS INC.</span>
+                </div>
+            </div>
+            <div class="nav-links">
+                <a href="index.html" class="nav-link"><i class="fas fa-home"></i> Home</a>
+                <a href="dashboard.html" class="nav-link"><i class="fas fa-tachometer-alt"></i> Dashboard</a>
+                <a href="chat.html" class="nav-link active"><i class="fas fa-comment-dots"></i> Chat</a>
+                <a href="profile.html" class="nav-link" id="profileNavLink"><i class="fas fa-user"></i> Profile</a>
+                <a href="#" id="authNavLink" class="nav-link"><i class="fas fa-sign-out-alt"></i> Logout</a>
+                <span id="userNameDisplay" style="display: none;"></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ===== CHAT WRAPPER - CENTERED ===== -->
+    <div class="chat-wrapper">
+        <div class="chat-container">
+
+            <!-- ===== CHAT HEADER ===== -->
+            <div class="chat-header">
+                <div class="chat-header-left">
+                    <div class="icon">
+                        <i class="fas fa-comment-dots"></i>
+                    </div>
+                    <h1>
+                        Live Chat
+                        <span>— Connect with support</span>
+                    </h1>
+                </div>
+                <div class="chat-header-right">
+                    <span class="unread-badge" id="unreadBadge">0 unread</span>
+                    <button class="close-btn" onclick="window.location.href='dashboard.html'" title="Close Chat">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- ===== CHAT BODY ===== -->
+            <div class="chat-body">
+
+                <!-- ===== SIDEBAR ===== -->
+                <div class="chat-sidebar">
+                    <div class="chat-sidebar-header">
+                        <span><i class="fas fa-users"></i> Conversations</span>
+                        <span class="count" id="conversationCount">0</span>
+                    </div>
+                    <div class="conversation-list" id="conversationList">
+                        <div class="empty-state">
+                            <i class="fas fa-inbox"></i>
+                            <div class="title">No conversations</div>
+                            <div class="sub">Start a new chat</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ===== CHAT MAIN ===== -->
+                <div class="chat-main">
+
+                    <!-- Header -->
+                    <div class="chat-main-header" id="chatHeader">
+                        <div class="avatar" id="chatAvatar">?</div>
+                        <div class="chat-user-info">
+                            <div class="name" id="chatPartnerName">Select a conversation</div>
+                            <div class="status offline" id="chatPartnerStatus">Click a chat to start</div>
+                        </div>
+                    </div>
+
+                    <!-- Messages -->
+                    <div class="chat-messages" id="chatMessages">
+                        <div class="empty-state">
+                            <i class="fas fa-comment"></i>
+                            <div class="title">No messages yet</div>
+                            <div class="sub">Select a conversation to start chatting</div>
+                        </div>
+                    </div>
+
+                    <!-- Typing Indicator -->
+                    <div class="typing-indicator" id="typingIndicator">
+                        <span>Someone is typing<span class="dots">...</span></span>
+                    </div>
+
+                    <!-- Input -->
+                    <div class="chat-input-area">
+                        <input type="text" id="messageInput" 
+                               placeholder="Type your message here..." 
+                               onkeypress="if(event.key==='Enter') sendMessage()">
+                        <button class="send-btn" id="sendBtn" onclick="sendMessage()">
+                            <i class="fas fa-paper-plane"></i> Send
+                        </button>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== JAVASCRIPT ===== -->
+    <script>
+        // ============================================================
+        // 💬 CHAT SYSTEM - FULLY FUNCTIONAL
+        // ============================================================
+
+        const API_BASE = 'http://localhost:5000/api';
+        let currentConversationId = null;
+        let currentPartner = null;
+        let messageInterval = null;
+        let isTyping = false;
+
+        // Get current user
+        const token = localStorage.getItem('token');
+        const user = JSON.parse(localStorage.getItem('user') || '{}');
+
+        if (!token) {
+            window.location.href = 'login.html';
+        }
+
+        // Update auth navigation
+        document.getElementById('authNavLink').innerHTML = '<i class="fas fa-sign-out-alt"></i> Logout';
+        document.getElementById('authNavLink').onclick = function(e) {
+            e.preventDefault();
+            localStorage.removeItem('token');
+            localStorage.removeItem('user');
+            window.location.href = 'login.html';
+        };
+
+        if (user.name) {
+            document.getElementById('userNameDisplay').style.display = 'inline-block';
+            document.getElementById('userNameDisplay').innerHTML = `<i class="fas fa-user-circle"></i> ${user.name}`;
+        }
+
+        // ============================================================
+        // 📥 LOAD CONVERSATIONS
+        // ============================================================
+
+        async function loadConversations() {
+            try {
+                const res = await fetch(`${API_BASE}/chat/conversations`, {
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+                const data = await res.json();
+
+                const list = document.getElementById('conversationList');
+
+                if (!data.success || data.conversations.length === 0) {
+                    list.innerHTML = `
+                        <div class="empty-state">
+                            <i class="fas fa-inbox"></i>
+                            <div class="title">No conversations</div>
+                            <div class="sub">Start a new chat with support</div>
+                        </div>
+                    `;
+                    document.getElementById('conversationCount').textContent = '0 conversations';
+                    return;
+                }
+
+                document.getElementById('conversationCount').textContent = 
+                    `${data.conversations.length} conversations`;
+
+                let totalUnread = 0;
+                list.innerHTML = data.conversations.map(conv => {
+                    const partner = conv.partner;
+                    const lastMsg = conv.lastMessage;
+                    const unread = conv.unreadCount || 0;
+                    totalUnread += unread;
+
+                    const initial = partner.name ? partner.name.charAt(0).toUpperCase() : '?';
+                    const roleBadge = partner.role === 'admin' ? '👑 Admin' :
+                        partner.role === 'driver' ? '🚚 Driver' : '👤 Client';
+                    const lastMsgPreview = lastMsg ? lastMsg.message.substring(0, 50) : 'No messages';
+                    const time = lastMsg ? new Date(lastMsg.createdAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) : '';
+
+                    return `
+                        <div class="conversation-item ${currentConversationId === partner._id ? 'active' : ''}" 
+                             onclick="loadConversation('${partner._id}', '${partner.name}', '${partner.role}')">
+                            <div class="avatar">${initial}</div>
+                            <div class="info">
+                                <div class="name">
+                                    ${partner.name}
+                                    <span class="role-badge">${roleBadge}</span>
+                                </div>
+                                <div class="last-msg">
+                                    ${lastMsg ? `<span class="sender-name">${lastMsg.sender.name}:</span>` : ''}
+                                    ${lastMsgPreview}${lastMsgPreview.length >= 50 ? '...' : ''}
+                                </div>
+                            </div>
+                            ${unread > 0 ? `<div class="unread-dot"></div>` : ''}
+                            <div class="time">${time}</div>
+                        </div>
+                    `;
+                }).join('');
+
+                document.getElementById('unreadBadge').textContent = totalUnread > 0 ? `${totalUnread} unread` : '0 unread';
+
+            } catch (err) {
+                console.error('Load conversations error:', err);
+            }
+        }
+
+        // ============================================================
+        // 💬 LOAD CONVERSATION MESSAGES
+        // ============================================================
+
+        async function loadConversation(userId, name, role) {
+            currentConversationId = userId;
+            currentPartner = { _id: userId, name, role };
+
+            // Update header
+            document.getElementById('chatPartnerName').textContent = name;
+            document.getElementById('chatPartnerStatus').textContent = 
+                role === 'admin' ? '👑 Admin • Online' :
+                role === 'driver' ? '🚚 Driver' : '👤 Client';
+            document.getElementById('chatPartnerStatus').className = `status online`;
+            document.getElementById('chatAvatar').textContent = name.charAt(0).toUpperCase();
+
+            const messagesContainer = document.getElementById('chatMessages');
+            messagesContainer.innerHTML = `
+                <div class="empty-state">
+                    <i class="fas fa-spinner fa-pulse"></i>
+                    <div class="title">Loading messages...</div>
+                </div>
+            `;
+
+            try {
+                const res = await fetch(`${API_BASE}/chat/conversation/${userId}`, {
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+                const data = await res.json();
+
+                if (!data.success || data.messages.length === 0) {
+                    messagesContainer.innerHTML = `
+                        <div class="empty-state">
+                            <i class="fas fa-comment"></i>
+                            <div class="title">No messages yet</div>
+                            <div class="sub">Send a message to start the conversation</div>
+                        </div>
+                    `;
+                    return;
+                }
+
+                let html = '';
+                data.messages.forEach(msg => {
+                    const isMine = msg.sender._id === user.id;
+                    const senderName = msg.sender.name;
+                    const time = new Date(msg.createdAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+
+                    html += `
+                        <div class="message-wrapper ${isMine ? 'sent' : 'received'}">
+                            <div class="message-bubble ${isMine ? 'sent' : 'received'}">
+                                ${!isMine ? `<div class="msg-sender">${senderName}</div>` : ''}
+                                ${msg.subject ? `<div class="msg-subject">📌 ${msg.subject}</div>` : ''}
+                                ${msg.message}
+                                <span class="msg-time">${time} ${isMine ? '✓' : ''}</span>
+                            </div>
+                        </div>
+                    `;
+                });
+
+                messagesContainer.innerHTML = html;
+                messagesContainer.scrollTop = messagesContainer.scrollHeight;
+
+                // Mark as read
+                await fetch(`${API_BASE}/chat/mark-read/${userId}`, {
+                    method: 'PUT',
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+
+                // Reload conversations to update unread count
+                loadConversations();
+
+            } catch (err) {
+                console.error('Load conversation error:', err);
+                messagesContainer.innerHTML = `
+                    <div class="empty-state">
+                        <i class="fas fa-exclamation-triangle" style="color:#ff6b6b;"></i>
+                        <div class="title" style="color:#ff6b6b;">Error loading messages</div>
+                        <div class="sub">Please try again</div>
+                    </div>
+                `;
+            }
+        }
+
+        // ============================================================
+        // 📤 SEND MESSAGE
+        // ============================================================
+
+        async function sendMessage() {
+            const input = document.getElementById('messageInput');
+            const message = input.value.trim();
+            const sendBtn = document.getElementById('sendBtn');
+
+            if (!message) return;
+            if (!currentConversationId) {
+                // If no conversation selected, get list of admins to chat with
+                try {
+                    const res = await fetch(`${API_BASE}/chat/users`, {
+                        headers: { 'Authorization': `Bearer ${token}` }
+                    });
+                    const data = await res.json();
+                    if (data.users && data.users.length > 0) {
+                        const admin = data.users[0];
+                        loadConversation(admin._id, admin.name, admin.role);
+                        // Wait a moment then try again
+                        setTimeout(() => {
+                            sendMessage();
+                        }, 500);
+                        return;
+                    } else {
+                        alert('No support staff available. Please try again later.');
+                        return;
+                    }
+                } catch (err) {
+                    alert('Error finding support staff. Please try again.');
+                    return;
+                }
+            }
+
+            sendBtn.disabled = true;
+            sendBtn.innerHTML = '<i class="fas fa-spinner fa-pulse"></i>';
+
+            try {
+                const res = await fetch(`${API_BASE}/chat/send`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${token}`
+                    },
+                    body: JSON.stringify({
+                        receiverId: currentConversationId,
+                        message: message,
+                        subject: 'Chat Message'
+                    })
+                });
+
+                const data = await res.json();
+
+                if (data.success) {
+                    input.value = '';
+                    // Reload conversation
+                    loadConversation(currentConversationId, currentPartner.name, currentPartner.role);
+                } else {
+                    alert('Error: ' + data.message);
+                }
+            } catch (err) {
+                console.error('Send message error:', err);
+                alert('Error sending message');
+            }
+
+            sendBtn.disabled = false;
+            sendBtn.innerHTML = '<i class="fas fa-paper-plane"></i> Send';
+        }
+
+        // ============================================================
+        // 🔄 AUTO REFRESH
+        // ============================================================
+
+        function startAutoRefresh() {
+            if (messageInterval) clearInterval(messageInterval);
+            messageInterval = setInterval(() => {
+                if (currentConversationId) {
+                    loadConversation(currentConversationId, currentPartner.name, currentPartner.role);
+                }
+                loadConversations();
+            }, 5000);
+        }
+
+        // ============================================================
+        // 🚀 INIT
+        // ============================================================
+
+        document.addEventListener('DOMContentLoaded', function() {
+            loadConversations();
+            startAutoRefresh();
+
+            // Auto-select first conversation after 1 second
+            setTimeout(() => {
+                const firstItem = document.querySelector('.conversation-item');
+                if (firstItem) {
+                    firstItem.click();
+                } else {
+                    // No conversations, try to load available users
+                    fetch(`${API_BASE}/chat/users`, {
+                        headers: { 'Authorization': `Bearer ${token}` }
+                    })
+                    .then(res => res.json())
+                    .then(data => {
+                        if (data.users && data.users.length > 0) {
+                            const admin = data.users[0];
+                            loadConversation(admin._id, admin.name, admin.role);
+                        }
+                    })
+                    .catch(err => console.log('No users available'));
+                }
+            }, 1000);
+        });
+
+        window.addEventListener('beforeunload', function() {
+            if (messageInterval) clearInterval(messageInterval);
+        });
+
+        // ============================================================
+        // ✅ ENTER KEY SUPPORT
+        // ============================================================
+
+        document.getElementById('messageInput').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                e.preventDefault();
+                sendMessage();
+            }
+        });
+
+        console.log('💬 Chat system initialized successfully!');
+        console.log('👤 Logged in as:', user.name);
+    </script>
+
+</body>
+</html>

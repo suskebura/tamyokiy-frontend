@@ -1027,6 +1027,90 @@
     </section>
 
     <div class="gold-divider">━━━━━━━━━━━━ ✦ ━━━━━━━━━━━━</div>
+    <!-- ===== FLOATING CHAT BUTTON ===== -->
+<button class="chat-toggle-btn" id="chatToggleBtn" onclick="toggleChat()">
+    <i class="fas fa-comment-dots"></i>
+    <span class="chat-badge" id="chatBadge">0</span>
+</button>
+
+<!-- ===== CHAT MODAL (Popup in Center) ===== -->
+<div class="chat-modal-overlay" id="chatModal">
+    <div class="chat-modal">
+        
+        <!-- Chat Header -->
+        <div class="chat-modal-header">
+            <div class="chat-modal-header-left">
+                <div class="chat-modal-icon">
+                    <i class="fas fa-comment-dots"></i>
+                </div>
+                <div>
+                    <h3>Live Chat</h3>
+                    <span class="chat-status">We're here to help!</span>
+                </div>
+            </div>
+            <button class="chat-modal-close" onclick="toggleChat()">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+
+        <!-- Chat Body -->
+        <div class="chat-modal-body">
+            
+            <!-- Conversations List -->
+            <div class="chat-modal-sidebar" id="chatModalSidebar">
+                <div class="chat-modal-sidebar-header">
+                    <span>💬 Conversations</span>
+                    <span class="conversation-count" id="modalConversationCount">0</span>
+                </div>
+                <div class="conversation-list" id="modalConversationList">
+                    <div class="empty-state-modal">
+                        <i class="fas fa-inbox"></i>
+                        <p>No conversations</p>
+                        <span>Start a new chat</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Chat Messages Area -->
+            <div class="chat-modal-main" id="chatModalMain">
+                
+                <!-- Chat Header -->
+                <div class="chat-modal-main-header" id="modalChatHeader">
+                    <div class="modal-avatar" id="modalAvatar">?</div>
+                    <div>
+                        <div class="modal-partner-name" id="modalPartnerName">Select a conversation</div>
+                        <div class="modal-partner-status" id="modalPartnerStatus">Click a chat to start</div>
+                    </div>
+                </div>
+
+                <!-- Messages -->
+                <div class="chat-modal-messages" id="modalChatMessages">
+                    <div class="empty-state-modal">
+                        <i class="fas fa-comment"></i>
+                        <p>No messages yet</p>
+                        <span>Select a conversation to start chatting</span>
+                    </div>
+                </div>
+
+                <!-- Typing Indicator -->
+                <div class="modal-typing-indicator" id="modalTypingIndicator">
+                    <span>Someone is typing<span class="dots">...</span></span>
+                </div>
+
+                <!-- Input Area -->
+                <div class="chat-modal-input-area">
+                    <input type="text" id="modalMessageInput" 
+                           placeholder="Type your message..." 
+                           onkeypress="if(event.key==='Enter') sendModalMessage()">
+                    <button class="modal-send-btn" id="modalSendBtn" onclick="sendModalMessage()">
+                        <i class="fas fa-paper-plane"></i>
+                    </button>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>
 
     <!-- ============================================================
     SECTION 6: GROWING EVERY DAY - STATS (100px circle images)

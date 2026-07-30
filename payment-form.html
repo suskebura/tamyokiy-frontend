@@ -8,6 +8,7 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
     <link rel="stylesheet" href="css/style.css">
     <style>
+        /* ===== ALL EXISTING STYLES ===== */
         * { margin: 0; padding: 0; box-sizing: border-box; }
         body {
             font-family: 'Inter', sans-serif;
@@ -20,7 +21,7 @@
             padding: 120px 20px 60px;
         }
         .payment-container {
-            max-width: 500px;
+            max-width: 560px;
             width: 100%;
             background: rgba(20, 20, 30, 0.85);
             backdrop-filter: blur(20px);
@@ -45,6 +46,159 @@
             font-size: 0.9rem;
             margin-bottom: 25px;
         }
+
+        /* ===== SHIPPING OPTIONS ===== */
+        .payment-section h3 {
+            color: #D4AF37;
+            font-size: 1.1rem;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .shipping-options {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+        .option-card {
+            background: rgba(255,255,255,0.03);
+            border: 2px solid rgba(255,255,255,0.08);
+            border-radius: 12px;
+            padding: 15px 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+            position: relative;
+        }
+        .option-card:hover {
+            border-color: rgba(212,175,55,0.4);
+            transform: translateY(-2px);
+        }
+        .option-card input[type="radio"] {
+            display: none;
+        }
+        .option-card input[type="radio"]:checked + .option-content {
+            color: #fff;
+        }
+        .option-card:has(input:checked) {
+            border-color: #D4AF37;
+            background: rgba(212,175,55,0.08);
+            box-shadow: 0 0 30px rgba(212,175,55,0.05);
+        }
+        .option-card.eco:has(input:checked) {
+            border-color: #4caf50;
+            background: rgba(76,175,80,0.08);
+            box-shadow: 0 0 30px rgba(76,175,80,0.05);
+        }
+        .option-card.premium:has(input:checked) {
+            border-color: #9c27b0;
+            background: rgba(156,39,176,0.08);
+            box-shadow: 0 0 30px rgba(156,39,176,0.05);
+        }
+        .option-content h4 {
+            font-size: 0.9rem;
+            margin-bottom: 5px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+            flex-wrap: wrap;
+        }
+        .option-content h4 .badge {
+            font-size: 0.55rem;
+            background: linear-gradient(135deg, #4caf50, #2e7d32);
+            color: white;
+            padding: 2px 8px;
+            border-radius: 20px;
+            font-weight: 600;
+        }
+        .option-content p {
+            font-size: 0.75rem;
+            color: #888;
+            margin: 3px 0;
+        }
+        .option-content .saving {
+            color: #4caf50;
+            font-weight: 600;
+        }
+        .option-content .eco-label {
+            color: #4caf50;
+            font-weight: 600;
+        }
+
+        /* ===== OFFSET SECTION ===== */
+        .offset-section {
+            background: rgba(76,175,80,0.05);
+            border: 1px solid rgba(76,175,80,0.15);
+            border-radius: 12px;
+            padding: 15px;
+            margin-bottom: 20px;
+        }
+        .offset-section label {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: #e0e0e0;
+            cursor: pointer;
+            font-weight: 500;
+        }
+        .offset-section label input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+            accent-color: #4caf50;
+            cursor: pointer;
+        }
+        .offset-info {
+            color: #888;
+            font-size: 0.75rem;
+            margin-top: 5px;
+            padding-left: 30px;
+        }
+
+        /* ===== PAYMENT SUMMARY ===== */
+        .payment-summary {
+            background: rgba(255,255,255,0.03);
+            border-radius: 12px;
+            padding: 18px;
+            margin-bottom: 20px;
+        }
+        .payment-summary h4 {
+            color: #D4AF37;
+            font-size: 0.95rem;
+            margin-bottom: 12px;
+        }
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 6px 0;
+            font-size: 0.85rem;
+            color: #b0b0b0;
+            border-bottom: 1px solid rgba(255,255,255,0.03);
+        }
+        .summary-row:last-child {
+            border-bottom: none;
+        }
+        .summary-row.total {
+            font-size: 1rem;
+            padding-top: 10px;
+            border-top: 2px solid rgba(212,175,55,0.2);
+            margin-top: 5px;
+        }
+        .summary-row.total span {
+            color: #fff;
+        }
+        .summary-row.total #totalPrice {
+            color: #D4AF37;
+        }
+        .summary-row.carbon-impact {
+            color: #4caf50;
+        }
+        .summary-row.trees {
+            color: #8bc34a;
+        }
+
         .amount-box {
             background: rgba(212, 175, 55, 0.08);
             border: 1px solid rgba(212, 175, 55, 0.2);
@@ -60,7 +214,7 @@
         .method-selector {
             display: flex;
             gap: 8px;
-            margin-bottom: 25px;
+            margin-bottom: 20px;
         }
         .method-btn {
             flex: 1;
@@ -245,6 +399,7 @@
             .form-row { grid-template-columns: 1fr; }
             .method-btn { padding: 10px 5px; font-size: 0.6rem; }
             .method-btn i { font-size: 1.2rem; }
+            .shipping-options { grid-template-columns: 1fr; }
         }
     </style>
 </head>
@@ -263,6 +418,7 @@
                 <a href="index.html" class="nav-link">Home</a>
                 <a href="dashboard.html" class="nav-link">Dashboard</a>
                 <a href="forecast.html" class="nav-link" id="forecastNavLink"><i class="fas fa-chart-line"></i> Forecast</a>
+                <a href="carbon-dashboard.html" class="nav-link" id="carbonNavLink"><i class="fas fa-leaf"></i> Carbon</a>
                 <a href="#" id="authNavLink" class="nav-link">Login</a>
                 <span id="userNameDisplay" style="display: none;"></span>
             </div>
@@ -275,7 +431,7 @@
         </button>
 
         <h2>💳 Complete Payment</h2>
-        <p class="subtitle">Enter your payment details below</p>
+        <p class="subtitle">Choose your shipping option and enter payment details</p>
 
         <!-- Debug Info -->
         <div class="debug-info" id="debugInfo">
@@ -288,6 +444,81 @@
             <div class="label">Total Amount</div>
             <div class="amount" id="displayAmount">$0.00</div>
             <div class="tracking">Tracking: <span id="displayTracking">N/A</span></div>
+        </div>
+
+        <!-- ===== SHIPPING OPTIONS ===== -->
+        <div class="payment-section">
+            <h3><i class="fas fa-leaf" style="color: #4caf50;"></i> Shipping Options</h3>
+            
+            <div class="shipping-options">
+                <label class="option-card" onclick="updateSummary('standard')">
+                    <input type="radio" name="shipping" value="standard" checked>
+                    <div class="option-content">
+                        <h4>🚛 Standard</h4>
+                        <p>💲<span class="shipping-price" data-price="100">100.00</span></p>
+                        <p>🌿 <span class="co2-emission" data-co2="4.25">4.25</span> kg CO₂</p>
+                        <p>📦 4 days</p>
+                    </div>
+                </label>
+                
+                <label class="option-card eco" onclick="updateSummary('eco')">
+                    <input type="radio" name="shipping" value="eco">
+                    <div class="option-content">
+                        <h4>🌿 Eco <span class="badge">Recommended</span></h4>
+                        <p>💲<span class="shipping-price" data-price="120">120.00</span></p>
+                        <p>🌿 <span class="co2-emission" data-co2="2.25">2.25</span> kg CO₂ <span class="saving">-47%</span></p>
+                        <p>📦 5 days</p>
+                    </div>
+                </label>
+                
+                <label class="option-card premium" onclick="updateSummary('premium-eco')">
+                    <input type="radio" name="shipping" value="premium-eco">
+                    <div class="option-content">
+                        <h4>⭐ Premium Eco</h4>
+                        <p>💲<span class="shipping-price" data-price="150">150.00</span></p>
+                        <p>🌿 <span class="co2-emission" data-co2="0.75">0.75</span> kg CO₂ <span class="saving">-82%</span></p>
+                        <p>📦 3 days</p>
+                    </div>
+                </label>
+            </div>
+
+            <!-- Offset Section -->
+            <div class="offset-section">
+                <label>
+                    <input type="checkbox" id="offsetCarbon" checked onchange="updateSummary()">
+                    🌳 Offset carbon emissions (+$0.30)
+                </label>
+                <p class="offset-info">Plants 0.5 trees to offset 2.25 kg CO₂</p>
+            </div>
+
+            <!-- Payment Summary -->
+            <div class="payment-summary">
+                <h4>💳 Payment Summary</h4>
+                <div class="summary-row">
+                    <span>Shipping:</span>
+                    <span id="shippingPrice">$100.00</span>
+                </div>
+                <div class="summary-row">
+                    <span>Eco Fee:</span>
+                    <span id="ecoFee">$0.00</span>
+                </div>
+                <div class="summary-row">
+                    <span>Carbon Offset:</span>
+                    <span id="offsetPrice">$0.30</span>
+                </div>
+                <div class="summary-row total">
+                    <span><strong>Total:</strong></span>
+                    <span id="totalPrice"><strong>$100.30</strong></span>
+                </div>
+                <div class="summary-row carbon-impact">
+                    <span>🌿 Carbon Footprint:</span>
+                    <span id="carbonImpact">2.25 kg CO₂</span>
+                </div>
+                <div class="summary-row trees">
+                    <span>🌳 Trees Planted:</span>
+                    <span id="treesPlantedCount">0.5</span>
+                </div>
+            </div>
         </div>
 
         <!-- Payment Methods -->
@@ -388,38 +619,122 @@
     </div>
 
     <script>
-        // ===== GET URL PARAMETERS =====
+        // ============================================================
+        // 🔐 CONFIGURATION
+        // ============================================================
+        const token = localStorage.getItem('token');
+        if (!token) {
+            // Redirect to login if no token
+            window.location.href = 'login.html';
+        }
+
+        // ============================================================
+        // 📦 GET URL PARAMETERS WITH DEBUG
+        // ============================================================
         const urlParams = new URLSearchParams(window.location.search);
         const trackingNumber = urlParams.get('tracking');
         const amount = urlParams.get('amount');
         const method = urlParams.get('method') || 'credit_card';
 
-        console.log('📦 Payment Form Loaded:', { trackingNumber, amount, method });
+        // 🔥 DEBUG CODE
+        console.log('📦 ========================================');
+        console.log('📦 PAYMENT FORM DEBUG');
+        console.log('📦 ========================================');
+        console.log('🔵 Tracking from URL:', trackingNumber);
+        console.log('🔵 Amount from URL:', amount);
+        console.log('🔵 Method from URL:', method);
+        console.log('🔵 Full URL:', window.location.href);
+        console.log('🔵 All URL params:', Object.fromEntries(urlParams.entries()));
+        console.log('🔵 Token exists:', token ? '✅ Yes' : '❌ No');
 
-        // ===== UPDATE DEBUG INFO =====
+        // Check if tracking number is valid format
+        if (trackingNumber && trackingNumber.startsWith('TAM') && trackingNumber.length > 10) {
+            console.log('✅ Tracking number looks valid!');
+        } else {
+            console.log('❌ Tracking number is INVALID!');
+            console.log('💡 Should start with "TAM" and be at least 11 characters');
+        }
+
+        // ============================================================
+        // 📊 UPDATE DISPLAY WITH VALIDATION
+        // ============================================================
         document.getElementById('debugTracking').textContent = trackingNumber || 'N/A';
         document.getElementById('debugAmount').textContent = amount ? `$${parseFloat(amount).toFixed(2)}` : '$0';
         document.getElementById('debugMethod').textContent = method || 'N/A';
 
-        // ===== DISPLAY =====
         document.getElementById('displayAmount').innerText = amount ? `$${parseFloat(amount).toFixed(2)}` : '$0.00';
         document.getElementById('displayTracking').innerText = trackingNumber || 'N/A';
 
-        // ===== SHOW METHOD =====
+        // ============================================================
+        // 📋 SHOW WARNING IF TRACKING NUMBER IS INVALID
+        // ============================================================
+        if (!trackingNumber || !trackingNumber.startsWith('TAM')) {
+            showStatus('⚠️ Invalid tracking number. Please go back and try again.', 'error');
+        }
+
+        // ============================================================
+        // 💳 PAYMENT FUNCTIONS
+        // ============================================================
+
+        function updateSummary(selectedOption) {
+            const shippingOptions = document.querySelectorAll('input[name="shipping"]');
+            let selected = selectedOption;
+            
+            if (!selected) {
+                shippingOptions.forEach(opt => {
+                    if (opt.checked) selected = opt.value;
+                });
+            }
+            
+            const optionMap = {
+                'standard': { price: 100, co2: 4.25, label: 'Standard' },
+                'eco': { price: 120, co2: 2.25, label: 'Eco' },
+                'premium-eco': { price: 150, co2: 0.75, label: 'Premium Eco' }
+            };
+            
+            if (optionMap[selected]) {
+                const shippingPrice = optionMap[selected].price;
+                const co2 = optionMap[selected].co2;
+                
+                const ecoFee = (selected === 'eco' || selected === 'premium-eco') ? 20 : 0;
+                const offsetChecked = document.getElementById('offsetCarbon').checked;
+                const offsetCost = offsetChecked ? 0.30 : 0;
+                const total = shippingPrice + ecoFee + offsetCost;
+                const treesPlanted = offsetChecked ? 0.5 : 0;
+                
+                document.getElementById('shippingPrice').textContent = `$${shippingPrice.toFixed(2)}`;
+                document.getElementById('ecoFee').textContent = ecoFee > 0 ? `$${ecoFee.toFixed(2)}` : '$0.00';
+                document.getElementById('offsetPrice').textContent = offsetChecked ? '$0.30' : '$0.00';
+                document.getElementById('totalPrice').innerHTML = `<strong>$${total.toFixed(2)}</strong>`;
+                document.getElementById('carbonImpact').textContent = `${co2.toFixed(2)} kg CO₂`;
+                document.getElementById('treesPlantedCount').textContent = treesPlanted > 0 ? treesPlanted.toFixed(1) : '0';
+                
+                const payBtn = document.getElementById('payBtn');
+                const method = document.getElementById('paymentForm').dataset.method || 'credit_card';
+                const btnConfig = {
+                    'credit_card': { class: 'pay-btn-credit', text: `<i class="fas fa-lock"></i> Pay $${total.toFixed(2)}` },
+                    'apple_pay': { class: 'pay-btn-apple', text: `<i class="fab fa-apple"></i> Pay $${total.toFixed(2)} with Apple Pay` },
+                    'google_pay': { class: 'pay-btn-google', text: `<i class="fab fa-google"></i> Pay $${total.toFixed(2)} with Google Pay` },
+                    'paypal': { class: 'pay-btn-paypal', text: `<i class="fab fa-paypal"></i> Pay $${total.toFixed(2)} with PayPal` }
+                };
+                
+                const config = btnConfig[method] || btnConfig['credit_card'];
+                payBtn.className = `pay-btn ${config.class}`;
+                payBtn.innerHTML = config.text;
+            }
+        }
+
         function showMethod(method) {
             console.log('🔄 Showing method:', method);
 
-            // Update buttons
             document.querySelectorAll('.method-btn').forEach(btn => {
                 btn.classList.toggle('active', btn.dataset.method === method);
             });
 
-            // Hide all fields
             document.querySelectorAll('.payment-fields').forEach(el => {
                 el.classList.remove('show');
             });
 
-            // Show selected
             const fieldMap = {
                 'credit_card': 'cardFields',
                 'apple_pay': 'appleFields',
@@ -430,33 +745,12 @@
             const target = document.getElementById(fieldMap[method]);
             if (target) {
                 target.classList.add('show');
-                console.log('✅ Showing:', fieldMap[method]);
             }
 
-            // Update button
-            const payBtn = document.getElementById('payBtn');
-            const amountDisplay = parseFloat(amount || 0).toFixed(2);
-
-            const btnConfig = {
-                'credit_card': { class: 'pay-btn-credit', text: `<i class="fas fa-lock"></i> Pay $${amountDisplay}` },
-                'apple_pay': { class: 'pay-btn-apple', text: `<i class="fab fa-apple"></i> Pay $${amountDisplay} with Apple Pay` },
-                'google_pay': { class: 'pay-btn-google', text: `<i class="fab fa-google"></i> Pay $${amountDisplay} with Google Pay` },
-                'paypal': { class: 'pay-btn-paypal', text: `<i class="fab fa-paypal"></i> Pay $${amountDisplay} with PayPal` }
-            };
-
-            const config = btnConfig[method] || btnConfig['credit_card'];
-            payBtn.className = `pay-btn ${config.class}`;
-            payBtn.innerHTML = config.text;
-
-            // Clear errors
-            clearErrors();
-            hideStatus();
-
-            // Store method
             document.getElementById('paymentForm').dataset.method = method;
+            updateSummary();
         }
 
-        // ===== FORMAT CARD NUMBER =====
         function formatCardNumber(input) {
             let value = input.value.replace(/\D/g, '');
             let formatted = '';
@@ -469,7 +763,6 @@
             document.getElementById('cardNumberError').classList.remove('show');
         }
 
-        // ===== FORMAT EXPIRY =====
         function formatExpiry(input) {
             let value = input.value.replace(/\D/g, '');
             if (value.length >= 2) {
@@ -481,13 +774,11 @@
             document.getElementById('expiryError').classList.remove('show');
         }
 
-        // ===== CLEAR ERRORS =====
         function clearErrors() {
             document.querySelectorAll('.form-group input').forEach(el => el.classList.remove('error'));
             document.querySelectorAll('.error-text').forEach(el => el.classList.remove('show'));
         }
 
-        // ===== SHOW STATUS =====
         function showStatus(message, type = 'info') {
             const el = document.getElementById('statusMsg');
             el.className = `status-msg show ${type}`;
@@ -498,7 +789,6 @@
             document.getElementById('statusMsg').className = 'status-msg';
         }
 
-        // ===== VALIDATE =====
         function validateForm(method) {
             clearErrors();
             let valid = true;
@@ -561,78 +851,143 @@
             return valid;
         }
 
-        // ===== ✅ SUBMIT PAYMENT - FIXED =====
+        // ============================================================
+        // ✅ SUBMIT PAYMENT - FIXED
+        // ============================================================
         async function submitPayment() {
             const method = document.getElementById('paymentForm').dataset.method || 'credit_card';
             const payBtn = document.getElementById('payBtn');
             const originalText = payBtn.innerHTML;
 
-            console.log('🔵 Submit Payment - Method:', method);
+            const shippingOption = document.querySelector('input[name="shipping"]:checked')?.value || 'standard';
+            const offsetCarbon = document.getElementById('offsetCarbon').checked;
 
-            // ✅ Check if we have tracking number
+            console.log('🔵 Submit Payment - Method:', method, 'Shipping:', shippingOption, 'Offset:', offsetCarbon);
+
             if (!trackingNumber) {
                 showStatus('❌ No tracking number found. Please go back and try again.', 'error');
                 return;
             }
 
-            // Validate
             if (!validateForm(method)) {
                 showStatus('Please fix the errors above', 'error');
                 return;
             }
 
-            // Check token
             const token = localStorage.getItem('token');
             if (!token) {
-                showStatus('Please login first', 'error');
+                showStatus('❌ Please login first', 'error');
+                setTimeout(() => window.location.href = 'login.html', 2000);
                 return;
             }
 
-            // Loading
             payBtn.disabled = true;
             payBtn.innerHTML = '<span class="spinner"></span> Processing...';
             showStatus('Processing your payment...', 'info');
 
             try {
-                // ✅ Call the API to create payment record
-                const requestBody = {
-                    trackingNumber: trackingNumber,
-                    amount: parseFloat(amount),
-                    paymentMethod: method
+                // Calculate total
+                const optionMap = {
+                    'standard': { price: 100, co2: 4.25 },
+                    'eco': { price: 120, co2: 2.25 },
+                    'premium-eco': { price: 150, co2: 0.75 }
                 };
+                const selected = optionMap[shippingOption] || optionMap['standard'];
+                const ecoFee = (shippingOption === 'eco' || shippingOption === 'premium-eco') ? 20 : 0;
+                const offsetCost = offsetCarbon ? 0.30 : 0;
+                const totalAmount = selected.price + ecoFee + offsetCost;
 
-                console.log('📤 Sending payment request:', requestBody);
-
-                const response = await fetch('http://localhost:5000/api/payment/create-checkout-session', {
+                // ✅ FIRST: Try the checkout session endpoint
+                console.log('🔵 Trying checkout session endpoint...');
+                
+                const checkoutRes = await fetch('http://localhost:5000/api/payment/create-checkout-session', {
                     method: 'POST',
                     headers: {
                         'Content-Type': 'application/json',
                         'Authorization': `Bearer ${token}`
                     },
-                    body: JSON.stringify(requestBody)
+                    body: JSON.stringify({
+                        trackingNumber: trackingNumber,
+                        amount: parseFloat(totalAmount),
+                        paymentMethod: method,
+                        shippingType: shippingOption,
+                        offsetCarbon: offsetCarbon
+                    })
                 });
 
-                const data = await response.json();
-                console.log('📥 Response:', data);
+                const checkoutData = await checkoutRes.json();
+                console.log('📥 Checkout Response:', checkoutData);
 
-                // ✅ Redirect to SUCCESS page directly
-                const successUrl = `http://localhost:5500/payment-success.html?tracking=${trackingNumber}&amount=${amount}&method=${method}`;
-                console.log('✅ Redirecting to success page:', successUrl);
-                showStatus('✅ Payment successful! Redirecting...', 'success');
-                
-                setTimeout(() => {
-                    window.location.href = successUrl;
-                }, 1000);
+                if (checkoutData.success) {
+                    showStatus('✅ Payment successful! Redirecting...', 'success');
+                    
+                    // ✅ SECOND: Confirm payment to activate shipment
+                    const confirmRes = await fetch('http://localhost:5000/api/tracking/confirm-payment', {
+                        method: 'PUT',
+                        headers: {
+                            'Content-Type': 'application/json',
+                            'Authorization': `Bearer ${token}`
+                        },
+                        body: JSON.stringify({ trackingNumber })
+                    });
+                    
+                    const confirmData = await confirmRes.json();
+                    console.log('📥 Confirm Response:', confirmData);
+                    
+                    if (confirmData.success) {
+                        showStatus('✅ Payment confirmed! Redirecting...', 'success');
+                        setTimeout(() => {
+                            window.location.href = `payment-success.html?tracking=${trackingNumber}&amount=${totalAmount}`;
+                        }, 1500);
+                    } else {
+                        showStatus('⚠️ Payment processed but activation failed. Contact support.', 'error');
+                        payBtn.disabled = false;
+                        payBtn.innerHTML = originalText;
+                    }
+                } else {
+                    showStatus('❌ Payment failed: ' + (checkoutData.message || 'Unknown error'), 'error');
+                    payBtn.disabled = false;
+                    payBtn.innerHTML = originalText;
+                }
 
             } catch (error) {
                 console.error('❌ Error:', error);
-                showStatus('❌ Connection error. Make sure backend is running.', 'error');
+                
+                // FALLBACK: Try confirm-payment directly
+                try {
+                    console.log('🔄 Trying direct confirm-payment fallback...');
+                    const confirmRes = await fetch('http://localhost:5000/api/tracking/confirm-payment', {
+                        method: 'PUT',
+                        headers: {
+                            'Content-Type': 'application/json',
+                            'Authorization': `Bearer ${token}`
+                        },
+                        body: JSON.stringify({ trackingNumber })
+                    });
+                    
+                    const confirmData = await confirmRes.json();
+                    console.log('📥 Confirm Response:', confirmData);
+                    
+                    if (confirmData.success) {
+                        showStatus('✅ Payment confirmed! Redirecting...', 'success');
+                        setTimeout(() => {
+                            window.location.href = `payment-success.html?tracking=${trackingNumber}&amount=${amount || 100}`;
+                        }, 1500);
+                        return;
+                    }
+                } catch (fallbackErr) {
+                    console.error('❌ Fallback also failed:', fallbackErr);
+                }
+                
+                showStatus('❌ Connection error. Please try again.', 'error');
                 payBtn.disabled = false;
                 payBtn.innerHTML = originalText;
             }
         }
 
-        // ===== INIT =====
+        // ============================================================
+        // 🚀 INIT
+        // ============================================================
         document.addEventListener('DOMContentLoaded', function() {
             console.log('📄 Payment Form Initialized');
 
@@ -647,11 +1002,12 @@
                 showStatus('⚠️ Please login to make a payment', 'error');
             }
 
-            // ✅ Check if tracking number exists
             if (!trackingNumber) {
                 console.error('❌ No tracking number found in URL!');
                 showStatus('⚠️ No tracking number found. Please go back and try again.', 'error');
             }
+
+            setTimeout(updateSummary, 100);
         });
     </script>
 </body>

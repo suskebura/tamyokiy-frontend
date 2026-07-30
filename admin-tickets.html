@@ -274,6 +274,19 @@
             border-color: #9c27b0;
         }
 
+        .sentiment-badge {
+            display: inline-block;
+            padding: 2px 10px;
+            border-radius: 12px;
+            font-size: 0.65rem;
+            font-weight: 600;
+        }
+        .sentiment-positive { background: rgba(76,175,80,0.2); color: #4caf50; }
+        .sentiment-negative { background: rgba(255,107,107,0.2); color: #ff6b6b; }
+        .sentiment-neutral { background: rgba(158,158,158,0.2); color: #9e9e9e; }
+        .sentiment-urgent { background: rgba(255,152,0,0.2); color: #ff9800; }
+        .sentiment-angry { background: rgba(255,0,0,0.2); color: #ff0000; }
+
         @media (max-width: 1024px) {
             .stats-grid {
                 grid-template-columns: repeat(3, 1fr);
@@ -315,8 +328,7 @@
                 <a href="index.html" class="nav-link"><i class="fas fa-home"></i> Home</a>
                 <a href="admin.html" class="nav-link"><i class="fas fa-crown"></i> Admin</a>
                 <a href="admin-tickets.html" class="nav-link active"><i class="fas fa-ticket-alt"></i> Tickets</a>
-                <!-- 🗺️ GPS MAP -->
-<a href="gps-map.html" class="nav-link"><i class="fas fa-map"></i> GPS Map</a>
+                <a href="gps-map.html" class="nav-link"><i class="fas fa-map"></i> GPS Map</a>
                 <a href="profile.html" class="nav-link"><i class="fas fa-user"></i> Profile</a>
                 <a href="#" id="authNavLink" class="nav-link"><i class="fas fa-sign-in-alt"></i> Login</a>
                 <span id="userNameDisplay" style="display: none;"></span>
@@ -419,6 +431,102 @@
         let filteredTickets = [];
         let currentPage = 1;
         const rowsPerPage = 20;
+
+        // ============================================================
+        // 📝 REPLY SUGGESTIONS HELPER
+        // ============================================================
+
+        function getReplySuggestion(sentiment, ticket) {
+            const suggestions = {
+                positive: {
+                    subject: '✅ Thank you for your positive feedback!',
+                    template: `Hi ${ticket.userName || 'Customer'},
+
+Thank you for your kind words! We really appreciate your positive feedback about your experience with TAMYOKIY Logistics.
+
+We're glad we could meet your expectations. If you have any questions in the future, please don't hesitate to reach out.
+
+Best regards,
+TAMYOKIY Support Team`
+                },
+                negative: {
+                    subject: '😟 We apologize for the inconvenience',
+                    template: `Hi ${ticket.userName || 'Customer'},
+
+We are truly sorry to hear about your negative experience with TAMYOKIY Logistics. Your satisfaction is very important to us.
+
+We have reviewed your case and want to make things right. A member of our team will contact you shortly to resolve this issue.
+
+We appreciate your patience and understanding.
+
+Best regards,
+TAMYOKIY Support Team`
+                },
+                neutral: {
+                    subject: '📝 Re: Support Request - Update',
+                    template: `Hi ${ticket.userName || 'Customer'},
+
+Thank you for contacting TAMYOKIY Support. We have received your request and are currently reviewing it.
+
+We will provide you with an update as soon as possible. If you have any additional information, please feel free to share.
+
+Best regards,
+TAMYOKIY Support Team`
+                },
+                angry: {
+                    subject: '🚨 URGENT: We are addressing your concern immediately',
+                    template: `Hi ${ticket.userName || 'Customer'},
+
+We understand your frustration and sincerely apologize for any inconvenience caused. This is not the level of service we aim to provide.
+
+We are treating this as a priority and have escalated your case to our senior team. We will provide a resolution within 24 hours.
+
+A senior representative will reach out to you personally.
+
+We value your business and are committed to making things right.
+
+Best regards,
+TAMYOKIY Support Team`
+                },
+                urgent: {
+                    subject: '⚠️ High Priority: Your urgent request is being processed',
+                    template: `Hi ${ticket.userName || 'Customer'},
+
+We have received your urgent request and are processing it as a priority.
+
+A dedicated team member is working on your case and will provide an update shortly.
+
+We appreciate your patience and understanding.
+
+Best regards,
+TAMYOKIY Support Team`
+                }
+            };
+
+            const defaultSuggestion = {
+                subject: '📝 Support Request Update',
+                template: `Hi ${ticket.userName || 'Customer'},
+
+Thank you for contacting TAMYOKIY Support. We have received your request and will get back to you as soon as possible.
+
+Best regards,
+TAMYOKIY Support Team`
+            };
+
+            return suggestions[sentiment] || defaultSuggestion;
+        }
+
+        function getQuickReplies() {
+            return [
+                { text: '✅ We are looking into this and will update you soon.', icon: '🔍' },
+                { text: '📦 Your shipment is being processed. We will provide tracking details shortly.', icon: '📦' },
+                { text: '🚚 Your delivery is scheduled for today. The driver will contact you.', icon: '🚚' },
+                { text: '💰 We have processed your payment. Thank you for your business.', icon: '💰' },
+                { text: '🙏 Thank you for your patience. We appreciate your understanding.', icon: '🙏' },
+                { text: '📞 Please contact our support team at +251-911-000-000 for immediate assistance.', icon: '📞' },
+                { text: '✅ Your issue has been resolved. Please confirm if everything is working.', icon: '✅' }
+            ];
+        }
 
         // ============================================================
         // LOAD TICKETS
@@ -548,6 +656,22 @@
                 'urgent': 'Urgent'
             };
 
+            const sentimentLabels = {
+                'positive': '😊 Positive',
+                'negative': '😠 Negative',
+                'neutral': '😐 Neutral',
+                'urgent': '🚨 Urgent',
+                'angry': '😤 Angry'
+            };
+
+            const sentimentClasses = {
+                'positive': 'sentiment-positive',
+                'negative': 'sentiment-negative',
+                'neutral': 'sentiment-neutral',
+                'urgent': 'sentiment-urgent',
+                'angry': 'sentiment-angry'
+            };
+
             let html = `
                 <table class="data-table">
                     <thead>
@@ -558,6 +682,7 @@
                             <th>Category</th>
                             <th>Priority</th>
                             <th>Status</th>
+                            <th>Sentiment</th>
                             <th>Assigned To</th>
                             <th>Actions</th>
                         </tr>
@@ -566,6 +691,10 @@
             `;
 
             pageItems.forEach(t => {
+                const sentiment = t.sentiment?.label || 'neutral';
+                const sentimentLabel = sentimentLabels[sentiment] || '😐 Neutral';
+                const sentimentClass = sentimentClasses[sentiment] || 'sentiment-neutral';
+                
                 html += `
                     <tr>
                         <td><strong style="color:#9c27b0;">${t.ticketNumber}</strong><br><small style="color:#888;">${new Date(t.createdAt).toLocaleDateString()}</small></td>
@@ -574,6 +703,7 @@
                         <td style="color:#888; font-size:0.8rem;">${t.category || 'General'}</td>
                         <td><span class="priority-badge priority-${t.priority}">${priorityLabels[t.priority] || t.priority}</span></td>
                         <td><span class="status-badge status-${t.status}">${statusLabels[t.status] || t.status}</span></td>
+                        <td><span class="sentiment-badge ${sentimentClass}">${sentimentLabel}</span></td>
                         <td>${t.assignedToName ? escapeHtml(t.assignedToName) : '<span style="color:#888;">Unassigned</span>'}</td>
                         <td>
                             <div class="action-buttons">
@@ -647,6 +777,12 @@
         // ============================================================
 
         function viewTicket(ticketId) {
+            // Get ticket data for suggestions
+            const ticket = allTickets.find(t => t._id === ticketId);
+            if (ticket) {
+                // Store ticket data in localStorage for the details page
+                localStorage.setItem('viewTicket', JSON.stringify(ticket));
+            }
             window.location.href = `support-ticket-details.html?id=${ticketId}`;
         }
 
@@ -674,6 +810,27 @@
             } catch (err) {
                 showToast('❌ Connection error', 'error');
             }
+        }
+
+        // ============================================================
+        // 🆕 LOAD TICKET WITH SUGGESTIONS
+        // ============================================================
+
+        function loadTicketWithSuggestions(ticketId) {
+            const ticket = allTickets.find(t => t._id === ticketId);
+            if (!ticket) return;
+
+            const sentiment = ticket.sentiment?.label || 'neutral';
+            const suggestion = getReplySuggestion(sentiment, ticket);
+            const quickReplies = getQuickReplies();
+
+            // Store in localStorage for the details page to use
+            localStorage.setItem('ticketSuggestion', JSON.stringify({
+                subject: suggestion.subject,
+                template: suggestion.template,
+                sentiment: sentiment,
+                quickReplies: quickReplies
+            }));
         }
 
         // ============================================================
@@ -778,6 +935,7 @@
         loadTickets();
 
         console.log('🎫 Admin Tickets loaded!');
+        console.log('📝 Reply suggestions ready for support tickets');
     </script>
 </body>
 </html>

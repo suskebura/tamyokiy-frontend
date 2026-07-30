@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Refund & Cancellation Policy | TAMYOKIY Logistics</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <style>
+        /* Same styles as terms.html */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #050505;
+            color: #e0e0e0;
+            line-height: 1.7;
+        }
+        .legal-container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 120px 24px 60px;
+        }
+        .legal-header {
+            text-align: center;
+            margin-bottom: 50px;
+            padding: 40px 20px;
+            background: rgba(20,20,30,0.5);
+            border-radius: 24px;
+            border: 1px solid rgba(212,175,55,0.15);
+        }
+        .legal-header h1 {
+            color: #D4AF37;
+            font-size: 2.8rem;
+            font-weight: 800;
+            letter-spacing: -1px;
+        }
+        .legal-header .subtitle {
+            color: #888;
+            font-size: 1.1rem;
+            margin-top: 10px;
+        }
+        .legal-header .effective-date {
+            color: #666;
+            font-size: 0.85rem;
+            margin-top: 15px;
+            background: rgba(212,175,55,0.08);
+            padding: 6px 18px;
+            border-radius: 30px;
+            display: inline-block;
+        }
+        .legal-section {
+            background: rgba(20,20,30,0.3);
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 25px;
+            border: 1px solid rgba(212,175,55,0.06);
+            transition: all 0.3s ease;
+        }
+        .legal-section:hover {
+            border-color: rgba(212,175,55,0.15);
+        }
+        .legal-section h2 {
+            color: #D4AF37;
+            font-size: 1.4rem;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .legal-section h2 i {
+            font-size: 1.2rem;
+            opacity: 0.7;
+        }
+        .legal-section p {
+            color: #b0b0b0;
+            margin-bottom: 12px;
+            font-size: 0.95rem;
+        }
+        .legal-section ul {
+            list-style: none;
+            padding-left: 0;
+        }
+        .legal-section ul li {
+            padding: 8px 0 8px 28px;
+            position: relative;
+            color: #b0b0b0;
+            font-size: 0.95rem;
+        }
+        .legal-section ul li::before {
+            content: '▸';
+            color: #D4AF37;
+            position: absolute;
+            left: 0;
+            font-weight: 700;
+        }
+        .highlight-box {
+            background: rgba(212,175,55,0.05);
+            border-left: 3px solid #D4AF37;
+            padding: 16px 20px;
+            border-radius: 8px;
+            margin: 15px 0;
+        }
+        .highlight-box strong {
+            color: #D4AF37;
+        }
+        .refund-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+        }
+        .refund-table th {
+            background: rgba(212,175,55,0.1);
+            color: #D4AF37;
+            padding: 12px 16px;
+            text-align: left;
+            font-weight: 600;
+        }
+        .refund-table td {
+            padding: 10px 16px;
+            border-bottom: 1px solid rgba(255,255,255,0.03);
+            color: #b0b0b0;
+        }
+        .refund-table tr:hover td {
+            background: rgba(255,255,255,0.02);
+        }
+        .back-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            color: #D4AF37;
+            text-decoration: none;
+            font-weight: 600;
+            margin-bottom: 30px;
+            transition: all 0.3s ease;
+        }
+        .back-btn:hover {
+            color: #FFD700;
+            transform: translateX(-5px);
+        }
+        .nav-links-legal {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 20px;
+        }
+        .nav-links-legal a {
+            color: #888;
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+            padding: 8px 16px;
+            border-radius: 30px;
+            background: rgba(255,255,255,0.03);
+        }
+        .nav-links-legal a:hover {
+            color: #D4AF37;
+            background: rgba(212,175,55,0.08);
+        }
+        .nav-links-legal a.active {
+            color: #D4AF37;
+            background: rgba(212,175,55,0.1);
+        }
+        @media (max-width: 768px) {
+            .legal-container { padding: 100px 16px 40px; }
+            .legal-header h1 { font-size: 2rem; }
+            .legal-section { padding: 20px; }
+            .nav-links-legal { gap: 10px; }
+            .nav-links-legal a { font-size: 0.8rem; padding: 6px 12px; }
+            .refund-table th, .refund-table td { padding: 8px 10px; font-size: 0.8rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav class="clean-nav" style="position:fixed; top:0; left:0; right:0; z-index:1000; background:rgba(5,5,5,0.95); backdrop-filter:blur(20px); border-bottom:1px solid rgba(212,175,55,0.1); padding:14px 0;">
+        <div class="nav-container" style="max-width:1200px; margin:0 auto; display:flex; justify-content:space-between; align-items:center; padding:0 20px;">
+            <div class="nav-brand" style="display:flex; align-items:center; gap:12px;">
+                <img src="logo.png" alt="TAMYOKIY" style="height:40px;">
+                <span style="color:#D4AF37; font-weight:800; font-size:1.3rem;">TAMYOKIY</span>
+            </div>
+            <div class="nav-links" style="display:flex; gap:15px; align-items:center; flex-wrap:wrap;">
+                <a href="index.html" style="color:#888; text-decoration:none; font-size:0.9rem; transition:color 0.3s;">Home</a>
+                <a href="terms.html" style="color:#888; text-decoration:none; font-size:0.9rem; transition:color 0.3s;">Terms</a>
+                <a href="privacy.html" style="color:#888; text-decoration:none; font-size:0.9rem; transition:color 0.3s;">Privacy</a>
+                <a href="refund.html" style="color:#D4AF37; text-decoration:none; font-weight:600; font-size:0.9rem;">Refund</a>
+                <a href="cookie-policy.html" style="color:#888; text-decoration:none; font-size:0.9rem; transition:color 0.3s;">Cookies</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="legal-container">
+        <a href="index.html" class="back-btn"><i class="fas fa-arrow-left"></i> Back to Home</a>
+
+        <!-- Navigation Tabs -->
+        <div class="nav-links-legal">
+            <a href="terms.html">📋 Terms of Service</a>
+            <a href="privacy.html">🔒 Privacy Policy</a>
+            <a href="refund.html" class="active">💰 Refund Policy</a>
+            <a href="cookie-policy.html">🍪 Cookie Policy</a>
+            <a href="data-retention.html">🗄️ Data Retention</a>
+        </div>
+
+        <div class="legal-header">
+            <h1>💰 Refund & Cancellation Policy</h1>
+            <p class="subtitle">Our commitment to fair and transparent refunds</p>
+            <span class="effective-date"><i class="fas fa-calendar-alt"></i> Effective: July 24, 2026</span>
+        </div>
+
+        <!-- Section 1 -->
+        <div class="legal-section">
+            <h2><i class="fas fa-check-circle"></i> 1. Full Refund Eligibility</h2>
+            <p>You are eligible for a full refund in the following cases:</p>
+            <ul>
+                <li><strong>Cancellation Before Pickup:</strong> Full refund if you cancel before the driver arrives for pickup</li>
+                <li><strong>Service Not Delivered:</strong> Full refund if we fail to deliver within the agreed timeframe</li>
+                <li><strong>Damaged Goods:</strong> Full refund for goods damaged during transit (with proof)</li>
+                <li><strong>Wrong Delivery:</strong> Full refund if package is delivered to the wrong address</li>
+            </ul>
+            <div class="highlight-box">
+                <strong>⏱️ Processing Time:</strong> Refunds are processed within 5-7 business days
+            </div>
+        </div>
+
+        <!-- Section 2 -->
+        <div class="legal-section">
+            <h2><i class="fas fa-hourglass-half"></i> 2. Partial Refunds</h2>
+            <p>Partial refunds may be issued in these cases:</p>
+            <ul>
+                <li><strong>Late Delivery:</strong> 25% refund for deliveries delayed by more than 4 hours</li>
+                <li><strong>Package Handling Issues:</strong> 50% refund for minor damage or improper handling</li>
+                <li><strong>Incomplete Service:</strong> Pro-rated refund for partially completed shipments</li>
+            </ul>
+        </div>
+
+        <!-- Section 3 -->
+        <div class="legal-section">
+            <h2><i class="fas fa-ban"></i> 3. Non-Refundable Cases</h2>
+            <p>Refunds are not issued in the following cases:</p>
+            <ul>
+                <li><strong>Incorrect Information:</strong> If you provided wrong address or contact details</li>
+                <li><strong>Customer Absence:</strong> If you or the recipient were not available at the time of delivery</li>
+                <li><strong>Prohibited Items:</strong> Shipment of illegal, hazardous, or prohibited items</li>
+                <li><strong>Force Majeure:</strong> Delays caused by natural disasters, acts of war, or government actions</li>
+                <li><strong>Change of Mind:</strong> After the shipment has been picked up and dispatched</li>
+            </ul>
+        </div>
+
+        <!-- Section 4 -->
+        <div class="legal-section">
+            <h2><i class="fas fa-times-circle"></i> 4. Cancellation Process</h2>
+            <table class="refund-table">
+                <thead>
+                    <tr>
+                        <th>Time of Cancellation</th>
+                        <th>Refund Amount</th>
+                        <th>Processing Fee</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Before Driver Assignment</td>
+                        <td>100%</td>
+                        <td>$0</td>
+                    </tr>
+                    <tr>
+                        <td>After Assignment, Before Pickup</td>
+                        <td>80%</td>
+                        <td>20% (Admin fee)</td>
+                    </tr>
+                    <tr>
+                        <td>After Pickup, In Transit</td>
+                        <td>50%</td>
+                        <td>50% (Service fee)</td>
+                    </tr>
+                    <tr>
+                        <td>Out for Delivery</td>
+                        <td>0%</td>
+                        <td>100%</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Section 5 -->
+        <div class="legal-section">
+            <h2><i class="fas fa-hand-holding-usd"></i> 5. How to Request a Refund</h2>
+            <ol style="color:#b0b0b0; padding-left:20px; line-height:2;">
+                <li>Log in to your TAMYOKIY account</li>
+                <li>Go to <strong style="color:#D4AF37;">Dashboard → Shipments</strong></li>
+                <li>Select the relevant shipment</li>
+                <li>Click <strong style="color:#D4AF37;">"Request Refund"</strong></li>
+                <li>Fill in the reason and upload supporting evidence (if any)</li>
+                <li>Submit your request</li>
+            </ol>
+            <div class="highlight-box">
+                <strong>📧 Alternative:</strong> Email <span style="color:#D4AF37;">refunds@tamyokiy.com</span> with your tracking number and reason
+            </div>
+        </div>
+
+        <!-- Section 6 -->
+        <div class="legal-section">
+            <h2><i class="fas fa-clock"></i> 6. Refund Processing Time</h2>
+            <ul>
+                <li><strong>Review:</strong> 1-2 business days for refund request review</li>
+                <li><strong>Approval:</strong> 1 business day after review completion</li>
+                <li><strong>Processing:</strong> 2-3 business days for bank/card processing</li>
+                <li><strong>Total Time:</strong> Usually 5-7 business days</li>
+            </ul>
+        </div>
+
+        <!-- Section 7 -->
+        <div class="legal-section">
+            <h2><i class="fas fa-file-invoice"></i> 7. Dispute Resolution</h2>
+            <p>If you disagree with our refund decision:</p>
+            <ul>
+                <li>Contact our support team at <strong style="color:#D4AF37;">support@tamyokiy.com</strong></li>
+                <li>Provide additional evidence or clarification</li>
+                <li>We will review and respond within 3 business days</li>
+                <li>If unresolved, you may escalate to our dispute resolution team</li>
+            </ul>
+        </div>
+
+        <!-- Section 8 -->
+        <div class="legal-section">
+            <h2><i class="fas fa-envelope"></i> 8. Contact Information</h2>
+            <p>For refund-related inquiries:</p>
+            <ul>
+                <li><strong>Email:</strong> refunds@tamyokiy.com</li>
+                <li><strong>Phone:</strong> +251 900 000 000</li>
+                <li><strong>Hours:</strong> Monday-Friday, 8:00 AM - 6:00 PM (EAT)</li>
+            </ul>
+        </div>
+
+        <!-- Footer -->
+        <div style="text-align:center; margin-top:50px; padding:30px 0; border-top:1px solid rgba(212,175,55,0.05);">
+            <p style="color:#666; font-size:0.8rem;">© 2026 TAMYOKIY Logistics Inc. All rights reserved.</p>
+            <p style="color:#444; font-size:0.7rem; margin-top:5px;">Version 2.0 | Effective July 24, 2026</p>
+        </div>
+    </div>
+</body>
+</html>

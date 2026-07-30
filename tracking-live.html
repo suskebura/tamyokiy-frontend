@@ -1,0 +1,2330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Live Tracking | TAMYOKIY</title>
+    
+    <!-- Leaflet CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #050505;
+            color: #fff;
+            overflow: hidden;
+            height: 100vh;
+            width: 100vw;
+            position: fixed;
+            top: 0;
+            left: 0;
+        }
+
+        .tracking-header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            background: rgba(5, 5, 5, 0.92);
+            backdrop-filter: blur(24px);
+            padding: 14px 20px;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.15);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 64px;
+        }
+
+        .tracking-header .back-btn {
+            color: #D4AF37;
+            font-size: 1.3rem;
+            cursor: pointer;
+            text-decoration: none;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            transition: all 0.3s ease;
+        }
+        .tracking-header .back-btn:hover {
+            background: rgba(212, 175, 55, 0.1);
+        }
+
+        .tracking-header .title {
+            color: #D4AF37;
+            font-weight: 700;
+            font-size: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .tracking-header .title .tracking-num {
+            color: #888;
+            font-weight: 400;
+            font-size: 0.75rem;
+        }
+
+        .tracking-header .status-badge {
+            padding: 6px 16px;
+            border-radius: 30px;
+            font-size: 0.7rem;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .status-live {
+            background: rgba(76, 175, 80, 0.15);
+            color: #4caf50;
+            border: 1px solid rgba(76, 175, 80, 0.2);
+            animation: pulseLive 2s ease-in-out infinite;
+        }
+        .status-waiting {
+            background: rgba(255, 165, 0, 0.15);
+            color: #ffa500;
+            border: 1px solid rgba(255, 165, 0, 0.2);
+        }
+        .status-delivered {
+            background: rgba(76, 175, 80, 0.15);
+            color: #4caf50;
+            border: 1px solid rgba(76, 175, 80, 0.2);
+        }
+        @keyframes pulseLive {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.6; }
+        }
+        .status-live .dot {
+            width: 8px;
+            height: 8px;
+            background: #4caf50;
+            border-radius: 50%;
+            display: inline-block;
+            animation: pulseDot 1.5s ease-in-out infinite;
+        }
+        @keyframes pulseDot {
+            0%, 100% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.5); opacity: 0.3; }
+        }
+
+        .search-bar {
+            position: fixed;
+            top: 64px;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            background: rgba(5, 5, 5, 0.92);
+            backdrop-filter: blur(24px);
+            padding: 10px 20px;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.1);
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        .search-bar input {
+            flex: 1;
+            min-width: 180px;
+            padding: 10px 16px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            border-radius: 30px;
+            color: white;
+            font-size: 0.9rem;
+            font-family: 'Inter', sans-serif;
+            outline: none;
+            transition: all 0.3s ease;
+        }
+        .search-bar input:focus {
+            border-color: #D4AF37;
+            background: rgba(212, 175, 55, 0.05);
+        }
+        .search-bar input::placeholder {
+            color: #666;
+        }
+        .search-bar .btn-track {
+            padding: 10px 24px;
+            background: linear-gradient(135deg, #D4AF37, #FFD700);
+            border: none;
+            border-radius: 30px;
+            color: #050505;
+            font-weight: 700;
+            cursor: pointer;
+            font-size: 0.9rem;
+            white-space: nowrap;
+            transition: all 0.3s ease;
+        }
+        .search-bar .btn-track:hover {
+            transform: scale(1.02);
+            box-shadow: 0 4px 20px rgba(212, 175, 55, 0.3);
+        }
+        .search-bar .btn-current {
+            padding: 10px 20px;
+            background: transparent;
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            border-radius: 30px;
+            color: #D4AF37;
+            cursor: pointer;
+            font-size: 0.8rem;
+            white-space: nowrap;
+            transition: all 0.3s ease;
+        }
+        .search-bar .btn-current:hover {
+            background: rgba(212, 175, 55, 0.1);
+        }
+
+        /* ===== NOTIFICATION BANNER ===== */
+        @keyframes slideDownBanner {
+            from { opacity: 0; transform: translateX(-50%) translateY(-20px); }
+            to { opacity: 1; transform: translateX(-50%) translateY(0); }
+        }
+
+        #notificationBanner {
+            position: fixed;
+            top: 120px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 9999;
+            background: linear-gradient(135deg, #D4AF37, #FFD700);
+            color: #050505;
+            padding: 16px 24px;
+            border-radius: 16px;
+            box-shadow: 0 10px 40px rgba(212, 175, 55, 0.4);
+            max-width: 500px;
+            width: 90%;
+            animation: slideDownBanner 0.5s ease;
+            display: none;
+        }
+
+        #notificationBanner .banner-content {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        #notificationBanner .banner-icon {
+            font-size: 2rem;
+        }
+
+        #notificationBanner .banner-text {
+            flex: 1;
+        }
+
+        #notificationBanner .banner-title {
+            font-weight: 700;
+            font-size: 1rem;
+        }
+
+        #notificationBanner .banner-message {
+            font-size: 0.85rem;
+            opacity: 0.8;
+        }
+
+        #notificationBanner .banner-close {
+            background: transparent;
+            border: none;
+            color: #050505;
+            font-size: 1.2rem;
+            cursor: pointer;
+            opacity: 0.5;
+            transition: opacity 0.3s ease;
+        }
+
+        #notificationBanner .banner-close:hover {
+            opacity: 1;
+        }
+
+        #map {
+            position: fixed;
+            top: 120px;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            width: 100%;
+            height: calc(100vh - 120px);
+            z-index: 1;
+        }
+
+        .tracking-card {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            background: linear-gradient(180deg, rgba(10, 10, 20, 0.85), rgba(5, 5, 10, 0.98));
+            backdrop-filter: blur(40px);
+            border-top: 1px solid rgba(212, 175, 55, 0.12);
+            padding: 20px 24px 28px;
+            transform: translateY(0);
+            transition: transform 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+            max-height: 75vh;
+            overflow-y: auto;
+            border-radius: 28px 28px 0 0;
+            box-shadow: 0 -20px 80px rgba(0, 0, 0, 0.6);
+        }
+
+        .tracking-card .driver-row {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 16px;
+        }
+        .tracking-card .driver-avatar {
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #D4AF37, #FFD700);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.6rem;
+            color: #050505;
+            flex-shrink: 0;
+            border: 2px solid rgba(212, 175, 55, 0.3);
+            position: relative;
+        }
+        .tracking-card .driver-avatar .online-dot {
+            position: absolute;
+            bottom: 2px;
+            right: 2px;
+            width: 14px;
+            height: 14px;
+            background: #4caf50;
+            border-radius: 50%;
+            border: 2px solid #050505;
+        }
+        .tracking-card .driver-info { flex: 1; }
+        .tracking-card .driver-name {
+            font-weight: 700;
+            font-size: 1.1rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        .tracking-card .driver-name .rating {
+            font-size: 0.8rem;
+            color: #ffa500;
+            font-weight: 600;
+        }
+        .tracking-card .driver-vehicle {
+            color: #888;
+            font-size: 0.85rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .tracking-card .driver-vehicle i { color: #D4AF37; }
+
+        .eta-section {
+            background: rgba(212, 175, 55, 0.06);
+            border-radius: 16px;
+            padding: 16px 20px;
+            margin-bottom: 16px;
+            border: 1px solid rgba(212, 175, 55, 0.08);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .eta-section .eta-label { color: #888; font-size: 0.8rem; font-weight: 500; }
+        .eta-section .eta-value {
+            font-size: 2rem;
+            font-weight: 800;
+            color: #D4AF37;
+            display: flex;
+            align-items: baseline;
+            gap: 4px;
+        }
+        .eta-section .eta-value .unit { font-size: 0.9rem; font-weight: 400; color: #888; }
+
+        .status-tags {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 12px;
+        }
+        .status-tag {
+            padding: 6px 14px;
+            border-radius: 30px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            background: rgba(255, 255, 255, 0.04);
+            color: #b0b0b0;
+            border: 1px solid rgba(255, 255, 255, 0.04);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .status-tag .distance-value { color: #D4AF37; font-weight: 700; }
+
+        /* ===== SHARE ACTIONS ===== */
+        .share-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+            flex-wrap: wrap;
+        }
+        .btn-share-main {
+            flex: 2;
+            padding: 14px 20px;
+            background: linear-gradient(135deg, #D4AF37, #FFD700);
+            border: none;
+            border-radius: 40px;
+            color: #050505;
+            font-weight: 700;
+            cursor: pointer;
+            font-size: 0.95rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            transition: all 0.3s ease;
+            min-width: 120px;
+        }
+        .btn-share-main:hover {
+            transform: scale(1.02);
+            box-shadow: 0 4px 20px rgba(212, 175, 55, 0.3);
+        }
+        .btn-copy-link {
+            flex: 1;
+            padding: 14px 20px;
+            background: transparent;
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            border-radius: 40px;
+            color: #D4AF37;
+            font-weight: 600;
+            cursor: pointer;
+            font-size: 0.95rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: all 0.3s ease;
+            min-width: 100px;
+        }
+        .btn-copy-link:hover {
+            background: rgba(212, 175, 55, 0.1);
+            border-color: #D4AF37;
+        }
+        .btn-route-history {
+            flex: 1;
+            padding: 14px 20px;
+            background: transparent;
+            border: 1px solid rgba(33, 150, 243, 0.3);
+            border-radius: 40px;
+            color: #2196F3;
+            font-weight: 600;
+            cursor: pointer;
+            font-size: 0.95rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: all 0.3s ease;
+            min-width: 100px;
+        }
+        .btn-route-history:hover {
+            background: rgba(33, 150, 243, 0.1);
+            border-color: #2196F3;
+        }
+        .btn-route-history.active {
+            background: rgba(33, 150, 243, 0.15);
+            border-color: #2196F3;
+            color: #64B5F6;
+        }
+
+        /* ===== RATING BUTTON ===== */
+        #ratingSection {
+            animation: fadeSlideUp 0.5s ease;
+        }
+
+        #rateDeliveryBtn {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(135deg, #D4AF37, #FFD700);
+            border: none;
+            border-radius: 40px;
+            color: #050505;
+            font-weight: 700;
+            cursor: pointer;
+            font-size: 0.95rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            transition: all 0.3s ease;
+        }
+        #rateDeliveryBtn:hover {
+            transform: scale(1.02);
+            box-shadow: 0 8px 25px rgba(212, 175, 55, 0.4);
+        }
+
+        /* ===== DELIVERY PHOTO UPLOAD ===== */
+        #photoUploadSection {
+            animation: fadeSlideUp 0.5s ease;
+        }
+
+        #photoUploadSection label {
+            width: 100%;
+            padding: 14px;
+            background: rgba(33, 150, 243, 0.1);
+            border: 2px dashed rgba(33, 150, 243, 0.3);
+            border-radius: 40px;
+            color: #2196F3;
+            font-weight: 600;
+            cursor: pointer;
+            font-size: 0.95rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            transition: all 0.3s ease;
+        }
+
+        #photoUploadSection label:hover {
+            background: rgba(33, 150, 243, 0.15);
+            border-color: #2196F3;
+        }
+
+        #photoPreview {
+            margin-top: 10px;
+            text-align: center;
+            display: none;
+        }
+
+        #photoPreviewImg {
+            max-width: 100%;
+            max-height: 200px;
+            border-radius: 12px;
+            border: 2px solid #D4AF37;
+        }
+
+        #photoPreview .photo-status {
+            margin-top: 5px;
+            color: #4caf50;
+            font-size: 0.85rem;
+        }
+
+        /* ===== RATING MODAL ===== */
+        #ratingModal {
+            animation: fadeInModal 0.3s ease;
+        }
+        #ratingModal > div {
+            animation: slideUpModal 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+
+        @keyframes fadeInModal {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes slideUpModal {
+            from { opacity: 0; transform: translateY(30px) scale(0.95); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        @keyframes fadeSlideUp {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ===== SHARE MODAL STYLES ===== */
+        .share-modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.92);
+            backdrop-filter: blur(24px);
+            z-index: 10000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            animation: fadeInModal 0.3s ease;
+        }
+
+        .share-modal-content {
+            background: linear-gradient(145deg, #1a1a2e, #16162a);
+            border-radius: 28px;
+            padding: 35px 30px;
+            max-width: 480px;
+            width: 92%;
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            box-shadow: 0 30px 80px rgba(0, 0, 0, 0.5);
+            animation: slideUpModal 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .share-modal-content .modal-icon {
+            width: 64px;
+            height: 64px;
+            background: rgba(212, 175, 55, 0.12);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 12px;
+        }
+
+        .share-modal-content .modal-icon i {
+            font-size: 2rem;
+            color: #D4AF37;
+        }
+
+        .share-modal-content h3 {
+            color: #D4AF37;
+            font-size: 1.3rem;
+            text-align: center;
+            margin-bottom: 4px;
+        }
+
+        .share-modal-content .modal-subtitle {
+            color: #888;
+            font-size: 0.85rem;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .share-modal-content .link-box {
+            background: rgba(255, 255, 255, 0.03);
+            padding: 14px 16px;
+            border-radius: 12px;
+            border: 1px solid rgba(212, 175, 55, 0.08);
+            word-break: break-all;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .share-modal-content .link-box .link-text {
+            color: #D4AF37;
+            font-size: 0.78rem;
+            font-family: 'Courier New', monospace;
+            flex: 1;
+            max-height: 60px;
+            overflow-y: auto;
+        }
+
+        .share-modal-content .link-box .link-text::-webkit-scrollbar {
+            width: 3px;
+        }
+        .share-modal-content .link-box .link-text::-webkit-scrollbar-thumb {
+            background: #D4AF37;
+            border-radius: 10px;
+        }
+
+        .share-modal-content .share-buttons-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+
+        .share-modal-content .share-btn {
+            padding: 14px 12px;
+            border-radius: 40px;
+            border: none;
+            font-weight: 600;
+            cursor: pointer;
+            font-size: 0.85rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: all 0.3s ease;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .share-modal-content .share-btn:hover {
+            transform: scale(1.03);
+        }
+
+        .share-modal-content .share-btn-whatsapp {
+            background: #25D366;
+            color: white;
+        }
+
+        .share-modal-content .share-btn-telegram {
+            background: #0088cc;
+            color: white;
+        }
+
+        .share-modal-content .share-btn-messenger {
+            background: #006AFF;
+            color: white;
+        }
+
+        .share-modal-content .share-btn-email {
+            background: #EA4335;
+            color: white;
+        }
+
+        .share-modal-content .share-btn-copy {
+            background: linear-gradient(135deg, #D4AF37, #FFD700);
+            color: #050505;
+            grid-column: 1 / -1;
+        }
+
+        .share-modal-content .share-btn-copy:hover {
+            box-shadow: 0 4px 20px rgba(212, 175, 55, 0.3);
+        }
+
+        .share-modal-content .share-btn-close {
+            grid-column: 1 / -1;
+            padding: 12px;
+            background: transparent;
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: 40px;
+            color: #555;
+            cursor: pointer;
+            font-size: 0.85rem;
+            transition: all 0.3s ease;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .share-modal-content .share-btn-close:hover {
+            border-color: #ff6b6b;
+            color: #ff6b6b;
+        }
+
+        @keyframes fadeInModal {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes slideUpModal {
+            from { opacity: 0; transform: translateY(30px) scale(0.95); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        /* ===== LOADING OVERLAY ===== */
+        .loading-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(5, 5, 5, 0.95);
+            z-index: 2000;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 20px;
+        }
+        .loading-overlay .spinner {
+            width: 60px;
+            height: 60px;
+            border: 3px solid rgba(212, 175, 55, 0.1);
+            border-top-color: #D4AF37;
+            border-right-color: #FFD700;
+            border-radius: 50%;
+            animation: spin 1.2s cubic-bezier(0.23, 1, 0.32, 1) infinite;
+        }
+        @keyframes spin { to { transform: rotate(360deg); } }
+        .loading-overlay p { color: #888; font-size: 0.95rem; letter-spacing: 1px; }
+        .loading-overlay .tracking-number { color: #D4AF37; font-weight: 700; }
+
+        /* ===== TOAST ===== */
+        .toast {
+            position: fixed;
+            bottom: 100px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(20, 20, 30, 0.95);
+            backdrop-filter: blur(20px);
+            padding: 14px 24px;
+            border-radius: 16px;
+            border: 1px solid rgba(212, 175, 55, 0.15);
+            color: #fff;
+            font-size: 0.9rem;
+            z-index: 9999;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.4);
+            animation: toastIn 0.4s ease;
+            display: none;
+            max-width: 90%;
+            font-family: 'Inter', sans-serif;
+        }
+        .toast.show { display: block; }
+        .toast.success { border-left: 4px solid #4caf50; }
+        .toast.error { border-left: 4px solid #ff6b6b; }
+        .toast.warning { border-left: 4px solid #ffa500; }
+        .toast.info { border-left: 4px solid #D4AF37; }
+        @keyframes toastIn {
+            from { opacity: 0; transform: translateX(-50%) translateY(20px); }
+            to { opacity: 1; transform: translateX(-50%) translateY(0); }
+        }
+
+        /* Route History Legend */
+        .route-legend {
+            position: fixed;
+            bottom: 85px;
+            left: 20px;
+            z-index: 1001;
+            background: rgba(5, 5, 10, 0.85);
+            backdrop-filter: blur(20px);
+            padding: 12px 16px;
+            border-radius: 12px;
+            border: 1px solid rgba(212, 175, 55, 0.15);
+            display: none;
+            font-size: 0.75rem;
+            color: #888;
+        }
+        .route-legend.show {
+            display: block;
+        }
+        .route-legend .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin: 4px 0;
+        }
+        .route-legend .legend-line {
+            width: 24px;
+            height: 3px;
+            border-radius: 4px;
+        }
+        .route-legend .legend-line.history {
+            background: #D4AF37;
+            opacity: 0.4;
+            border: 1px dashed rgba(212, 175, 55, 0.2);
+        }
+        .route-legend .legend-line.current {
+            background: #FFD700;
+            opacity: 0.8;
+        }
+
+        @media (max-width: 768px) {
+            .tracking-header { padding: 10px 16px; height: 56px; }
+            .search-bar { top: 56px; padding: 8px 12px; }
+            .search-bar input { font-size: 0.8rem; min-width: 120px; }
+            #map { top: 105px; height: calc(100vh - 105px); }
+            .tracking-card { padding: 16px 18px 20px; border-radius: 20px 20px 0 0; }
+            .driver-avatar { width: 46px; height: 46px; font-size: 1.2rem; }
+            .eta-section .eta-value { font-size: 1.5rem; }
+            .share-actions { flex-direction: column; }
+            .btn-share-main, .btn-copy-link, .btn-route-history { width: 100%; }
+            .share-modal-content { padding: 25px 18px; }
+            .share-modal-content .share-buttons-grid { grid-template-columns: 1fr 1fr; gap: 8px; }
+            .share-modal-content .share-btn { font-size: 0.75rem; padding: 12px 8px; }
+            #notificationBanner { top: 100px; padding: 12px 16px; }
+            #notificationBanner .banner-icon { font-size: 1.5rem; }
+        }
+        @media (max-width: 480px) {
+            .search-bar { flex-direction: column; }
+            .search-bar input { width: 100%; }
+            .search-bar .btn-track, .search-bar .btn-current { width: 100%; justify-content: center; }
+            .tracking-card { padding: 14px 14px 18px; }
+            .eta-section .eta-value { font-size: 1.2rem; }
+            .route-legend { bottom: 80px; left: 10px; right: 10px; }
+            #notificationBanner { top: 90px; padding: 10px 14px; font-size: 0.85rem; }
+            #notificationBanner .banner-title { font-size: 0.9rem; }
+            #notificationBanner .banner-message { font-size: 0.75rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Loading -->
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="spinner"></div>
+        <p>Loading your shipment tracking...</p>
+        <p class="tracking-number" id="loadingTracking">TAM123456789</p>
+    </div>
+
+    <!-- Toast -->
+    <div class="toast" id="toast"></div>
+
+    <!-- ===== NOTIFICATION BANNER ===== -->
+    <div id="notificationBanner">
+        <div class="banner-content">
+            <div class="banner-icon">🚚</div>
+            <div class="banner-text">
+                <div class="banner-title" id="bannerTitle">Your Driver is Almost Here!</div>
+                <div class="banner-message" id="bannerMessage">Approximately 3 minutes away</div>
+            </div>
+            <button onclick="closeBanner()" class="banner-close">✕</button>
+        </div>
+    </div>
+
+    <!-- Route Legend -->
+    <div class="route-legend" id="routeLegend">
+        <div class="legend-item">
+            <div class="legend-line history"></div>
+            <span>Route History (past)</span>
+        </div>
+        <div class="legend-item">
+            <div class="legend-line current"></div>
+            <span>Current Location</span>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <div class="tracking-header">
+        <a href="dashboard.html" class="back-btn">
+            <i class="fas fa-arrow-left"></i>
+        </a>
+        <div class="title">
+            <i class="fas fa-truck" style="color:#D4AF37;"></i>
+            Live Tracking
+            <span class="tracking-num" id="headerTracking">#TAM123456789</span>
+        </div>
+        <span class="status-badge status-live" id="liveBadge">
+            <span class="dot"></span>
+            LIVE
+        </span>
+    </div>
+
+    <!-- SEARCH BAR -->
+    <div class="search-bar" id="searchBar">
+        <input type="text" id="trackingInput" placeholder="Enter tracking number..." value="">
+        <button onclick="trackNewShipment()" class="btn-track">
+            <i class="fas fa-search"></i> Track
+        </button>
+        <button onclick="useCurrentTracking()" class="btn-current">
+            <i class="fas fa-sync-alt"></i> Current
+        </button>
+    </div>
+
+    <!-- Map -->
+    <div id="map"></div>
+
+    <!-- Bottom Card -->
+    <div class="tracking-card" id="trackingCard">
+        <div class="driver-row" id="driverRow">
+            <div class="driver-avatar" id="driverAvatar">
+                <i class="fas fa-user"></i>
+                <span class="online-dot"></span>
+            </div>
+            <div class="driver-info">
+                <div class="driver-name" id="driverName">
+                    Loading...
+                    <span class="rating" id="driverRating">⭐ 5.0</span>
+                </div>
+                <div class="driver-vehicle" id="driverVehicle">
+                    <i class="fas fa-truck"></i>
+                    <span id="vehicleType">Standard Vehicle</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="eta-section" id="etaSection">
+            <div>
+                <div class="eta-label">📅 Estimated Arrival</div>
+                <div style="color:#888; font-size:0.7rem; margin-top:2px;" id="etaStatus">On time</div>
+            </div>
+            <div class="eta-value" id="etaDisplay">
+                <span id="etaMinutes">--</span>
+                <span class="unit">min</span>
+            </div>
+        </div>
+
+        <div class="status-tags" id="statusTags">
+            <span class="status-tag">
+                <i class="fas fa-map-pin"></i>
+                Distance: <span class="distance-value" id="distanceDisplay">--</span>
+            </span>
+            <span class="status-tag">
+                <i class="fas fa-tachometer-alt"></i>
+                Speed: <span id="speedDisplay">0</span> km/h
+            </span>
+            <span class="status-tag">
+                <i class="fas fa-clock"></i>
+                Updated: <span id="lastUpdate">--</span>
+            </span>
+        </div>
+
+        <!-- ===== SHARE ACTIONS ===== -->
+        <div class="share-actions">
+            <button onclick="openShareModal()" class="btn-share-main">
+                <i class="fas fa-share-alt"></i> Share Live Tracking
+            </button>
+            <button onclick="copyTrackingLink()" class="btn-copy-link">
+                <i class="fas fa-copy"></i> Copy
+            </button>
+            <button onclick="toggleRouteHistory()" class="btn-route-history" id="historyBtn">
+                <i class="fas fa-route"></i> Route
+            </button>
+        </div>
+
+        <!-- ===== RATING BUTTON ===== -->
+        <div id="ratingSection" style="display: none; margin-top: 15px;">
+            <button onclick="openRatingModal()" id="rateDeliveryBtn">
+                <i class="fas fa-star"></i> Rate Your Delivery
+            </button>
+        </div>
+
+        <!-- ===== DELIVERY PHOTO UPLOAD ===== -->
+        <div id="photoUploadSection" style="display: none; margin-top: 15px;">
+            <label for="deliveryPhotoInput">
+                <i class="fas fa-camera"></i> Upload Delivery Photo
+                <input type="file" id="deliveryPhotoInput" accept="image/jpeg,image/png,image/jpg,image/webp" style="display: none;" onchange="uploadDeliveryPhoto(this)">
+            </label>
+            <div id="photoPreview">
+                <img id="photoPreviewImg" src="">
+                <div class="photo-status">✅ Photo uploaded</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== RATING MODAL ===== -->
+    <div id="ratingModal" style="display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.92); backdrop-filter: blur(20px); z-index: 10001; align-items: center; justify-content: center;">
+        <div style="background: linear-gradient(145deg, #1a1a2e, #16162a); border-radius: 28px; padding: 35px; max-width: 450px; width: 92%; border: 1px solid rgba(212,175,55,0.2); box-shadow: 0 30px 80px rgba(0,0,0,0.5); max-height: 90vh; overflow-y: auto;">
+            
+            <div style="text-align: center; margin-bottom: 20px;">
+                <div style="width: 60px; height: 60px; background: rgba(212,175,55,0.1); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 12px;">
+                    <i class="fas fa-star" style="font-size: 1.8rem; color: #D4AF37;"></i>
+                </div>
+                <h3 style="color: #D4AF37; font-size: 1.2rem;">Rate Your Delivery</h3>
+                <p style="color: #888; font-size: 0.85rem; margin-top: 5px;">How was your delivery experience?</p>
+                <p style="color: #666; font-size: 0.75rem; margin-top: 3px;" id="ratingTrackingDisplay">📦 Loading...</p>
+            </div>
+
+            <!-- Driver Rating -->
+            <div style="margin-bottom: 20px;">
+                <label style="color: #e0e0e0; font-weight: 600; font-size: 0.9rem; display: block; margin-bottom: 8px;">
+                    ⭐ Rate the Driver <span style="color: #ff6b6b;">*</span>
+                </label>
+                <div style="display: flex; gap: 8px; flex-direction: row-reverse; justify-content: flex-end;" id="driverStars">
+                    <input type="radio" name="driverRating" id="driver5" value="5" style="display: none;">
+                    <label for="driver5" style="font-size: 2.2rem; color: #555; cursor: pointer; transition: all 0.2s ease;" onmouseenter="previewStars('driverStars', 5)" onmouseleave="resetStars('driverStars')" onclick="selectStars('driverStars', 5)">★</label>
+                    <input type="radio" name="driverRating" id="driver4" value="4" style="display: none;">
+                    <label for="driver4" style="font-size: 2.2rem; color: #555; cursor: pointer; transition: all 0.2s ease;" onmouseenter="previewStars('driverStars', 4)" onmouseleave="resetStars('driverStars')" onclick="selectStars('driverStars', 4)">★</label>
+                    <input type="radio" name="driverRating" id="driver3" value="3" style="display: none;">
+                    <label for="driver3" style="font-size: 2.2rem; color: #555; cursor: pointer; transition: all 0.2s ease;" onmouseenter="previewStars('driverStars', 3)" onmouseleave="resetStars('driverStars')" onclick="selectStars('driverStars', 3)">★</label>
+                    <input type="radio" name="driverRating" id="driver2" value="2" style="display: none;">
+                    <label for="driver2" style="font-size: 2.2rem; color: #555; cursor: pointer; transition: all 0.2s ease;" onmouseenter="previewStars('driverStars', 2)" onmouseleave="resetStars('driverStars')" onclick="selectStars('driverStars', 2)">★</label>
+                    <input type="radio" name="driverRating" id="driver1" value="1" style="display: none;">
+                    <label for="driver1" style="font-size: 2.2rem; color: #555; cursor: pointer; transition: all 0.2s ease;" onmouseenter="previewStars('driverStars', 1)" onmouseleave="resetStars('driverStars')" onclick="selectStars('driverStars', 1)">★</label>
+                </div>
+                <div id="driverRatingText" style="color: #888; font-size: 0.8rem; margin-top: 5px;">Select a rating</div>
+            </div>
+
+            <!-- Service Rating -->
+            <div style="margin-bottom: 20px;">
+                <label style="color: #e0e0e0; font-weight: 600; font-size: 0.9rem; display: block; margin-bottom: 8px;">
+                    ⭐ Rate the Service <span style="color: #ff6b6b;">*</span>
+                </label>
+                <div style="display: flex; gap: 8px; flex-direction: row-reverse; justify-content: flex-end;" id="serviceStars">
+                    <input type="radio" name="serviceRating" id="service5" value="5" style="display: none;">
+                    <label for="service5" style="font-size: 2.2rem; color: #555; cursor: pointer; transition: all 0.2s ease;" onmouseenter="previewStars('serviceStars', 5)" onmouseleave="resetStars('serviceStars')" onclick="selectStars('serviceStars', 5)">★</label>
+                    <input type="radio" name="serviceRating" id="service4" value="4" style="display: none;">
+                    <label for="service4" style="font-size: 2.2rem; color: #555; cursor: pointer; transition: all 0.2s ease;" onmouseenter="previewStars('serviceStars', 4)" onmouseleave="resetStars('serviceStars')" onclick="selectStars('serviceStars', 4)">★</label>
+                    <input type="radio" name="serviceRating" id="service3" value="3" style="display: none;">
+                    <label for="service3" style="font-size: 2.2rem; color: #555; cursor: pointer; transition: all 0.2s ease;" onmouseenter="previewStars('serviceStars', 3)" onmouseleave="resetStars('serviceStars')" onclick="selectStars('serviceStars', 3)">★</label>
+                    <input type="radio" name="serviceRating" id="service2" value="2" style="display: none;">
+                    <label for="service2" style="font-size: 2.2rem; color: #555; cursor: pointer; transition: all 0.2s ease;" onmouseenter="previewStars('serviceStars', 2)" onmouseleave="resetStars('serviceStars')" onclick="selectStars('serviceStars', 2)">★</label>
+                    <input type="radio" name="serviceRating" id="service1" value="1" style="display: none;">
+                    <label for="service1" style="font-size: 2.2rem; color: #555; cursor: pointer; transition: all 0.2s ease;" onmouseenter="previewStars('serviceStars', 1)" onmouseleave="resetStars('serviceStars')" onclick="selectStars('serviceStars', 1)">★</label>
+                </div>
+                <div id="serviceRatingText" style="color: #888; font-size: 0.8rem; margin-top: 5px;">Select a rating</div>
+            </div>
+
+            <!-- Comment -->
+            <div style="margin-bottom: 20px;">
+                <label style="color: #e0e0e0; font-weight: 600; font-size: 0.9rem; display: block; margin-bottom: 8px;">
+                    💬 Leave a Comment <span style="color: #888; font-size: 0.7rem; font-weight: 400;">(optional)</span>
+                </label>
+                <textarea id="ratingComment" rows="3" placeholder="Share your experience with this delivery..." style="width: 100%; padding: 12px 16px; background: rgba(255,255,255,0.05); border: 1px solid rgba(212,175,55,0.2); border-radius: 12px; color: white; font-size: 0.9rem; resize: vertical; font-family: 'Inter', sans-serif; transition: all 0.3s ease;"></textarea>
+            </div>
+
+            <!-- Buttons -->
+            <div style="display: flex; gap: 10px;">
+                <button onclick="closeRatingModal()" style="flex: 1; padding: 14px; background: transparent; border: 1px solid rgba(255,255,255,0.1); border-radius: 40px; color: #888; cursor: pointer; font-weight: 600; font-size: 0.9rem; transition: all 0.3s ease;">
+                    Cancel
+                </button>
+                <button onclick="submitRating()" id="submitRatingBtn" style="flex: 2; padding: 14px; background: linear-gradient(135deg, #D4AF37, #FFD700); border: none; border-radius: 40px; color: #050505; font-weight: 700; cursor: pointer; font-size: 0.9rem; transition: all 0.3s ease; display: flex; align-items: center; justify-content: center; gap: 8px;">
+                    <i class="fas fa-paper-plane"></i> Submit Rating
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Leaflet JS -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    
+    <script>
+        // ============================================================
+        // 🚗 LIVE CUSTOMER TRACKING - WITH SHARE MODAL & ROUTE HISTORY & RATING & PHOTO UPLOAD
+        // ============================================================
+
+        const API_BASE = 'http://localhost:5000/api';
+
+        // ===== GET TRACKING NUMBER FROM URL =====
+        function getTrackingFromURL() {
+            const urlParams = new URLSearchParams(window.location.search);
+            return urlParams.get('track');
+        }
+
+        // ===== GET THE ACTUAL TRACKING NUMBER =====
+        let trackingNumber = getTrackingFromURL();
+
+        // ===== FIX: IF NO TRACKING NUMBER IN URL, USE THE ONE FROM DRIVER DASHBOARD =====
+        if (!trackingNumber) {
+            const savedTracking = localStorage.getItem('liveTrackNumber');
+            if (savedTracking && !savedTracking.includes('${')) {
+                trackingNumber = savedTracking;
+                console.log('📦 Loaded tracking from localStorage:', trackingNumber);
+            }
+        }
+
+        // ===== FIX: CLEAN THE TRACKING NUMBER =====
+        if (trackingNumber && trackingNumber.includes('${')) {
+            trackingNumber = null;
+            console.log('🧹 Cleaned invalid tracking number');
+        }
+
+        // ===== IF NO TRACKING NUMBER, SHOW PROMPT =====
+        if (!trackingNumber) {
+            trackingNumber = prompt('📦 Enter tracking number to track:');
+            if (trackingNumber) {
+                document.getElementById('trackingInput').value = trackingNumber;
+                updateURL(trackingNumber);
+                localStorage.setItem('liveTrackNumber', trackingNumber);
+            }
+        }
+
+        // ===== UPDATE URL WITHOUT RELOAD =====
+        function updateURL(tracking) {
+            const url = new URL(window.location);
+            url.searchParams.set('track', tracking);
+            window.history.pushState({}, '', url);
+            localStorage.setItem('liveTrackNumber', tracking);
+        }
+
+        // ============================================================
+        // 🔍 TRACK NEW SHIPMENT
+        // ============================================================
+        function trackNewShipment() {
+            const input = document.getElementById('trackingInput');
+            let newTracking = input.value.trim();
+            
+            if (!newTracking) {
+                showToast('Please enter a tracking number', 'error');
+                return;
+            }
+
+            if (newTracking.includes('${')) {
+                newTracking = newTracking.replace(/\$\{[^}]*\}/g, '').trim();
+                if (!newTracking) {
+                    showToast('Please enter a valid tracking number', 'error');
+                    return;
+                }
+                input.value = newTracking;
+            }
+            
+            trackingNumber = newTracking;
+            updateURL(newTracking);
+            document.getElementById('headerTracking').textContent = `#${newTracking}`;
+            document.getElementById('loadingTracking').textContent = newTracking;
+            
+            // Reset history
+            routeHistoryVisible = false;
+            if (historyLine) {
+                map.removeLayer(historyLine);
+                historyLine = null;
+            }
+            document.getElementById('historyBtn').classList.remove('active');
+            document.getElementById('historyBtn').innerHTML = '<i class="fas fa-route"></i> Route';
+            document.getElementById('routeLegend').classList.remove('show');
+            
+            // Hide rating button
+            document.getElementById('ratingSection').style.display = 'none';
+            
+            // Hide photo upload
+            document.getElementById('photoUploadSection').style.display = 'none';
+            
+            // Close notification banner
+            closeBanner();
+            
+            stopTracking();
+            startTracking();
+            showToast(`🔍 Tracking: ${newTracking}`, 'info');
+        }
+
+        function useCurrentTracking() {
+            const current = getTrackingFromURL();
+            if (current && !current.includes('${')) {
+                document.getElementById('trackingInput').value = current;
+                trackNewShipment();
+            } else {
+                const saved = localStorage.getItem('liveTrackNumber');
+                if (saved && !saved.includes('${')) {
+                    document.getElementById('trackingInput').value = saved;
+                    trackNewShipment();
+                } else {
+                    showToast('No valid tracking number found', 'error');
+                }
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', function() {
+            const input = document.getElementById('trackingInput');
+            if (input) {
+                input.addEventListener('keypress', function(e) {
+                    if (e.key === 'Enter') {
+                        trackNewShipment();
+                    }
+                });
+                
+                if (trackingNumber && !trackingNumber.includes('${')) {
+                    input.value = trackingNumber;
+                    document.getElementById('headerTracking').textContent = `#${trackingNumber}`;
+                    document.getElementById('loadingTracking').textContent = trackingNumber;
+                    
+                    setTimeout(() => {
+                        if (trackingNumber) {
+                            console.log('🔍 Auto-searching:', trackingNumber);
+                            startTracking();
+                        }
+                    }, 500);
+                } else {
+                    const saved = localStorage.getItem('liveTrackNumber');
+                    if (saved && !saved.includes('${')) {
+                        input.value = saved;
+                        trackingNumber = saved;
+                        document.getElementById('headerTracking').textContent = `#${saved}`;
+                        document.getElementById('loadingTracking').textContent = saved;
+                        setTimeout(() => {
+                            console.log('🔍 Auto-searching from localStorage:', saved);
+                            startTracking();
+                        }, 500);
+                    } else {
+                        loadingOverlay.style.display = 'none';
+                        showToast('⚠️ Please enter a tracking number', 'warning');
+                    }
+                }
+            }
+        });
+
+        // ============================================================
+        // 🗺️ MAP & TRACKING LOGIC
+        // ============================================================
+
+        let map = null;
+        let driverMarker = null;
+        let destinationMarker = null;
+        let routeLine = null;
+        let pathLine = null;
+        let updateInterval = null;
+        let etaCountdown = null;
+        let currentTrackingData = null;
+
+        // ===== ROUTE HISTORY VARIABLES =====
+        let historyLine = null;
+        let routeHistoryVisible = false;
+
+        const $ = id => document.getElementById(id);
+        const loadingOverlay = $('loadingOverlay');
+        const toast = $('toast');
+        const headerTracking = $('headerTracking');
+        const liveBadge = $('liveBadge');
+        const driverName = $('driverName');
+        const driverRating = $('driverRating');
+        const driverVehicle = $('driverVehicle');
+        const vehicleType = $('vehicleType');
+        const etaMinutes = $('etaMinutes');
+        const etaStatus = $('etaStatus');
+        const distanceDisplay = $('distanceDisplay');
+        const speedDisplay = $('speedDisplay');
+        const lastUpdate = $('lastUpdate');
+        const loadingTracking = $('loadingTracking');
+
+        function initMap(lat, lng) {
+            if (map) {
+                map.setView([lat, lng], 15);
+                return;
+            }
+            map = L.map('map', {
+                center: [lat || 9.0245, lng || 38.7485],
+                zoom: 15,
+                zoomControl: true
+            });
+            L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', {
+                attribution: '&copy; OpenStreetMap, CartoDB',
+                maxZoom: 19,
+                subdomains: 'abcd'
+            }).addTo(map);
+        }
+
+        function createDriverIcon() {
+            return L.divIcon({
+                html: `
+                    <div style="position:relative; display:flex; flex-direction:column; align-items:center;">
+                        <div style="font-size:2.2rem; filter:drop-shadow(0 4px 12px rgba(0,0,0,0.5));">🚚</div>
+                        <div style="position:absolute; bottom:-8px; width:12px; height:12px; background:#4caf50; border-radius:50%; border:2px solid #050505;"></div>
+                    </div>
+                `,
+                iconSize: [36, 48],
+                iconAnchor: [18, 48],
+                className: 'driver-marker'
+            });
+        }
+
+        function createDestinationIcon() {
+            return L.divIcon({
+                html: `
+                    <div style="display:flex; flex-direction:column; align-items:center;">
+                        <div style="font-size:2.5rem; filter:drop-shadow(0 4px 12px rgba(0,0,0,0.5));">🏁</div>
+                    </div>
+                `,
+                iconSize: [36, 48],
+                iconAnchor: [18, 48]
+            });
+        }
+
+        async function fetchTracking() {
+            try {
+                const url = `${API_BASE}/driver-location/customer-track/${trackingNumber}`;
+                console.log('📡 Fetching:', url);
+                const res = await fetch(url);
+                const data = await res.json();
+                console.log('📥 Response:', data);
+                return data;
+            } catch (err) {
+                console.error('Fetch error:', err);
+                return null;
+            }
+        }
+
+        function updateUI(data) {
+            loadingOverlay.style.display = 'none';
+            
+            if (!data || !data.success) {
+                showToast('❌ Shipment not found: ' + trackingNumber, 'error');
+                return;
+            }
+
+            // Store data for route history
+            currentTrackingData = data;
+
+            headerTracking.textContent = `#${trackingNumber}`;
+            loadingTracking.textContent = trackingNumber;
+
+            if (data.shipment?.status === 'delivered') {
+                liveBadge.className = 'status-badge status-delivered';
+                liveBadge.innerHTML = '✅ DELIVERED';
+            } else if (data.hasDriver && data.hasLocation && !data.isStale) {
+                liveBadge.className = 'status-badge status-live';
+                liveBadge.innerHTML = '<span class="dot"></span> LIVE';
+            } else {
+                liveBadge.className = 'status-badge status-waiting';
+                liveBadge.innerHTML = '⏳ WAITING';
+            }
+
+            if (data.hasDriver && data.driver) {
+                driverName.textContent = data.driver.name || 'Driver';
+                driverRating.textContent = `⭐ ${data.driver.rating || '5.0'}`;
+                vehicleType.textContent = data.driver.vehicleType || 'Standard Vehicle';
+            } else {
+                driverName.textContent = 'Driver not assigned';
+                driverRating.textContent = '';
+                vehicleType.textContent = 'Waiting for driver...';
+            }
+
+            if (data.eta !== null && data.eta !== undefined && data.eta > 0) {
+                etaMinutes.textContent = data.eta;
+                etaStatus.textContent = data.eta > 30 ? '⏰ Longer than usual' : '✅ On time';
+                etaStatus.style.color = data.eta > 30 ? '#ffa500' : '#4caf50';
+            } else if (data.shipment?.status === 'delivered') {
+                etaMinutes.textContent = '✅';
+                etaStatus.textContent = 'Delivered!';
+                etaStatus.style.color = '#4caf50';
+            } else if (data.location && data.destination && data.destination.lat) {
+                const distance = haversineDistance(
+                    data.location.lat, data.location.lng,
+                    data.destination.lat, data.destination.lng
+                );
+                const avgSpeed = Math.max(data.location.speed || 20, 10);
+                const eta = Math.round((distance / avgSpeed) * 60);
+                if (eta > 0 && eta < 999) {
+                    etaMinutes.textContent = eta;
+                    etaStatus.textContent = eta > 30 ? '⏰ Longer than usual' : '✅ On time';
+                    etaStatus.style.color = eta > 30 ? '#ffa500' : '#4caf50';
+                } else {
+                    etaMinutes.textContent = '--';
+                    etaStatus.textContent = 'Calculating...';
+                    etaStatus.style.color = '#888';
+                }
+            } else {
+                etaMinutes.textContent = '--';
+                etaStatus.textContent = 'Waiting for GPS...';
+                etaStatus.style.color = '#888';
+            }
+
+            distanceDisplay.textContent = data.distance ? data.distance + ' km' : '--';
+            speedDisplay.textContent = data.location?.speed ? Math.round(data.location.speed * 3.6) : 0;
+            lastUpdate.textContent = data.location?.updatedAt ? new Date(data.location.updatedAt).toLocaleTimeString() : '--';
+
+            // If route history is visible, update it
+            if (routeHistoryVisible && data.path && data.path.length > 0) {
+                showRouteHistory(data.path);
+            }
+
+            // ⭐ Show rating button if delivered
+            showRatingButton(data);
+
+            // 📸 Show photo upload section if delivered
+            showPhotoUploadSection(data);
+        }
+
+        function haversineDistance(lat1, lon1, lat2, lon2) {
+            const R = 6371;
+            const dLat = (lat2 - lat1) * Math.PI / 180;
+            const dLon = (lon2 - lon1) * Math.PI / 180;
+            const a = Math.sin(dLat/2) * Math.sin(dLat/2) +
+                      Math.cos(lat1 * Math.PI / 180) * Math.cos(lat2 * Math.PI / 180) *
+                      Math.sin(dLon/2) * Math.sin(dLon/2);
+            const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1-a));
+            return R * c;
+        }
+
+        function updateMap(data) {
+            if (!map) {
+                const center = data.location ? [data.location.lat, data.location.lng] : [9.0245, 38.7485];
+                initMap(center[0], center[1]);
+            }
+
+            if (data.location) {
+                const latlng = [data.location.lat, data.location.lng];
+                if (driverMarker) {
+                    driverMarker.setLatLng(latlng);
+                } else {
+                    driverMarker = L.marker(latlng, { icon: createDriverIcon() })
+                        .addTo(map)
+                        .bindPopup(`🚚 ${data.driver?.name || 'Driver'}`);
+                }
+
+                if (data.path && data.path.length > 0 && !routeHistoryVisible) {
+                    const pathPoints = data.path.map(p => [p.lat, p.lng]);
+                    pathPoints.push([data.location.lat, data.location.lng]);
+                    if (pathLine) {
+                        pathLine.setLatLngs(pathPoints);
+                    } else {
+                        pathLine = L.polyline(pathPoints, {
+                            color: '#D4AF37',
+                            weight: 3,
+                            opacity: 0.6,
+                            dashArray: '8, 4'
+                        }).addTo(map);
+                    }
+                } else if (routeHistoryVisible && data.path && data.path.length > 0) {
+                    if (pathLine) {
+                        map.removeLayer(pathLine);
+                        pathLine = null;
+                    }
+                }
+            }
+
+            if (data.destination && data.destination.lat) {
+                const destLatLng = [data.destination.lat, data.destination.lng];
+                if (destinationMarker) {
+                    destinationMarker.setLatLng(destLatLng);
+                } else {
+                    destinationMarker = L.marker(destLatLng, { icon: createDestinationIcon() })
+                        .addTo(map)
+                        .bindPopup(`🏁 ${data.destination.name || 'Destination'}`);
+                }
+
+                if (data.location) {
+                    const routePoints = [
+                        [data.location.lat, data.location.lng],
+                        [data.destination.lat, data.destination.lng]
+                    ];
+                    if (routeLine) {
+                        routeLine.setLatLngs(routePoints);
+                    } else {
+                        routeLine = L.polyline(routePoints, {
+                            color: '#FFD700',
+                            weight: 2,
+                            opacity: 0.3,
+                            dashArray: '5, 10'
+                        }).addTo(map);
+                    }
+                }
+
+                const bounds = [];
+                if (data.location) bounds.push([data.location.lat, data.location.lng]);
+                if (data.destination && data.destination.lat) bounds.push([data.destination.lat, data.destination.lng]);
+                if (routeHistoryVisible && data.path && data.path.length > 0) {
+                    data.path.forEach(p => bounds.push([p.lat, p.lng]));
+                }
+                if (bounds.length > 0) {
+                    map.fitBounds(bounds, { padding: [50, 50] });
+                }
+            }
+        }
+
+        // ============================================================
+        // 🗺️ ROUTE HISTORY FUNCTIONS
+        // ============================================================
+
+        function toggleRouteHistory() {
+            routeHistoryVisible = !routeHistoryVisible;
+            const btn = document.getElementById('historyBtn');
+            const legend = document.getElementById('routeLegend');
+
+            if (routeHistoryVisible && currentTrackingData?.path) {
+                showRouteHistory(currentTrackingData.path);
+                btn.classList.add('active');
+                btn.innerHTML = '<i class="fas fa-times"></i> Hide';
+                legend.classList.add('show');
+            } else if (historyLine) {
+                if (map) map.removeLayer(historyLine);
+                historyLine = null;
+                btn.classList.remove('active');
+                btn.innerHTML = '<i class="fas fa-route"></i> Route';
+                legend.classList.remove('show');
+                showToast('Route history hidden', 'info');
+            } else {
+                showToast('No route history available', 'warning');
+            }
+        }
+
+        function showRouteHistory(path) {
+            if (!path || path.length === 0) {
+                showToast('No route history available', 'warning');
+                return;
+            }
+            
+            if (!map) {
+                showToast('Map not ready', 'error');
+                return;
+            }
+            
+            const points = path.map(p => [p.lat, p.lng]);
+            
+            if (historyLine) {
+                map.removeLayer(historyLine);
+            }
+            
+            historyLine = L.polyline(points, {
+                color: '#D4AF37',
+                weight: 2,
+                opacity: 0.4,
+                dashArray: '6, 6'
+            }).addTo(map);
+            
+            if (points.length > 1) {
+                map.fitBounds(points, { padding: [50, 50] });
+            }
+            
+            showToast(`📍 Showing ${points.length} route points`, 'success');
+        }
+
+        // ============================================================
+        // ⭐ RATING FUNCTIONS
+        // ============================================================
+
+        let currentRatingTracking = null;
+        let selectedDriverRating = 0;
+        let selectedServiceRating = 0;
+        let isRated = false;
+
+        // Star preview on hover
+        function previewStars(containerId, value) {
+            const container = document.getElementById(containerId);
+            const labels = container.querySelectorAll('label');
+            labels.forEach((label, index) => {
+                const starValue = 5 - index;
+                if (starValue <= value) {
+                    label.style.color = '#ffa500';
+                    label.style.textShadow = '0 0 20px rgba(255,165,0,0.3)';
+                } else {
+                    label.style.color = '#555';
+                    label.style.textShadow = 'none';
+                }
+            });
+        }
+
+        function resetStars(containerId) {
+            const container = document.getElementById(containerId);
+            const labels = container.querySelectorAll('label');
+            const isDriver = containerId === 'driverStars';
+            const selected = isDriver ? selectedDriverRating : selectedServiceRating;
+            
+            labels.forEach((label, index) => {
+                const starValue = 5 - index;
+                if (selected > 0 && starValue <= selected) {
+                    label.style.color = '#ffa500';
+                    label.style.textShadow = '0 0 20px rgba(255,165,0,0.3)';
+                } else {
+                    label.style.color = '#555';
+                    label.style.textShadow = 'none';
+                }
+            });
+        }
+
+        function selectStars(containerId, value) {
+            const container = document.getElementById(containerId);
+            const labels = container.querySelectorAll('label');
+            const inputs = container.querySelectorAll('input');
+            const isDriver = containerId === 'driverStars';
+            
+            // Update radio buttons
+            inputs.forEach(input => {
+                input.checked = parseInt(input.value) === value;
+            });
+            
+            // Update colors
+            labels.forEach((label, index) => {
+                const starValue = 5 - index;
+                if (starValue <= value) {
+                    label.style.color = '#ffa500';
+                    label.style.textShadow = '0 0 20px rgba(255,165,0,0.3)';
+                } else {
+                    label.style.color = '#555';
+                    label.style.textShadow = 'none';
+                }
+            });
+            
+            // Update text
+            const ratingTexts = {
+                1: '😠 Poor',
+                2: '😕 Fair',
+                3: '😐 Good',
+                4: '😊 Very Good',
+                5: '🌟 Excellent'
+            };
+            
+            const textElement = document.getElementById(isDriver ? 'driverRatingText' : 'serviceRatingText');
+            textElement.textContent = ratingTexts[value] || 'Select a rating';
+            textElement.style.color = '#ffa500';
+            
+            if (isDriver) {
+                selectedDriverRating = value;
+            } else {
+                selectedServiceRating = value;
+            }
+        }
+
+        // Open rating modal
+        function openRatingModal() {
+            if (!currentTrackingNumber) {
+                showToast('No tracking number found', 'error');
+                return;
+            }
+            
+            // Check if already rated
+            checkIfRated(currentTrackingNumber).then(hasRated => {
+                if (hasRated) {
+                    showToast('You already rated this delivery!', 'warning');
+                    return;
+                }
+                showRatingModal();
+            });
+        }
+
+        function showRatingModal() {
+            document.getElementById('ratingTrackingDisplay').textContent = '📦 ' + currentTrackingNumber;
+            document.getElementById('ratingModal').style.display = 'flex';
+            document.getElementById('ratingModal').style.alignItems = 'center';
+            document.getElementById('ratingModal').style.justifyContent = 'center';
+            
+            // Reset form
+            selectedDriverRating = 0;
+            selectedServiceRating = 0;
+            document.getElementById('ratingComment').value = '';
+            
+            // Reset stars
+            document.querySelectorAll('#driverStars label').forEach(l => {
+                l.style.color = '#555';
+                l.style.textShadow = 'none';
+            });
+            document.querySelectorAll('#serviceStars label').forEach(l => {
+                l.style.color = '#555';
+                l.style.textShadow = 'none';
+            });
+            document.getElementById('driverRatingText').textContent = 'Select a rating';
+            document.getElementById('serviceRatingText').textContent = 'Select a rating';
+            document.getElementById('driverRatingText').style.color = '#888';
+            document.getElementById('serviceRatingText').style.color = '#888';
+            
+            // Reset radio buttons
+            document.querySelectorAll('#driverStars input').forEach(i => i.checked = false);
+            document.querySelectorAll('#serviceStars input').forEach(i => i.checked = false);
+            
+            // Enable submit
+            document.getElementById('submitRatingBtn').disabled = false;
+            document.getElementById('submitRatingBtn').innerHTML = '<i class="fas fa-paper-plane"></i> Submit Rating';
+            document.getElementById('submitRatingBtn').style.opacity = '1';
+        }
+
+        // Close rating modal
+        function closeRatingModal() {
+            document.getElementById('ratingModal').style.display = 'none';
+        }
+
+        // Check if shipment is already rated
+        async function checkIfRated(trackingNumber) {
+            try {
+                const token = localStorage.getItem('token');
+                const res = await fetch(`http://localhost:5000/api/rating/shipment/${trackingNumber}`, {
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+                const data = await res.json();
+                return data.hasRated || false;
+            } catch (err) {
+                console.error('Check rating error:', err);
+                return false;
+            }
+        }
+
+        // Submit rating
+        async function submitRating() {
+            if (!currentTrackingNumber) {
+                showToast('No shipment to rate', 'error');
+                return;
+            }
+            
+            if (!selectedDriverRating || selectedDriverRating === 0) {
+                showToast('Please rate the driver', 'error');
+                return;
+            }
+            
+            if (!selectedServiceRating || selectedServiceRating === 0) {
+                showToast('Please rate the service', 'error');
+                return;
+            }
+            
+            const comment = document.getElementById('ratingComment').value.trim();
+            const token = localStorage.getItem('token');
+            
+            const btn = document.getElementById('submitRatingBtn');
+            btn.disabled = true;
+            btn.innerHTML = '<i class="fas fa-spinner fa-pulse"></i> Submitting...';
+            btn.style.opacity = '0.6';
+            
+            try {
+                const res = await fetch('http://localhost:5000/api/rating/submit', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${token}`
+                    },
+                    body: JSON.stringify({
+                        trackingNumber: currentTrackingNumber,
+                        driverRating: selectedDriverRating,
+                        serviceRating: selectedServiceRating,
+                        comment: comment || null
+                    })
+                });
+                
+                const data = await res.json();
+                
+                if (data.success) {
+                    showToast('⭐ Rating submitted! Thank you!', 'success');
+                    closeRatingModal();
+                    isRated = true;
+                    document.getElementById('ratingSection').style.display = 'none';
+                } else {
+                    showToast('❌ ' + data.message, 'error');
+                }
+            } catch (err) {
+                console.error('Submit rating error:', err);
+                showToast('❌ Connection error', 'error');
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = '<i class="fas fa-paper-plane"></i> Submit Rating';
+                btn.style.opacity = '1';
+            }
+        }
+
+        // Show rating button when shipment is delivered
+        function showRatingButton(data) {
+            const ratingSection = document.getElementById('ratingSection');
+            if (!ratingSection) return;
+            
+            if (data.shipment?.status === 'delivered' && data.hasDriver) {
+                currentTrackingNumber = data.shipment.trackingNumber;
+                
+                // Check if already rated
+                checkIfRated(currentTrackingNumber).then(hasRated => {
+                    if (!hasRated) {
+                        ratingSection.style.display = 'block';
+                        console.log('⭐ Rating button shown for:', currentTrackingNumber);
+                    } else {
+                        ratingSection.style.display = 'none';
+                        console.log('✅ Already rated:', currentTrackingNumber);
+                    }
+                });
+            } else {
+                ratingSection.style.display = 'none';
+            }
+        }
+
+        // ============================================================
+        // 📸 DELIVERY PHOTO FUNCTIONS
+        // ============================================================
+
+        async function uploadDeliveryPhoto(input) {
+            const file = input.files[0];
+            if (!file) return;
+
+            // Validate file size (max 5MB)
+            if (file.size > 5 * 1024 * 1024) {
+                showToast('❌ File too large. Max 5MB.', 'error');
+                input.value = '';
+                return;
+            }
+
+            const formData = new FormData();
+            formData.append('deliveryPhoto', file);
+
+            const token = localStorage.getItem('token');
+            const trackingNum = currentTrackingNumber || trackingNumber || 'TAM1784652793870463';
+
+            showToast('📸 Uploading photo...', 'info');
+
+            try {
+                const res = await fetch(`http://localhost:5000/api/tracking/upload-photo/${trackingNum}`, {
+                    method: 'POST',
+                    headers: {
+                        'Authorization': `Bearer ${token}`
+                    },
+                    body: formData
+                });
+
+                const data = await res.json();
+
+                if (data.success) {
+                    showToast('✅ Delivery photo uploaded!', 'success');
+                    // Show preview
+                    const preview = document.getElementById('photoPreview');
+                    const img = document.getElementById('photoPreviewImg');
+                    img.src = `http://localhost:5000${data.photoUrl}`;
+                    preview.style.display = 'block';
+                    document.getElementById('photoUploadSection').style.display = 'none';
+                } else {
+                    showToast('❌ ' + data.message, 'error');
+                }
+            } catch (err) {
+                console.error('Upload error:', err);
+                showToast('❌ Connection error', 'error');
+            }
+
+            input.value = '';
+        }
+
+        // Show photo upload section for delivered shipments
+        function showPhotoUploadSection(data) {
+            const section = document.getElementById('photoUploadSection');
+            if (!section) return;
+
+            if (data.shipment?.status === 'delivered' && data.hasDriver) {
+                // Check if photo already uploaded
+                if (data.shipment?.deliveryPhoto) {
+                    section.style.display = 'none';
+                    // Show existing photo
+                    const preview = document.getElementById('photoPreview');
+                    const img = document.getElementById('photoPreviewImg');
+                    if (preview && img) {
+                        img.src = `http://localhost:5000${data.shipment.deliveryPhoto}`;
+                        preview.style.display = 'block';
+                    }
+                } else {
+                    section.style.display = 'block';
+                }
+            } else {
+                section.style.display = 'none';
+            }
+        }
+
+        // ============================================================
+        // 🔔 NOTIFICATION BANNER FUNCTIONS
+        // ============================================================
+
+        let bannerTimeout = null;
+        let lastBannerTime = 0;
+
+        function showNotificationBanner(title, message) {
+            const banner = document.getElementById('notificationBanner');
+            if (!banner) return;
+
+            // Don't show if already shown recently (within 1 minute)
+            const now = Date.now();
+            if (now - lastBannerTime < 60000) return;
+            lastBannerTime = now;
+
+            document.getElementById('bannerTitle').textContent = title;
+            document.getElementById('bannerMessage').textContent = message;
+            banner.style.display = 'block';
+
+            // Auto-hide after 15 seconds
+            if (bannerTimeout) clearTimeout(bannerTimeout);
+            bannerTimeout = setTimeout(() => {
+                closeBanner();
+            }, 15000);
+        }
+
+        function closeBanner() {
+            const banner = document.getElementById('notificationBanner');
+            if (banner) {
+                banner.style.display = 'none';
+            }
+            if (bannerTimeout) {
+                clearTimeout(bannerTimeout);
+                bannerTimeout = null;
+            }
+        }
+
+        // Check for proximity notifications from API response
+        function checkForProximityNotification(data) {
+            if (data && data.proximity && data.proximity.notified) {
+                showNotificationBanner(
+                    '🚚 Your Driver is Almost Here!',
+                    `Your driver is approximately ${data.proximity.etaMinutes} minutes away from your location.`
+                );
+                // Play sound alert
+                playAlertSound();
+            }
+        }
+
+        // Play alert sound (optional)
+        function playAlertSound() {
+            try {
+                const audio = new Audio('https://www.soundjay.com/misc/sounds/bell-ringing-05.mp3');
+                audio.volume = 0.3;
+                audio.play().catch(() => {});
+            } catch (e) {
+                console.log('🔔 Sound play skipped');
+            }
+        }
+
+        // ============================================================
+        // 🔗 COMPLETE SHARE FUNCTIONS - FIXED
+        // ============================================================
+
+        // ===== GET CURRENT TRACKING NUMBER - FIXED =====
+        function getCurrentTrackingNumber() {
+            console.log('🔍 Getting current tracking number...');
+            
+            // Priority 1: Use the global trackingNumber variable
+            if (typeof trackingNumber !== 'undefined' && trackingNumber && trackingNumber.startsWith('TAM')) {
+                console.log('✅ Using trackingNumber variable:', trackingNumber);
+                return trackingNumber;
+            }
+            
+            // Priority 2: Get from input field
+            const input = document.getElementById('trackingInput');
+            if (input && input.value) {
+                const val = input.value.trim();
+                if (val.startsWith('TAM') && val.length > 10) {
+                    console.log('✅ Using input value:', val);
+                    return val;
+                }
+            }
+            
+            // Priority 3: Get from URL
+            const urlParams = new URLSearchParams(window.location.search);
+            const urlTracking = urlParams.get('track');
+            if (urlTracking && urlTracking.startsWith('TAM') && urlTracking.length > 10) {
+                console.log('✅ Using URL tracking:', urlTracking);
+                return urlTracking;
+            }
+            
+            // Priority 4: Get from localStorage
+            const saved = localStorage.getItem('liveTrackNumber');
+            if (saved && saved.startsWith('TAM') && saved.length > 10) {
+                console.log('✅ Using localStorage:', saved);
+                return saved;
+            }
+            
+            // Priority 5: Try to extract from the page title or header
+            const headerTracking = document.getElementById('headerTracking');
+            if (headerTracking) {
+                const text = headerTracking.textContent.replace('#', '').trim();
+                if (text.startsWith('TAM') && text.length > 10) {
+                    console.log('✅ Using header tracking:', text);
+                    return text;
+                }
+            }
+            
+            // Priority 6: Try to extract from loading text
+            const loadingTracking = document.getElementById('loadingTracking');
+            if (loadingTracking) {
+                const text = loadingTracking.textContent.trim();
+                if (text.startsWith('TAM') && text.length > 10) {
+                    console.log('✅ Using loading tracking:', text);
+                    return text;
+                }
+            }
+            
+            // Fallback - prompt user
+            console.log('⚠️ No valid tracking found, prompting user...');
+            const userInput = prompt('📦 Enter your tracking number:', 'TAM1784652793870463');
+            if (userInput && userInput.startsWith('TAM') && userInput.length > 10) {
+                localStorage.setItem('liveTrackNumber', userInput);
+                return userInput;
+            }
+            
+            // Ultimate fallback - use the one we know works
+            console.log('⚠️ Using fallback tracking number');
+            return 'TAM1784652793870463';
+        }
+
+        // ===== GET SHARE URL =====
+        function getShareUrl() {
+            const trackingNum = getCurrentTrackingNumber();
+            const baseUrl = window.location.origin + window.location.pathname;
+            return baseUrl + '?track=' + encodeURIComponent(trackingNum);
+        }
+
+        // ===== GET SHARE TEXT =====
+        function getShareText() {
+            const trackingNum = getCurrentTrackingNumber();
+            return `📦 Track my shipment ${trackingNum} live with TAMYOKIY Logistics!`;
+        }
+
+        // ===== OPEN SHARE MODAL =====
+        function openShareModal() {
+            console.log('📤 Opening share modal...');
+            
+            const url = getShareUrl();
+            const trackingNum = getCurrentTrackingNumber();
+            const shareText = getShareText();
+            
+            // Check if modal already exists
+            const existingModal = document.querySelector('.share-modal-overlay');
+            if (existingModal) {
+                existingModal.remove();
+            }
+            
+            const modal = document.createElement('div');
+            modal.className = 'share-modal-overlay';
+            modal.innerHTML = `
+                <div class="share-modal-content">
+                    <!-- Icon -->
+                    <div class="modal-icon">
+                        <i class="fas fa-share-alt"></i>
+                    </div>
+                    
+                    <!-- Title -->
+                    <h3>Share Live Tracking</h3>
+                    <p class="modal-subtitle">Send this link to anyone to track the delivery</p>
+                    
+                    <!-- Link Box -->
+                    <div class="link-box">
+                        <i class="fas fa-link" style="color: #D4AF37; font-size: 0.9rem; flex-shrink: 0;"></i>
+                        <span class="link-text" id="shareLinkText">${url}</span>
+                        <button onclick="copyShareLink()" style="background: rgba(212,175,55,0.1); border: none; color: #D4AF37; padding: 6px 12px; border-radius: 20px; cursor: pointer; font-size: 0.7rem; font-weight: 600; flex-shrink: 0; transition: all 0.3s ease;">
+                            <i class="fas fa-copy"></i> Copy
+                        </button>
+                    </div>
+                    
+                    <!-- Share Buttons -->
+                    <div class="share-buttons-grid">
+                        <button onclick="shareViaWhatsApp()" class="share-btn share-btn-whatsapp">
+                            <i class="fab fa-whatsapp"></i> WhatsApp
+                        </button>
+                        <button onclick="shareViaTelegram()" class="share-btn share-btn-telegram">
+                            <i class="fab fa-telegram"></i> Telegram
+                        </button>
+                        <button onclick="shareViaMessenger()" class="share-btn share-btn-messenger">
+                            <i class="fab fa-facebook-messenger"></i> Messenger
+                        </button>
+                        <button onclick="shareViaEmail()" class="share-btn share-btn-email">
+                            <i class="fas fa-envelope"></i> Email
+                        </button>
+                        <button onclick="copyShareLink()" class="share-btn share-btn-copy">
+                            <i class="fas fa-copy"></i> Copy Link to Clipboard
+                        </button>
+                        <button onclick="closeShareModal()" class="share-btn-close">
+                            <i class="fas fa-times"></i> Close
+                        </button>
+                    </div>
+                </div>
+            `;
+            
+            document.body.appendChild(modal);
+            
+            // Close on backdrop click
+            modal.addEventListener('click', function(e) {
+                if (e.target === this) {
+                    closeShareModal();
+                }
+            });
+            
+            // Close on ESC key
+            document.addEventListener('keydown', handleShareModalEscape);
+        }
+
+        // ===== CLOSE SHARE MODAL =====
+        function closeShareModal() {
+            const modal = document.querySelector('.share-modal-overlay');
+            if (modal) {
+                modal.remove();
+            }
+            document.removeEventListener('keydown', handleShareModalEscape);
+        }
+
+        function handleShareModalEscape(e) {
+            if (e.key === 'Escape') {
+                closeShareModal();
+            }
+        }
+
+        // ===== COPY SHARE LINK =====
+        function copyShareLink() {
+            const url = getShareUrl();
+            
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(url)
+                    .then(() => {
+                        showToast('✅ Link copied to clipboard!', 'success');
+                        updateCopyButtonState(true);
+                    })
+                    .catch(() => {
+                        fallbackCopyText(url);
+                    });
+            } else {
+                fallbackCopyText(url);
+            }
+        }
+
+        function updateCopyButtonState(success) {
+            const btn = document.querySelector('.share-btn-copy');
+            if (btn) {
+                if (success) {
+                    btn.innerHTML = '<i class="fas fa-check"></i> Copied!';
+                    btn.style.background = '#4caf50';
+                    btn.style.color = 'white';
+                    setTimeout(() => {
+                        btn.innerHTML = '<i class="fas fa-copy"></i> Copy Link to Clipboard';
+                        btn.style.background = 'linear-gradient(135deg, #D4AF37, #FFD700)';
+                        btn.style.color = '#050505';
+                    }, 3000);
+                }
+            }
+        }
+
+        function fallbackCopyText(text) {
+            const textarea = document.createElement('textarea');
+            textarea.value = text;
+            textarea.style.position = 'fixed';
+            textarea.style.top = '-9999px';
+            textarea.style.left = '-9999px';
+            document.body.appendChild(textarea);
+            textarea.select();
+            
+            try {
+                document.execCommand('copy');
+                showToast('✅ Link copied to clipboard!', 'success');
+                updateCopyButtonState(true);
+            } catch (err) {
+                showToast('📋 Copy this link: ' + text, 'info');
+            }
+            
+            document.body.removeChild(textarea);
+        }
+
+        // ===== SHARE VIA WHATSAPP =====
+        function shareViaWhatsApp() {
+            const text = getShareText() + '\n\n' + getShareUrl();
+            const url = `https://wa.me/?text=${encodeURIComponent(text)}`;
+            window.open(url, '_blank');
+            closeShareModal();
+        }
+
+        // ===== SHARE VIA TELEGRAM =====
+        function shareViaTelegram() {
+            const text = getShareText();
+            const url = getShareUrl();
+            const telegramUrl = `https://t.me/share/url?url=${encodeURIComponent(url)}&text=${encodeURIComponent(text)}`;
+            window.open(telegramUrl, '_blank');
+            closeShareModal();
+        }
+
+        // ===== SHARE VIA MESSENGER =====
+        function shareViaMessenger() {
+            const url = getShareUrl();
+            const messengerUrl = `https://www.facebook.com/dialog/send?link=${encodeURIComponent(url)}&app_id=123456789&redirect_uri=${encodeURIComponent(url)}`;
+            window.open(messengerUrl, '_blank');
+            closeShareModal();
+        }
+
+        // ===== SHARE VIA EMAIL =====
+        function shareViaEmail() {
+            const subject = 'TAMYOKIY Live Tracking';
+            const body = getShareText() + '\n\n' + getShareUrl() + '\n\n---\nSent via TAMYOKIY Logistics';
+            window.location.href = `mailto:?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+            closeShareModal();
+        }
+
+        // ===== COPY TRACKING LINK (Quick Copy) =====
+        function copyTrackingLink() {
+            const url = getShareUrl();
+            
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(url)
+                    .then(() => {
+                        showToast('✅ Tracking link copied!', 'success');
+                    })
+                    .catch(() => {
+                        fallbackCopyText(url);
+                    });
+            } else {
+                fallbackCopyText(url);
+            }
+        }
+
+        // ============================================================
+        // 📡 UPDATE TRACKING
+        // ============================================================
+
+        async function updateTracking() {
+            const data = await fetchTracking();
+            if (data) {
+                // ✅ Store data for route history
+                currentTrackingData = data;
+                
+                updateUI(data);
+                updateMap(data);
+                
+                // 🔔 Check for proximity notification
+                checkForProximityNotification(data);
+                
+                if (data.shipment?.status === 'delivered') {
+                    if (updateInterval) {
+                        clearInterval(updateInterval);
+                        updateInterval = null;
+                    }
+                    showToast('✅ Shipment delivered!', 'success');
+                }
+            }
+        }
+
+        function startTracking() {
+            if (!trackingNumber || trackingNumber.includes('${')) {
+                showToast('❌ Invalid tracking number', 'error');
+                return;
+            }
+            console.log('🚀 Starting tracking for:', trackingNumber);
+            updateTracking();
+            if (updateInterval) clearInterval(updateInterval);
+            updateInterval = setInterval(updateTracking, 3000);
+        }
+
+        function stopTracking() {
+            if (updateInterval) {
+                clearInterval(updateInterval);
+                updateInterval = null;
+            }
+            if (etaCountdown) {
+                clearInterval(etaCountdown);
+                etaCountdown = null;
+            }
+        }
+
+        // ============================================================
+        // 🔔 TOAST SYSTEM
+        // ============================================================
+
+        function showToast(message, type = 'info') {
+            let toast = document.getElementById('toast');
+            
+            if (!toast) {
+                toast = document.createElement('div');
+                toast.id = 'toast';
+                toast.style.cssText = `
+                    position: fixed;
+                    bottom: 120px;
+                    left: 50%;
+                    transform: translateX(-50%);
+                    background: rgba(20, 20, 30, 0.95);
+                    backdrop-filter: blur(20px);
+                    padding: 14px 24px;
+                    border-radius: 16px;
+                    border: 1px solid rgba(212, 175, 55, 0.15);
+                    color: #fff;
+                    font-size: 0.9rem;
+                    z-index: 9999;
+                    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.4);
+                    display: none;
+                    max-width: 90%;
+                    font-family: 'Inter', sans-serif;
+                    border-left: 4px solid #D4AF37;
+                    animation: toastIn 0.4s ease;
+                `;
+                document.body.appendChild(toast);
+            }
+            
+            const colors = {
+                success: '#4caf50',
+                error: '#ff6b6b',
+                info: '#D4AF37',
+                warning: '#ffa500'
+            };
+            
+            toast.textContent = message;
+            toast.style.borderLeft = `4px solid ${colors[type] || '#D4AF37'}`;
+            toast.style.display = 'block';
+            
+            clearTimeout(toast._timeout);
+            toast._timeout = setTimeout(() => {
+                toast.style.display = 'none';
+            }, 4000);
+        }
+
+        // ============================================================
+        // 🚀 INIT
+        // ============================================================
+        document.addEventListener('DOMContentLoaded', () => {
+            console.log('🚗 Live Tracking Page Loaded');
+            console.log('📦 Tracking Number:', trackingNumber);
+            
+            if (trackingNumber && !trackingNumber.includes('${')) {
+                document.getElementById('trackingInput').value = trackingNumber;
+                document.getElementById('headerTracking').textContent = `#${trackingNumber}`;
+                document.getElementById('loadingTracking').textContent = trackingNumber;
+                
+                setTimeout(() => {
+                    console.log('🔍 Auto-searching:', trackingNumber);
+                    startTracking();
+                }, 500);
+            } else {
+                const saved = localStorage.getItem('liveTrackNumber');
+                if (saved && !saved.includes('${')) {
+                    trackingNumber = saved;
+                    document.getElementById('trackingInput').value = saved;
+                    document.getElementById('headerTracking').textContent = `#${saved}`;
+                    document.getElementById('loadingTracking').textContent = saved;
+                    setTimeout(() => {
+                        console.log('🔍 Auto-searching from localStorage:', saved);
+                        startTracking();
+                    }, 500);
+                } else {
+                    showToast('❌ Please enter a tracking number', 'error');
+                    loadingOverlay.style.display = 'none';
+                }
+            }
+            
+            window.addEventListener('beforeunload', stopTracking);
+        });
+
+        document.addEventListener('visibilitychange', () => {
+            if (document.hidden) {
+                if (updateInterval) {
+                    clearInterval(updateInterval);
+                    updateInterval = null;
+                }
+            } else {
+                if (!updateInterval && trackingNumber && !trackingNumber.includes('${')) {
+                    updateTracking();
+                    updateInterval = setInterval(updateTracking, 3000);
+                }
+            }
+        });
+    </script>
+</body>
+</html>

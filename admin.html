@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
@@ -34,25 +34,20 @@
         .stat-number { font-size: 2.8rem; font-weight: 800; color: #fff; letter-spacing: -1px; }
         .stat-label { color: rgba(255,255,255,0.6); font-size: 0.85rem; font-weight: 500; margin-top: 5px; letter-spacing: 0.5px; }
 
-        /* ===== WAREHOUSE STYLES ===== */
-        .warehouse-card {
-            background: rgba(20,20,30,0.5);
-            border-radius: 20px;
-            padding: 25px;
-            border: 1px solid rgba(212,175,55,0.15);
-            transition: all 0.3s ease;
-        }
-        .warehouse-card:hover {
-            transform: translateY(-5px);
-            border-color: rgba(212,175,55,0.4);
-            box-shadow: 0 10px 40px rgba(212,175,55,0.08);
-        }
-        .warehouse-status-badge {
-            padding: 4px 12px;
+        .assignment-status-badge {
+            display: inline-block;
+            padding: 2px 10px;
             border-radius: 20px;
             font-size: 0.7rem;
             font-weight: 600;
         }
+        .assignment-accepted { background: rgba(76,175,80,0.15); color: #4caf50; border: 1px solid rgba(76,175,80,0.3); }
+        .assignment-rejected { background: rgba(255,107,107,0.15); color: #ff6b6b; border: 1px solid rgba(255,107,107,0.3); }
+        .assignment-pending { background: rgba(255,165,0,0.15); color: #ffa500; border: 1px solid rgba(255,165,0,0.3); }
+
+        .warehouse-card { background: rgba(20,20,30,0.5); border-radius: 20px; padding: 25px; border: 1px solid rgba(212,175,55,0.15); transition: all 0.3s ease; }
+        .warehouse-card:hover { transform: translateY(-5px); border-color: rgba(212,175,55,0.4); box-shadow: 0 10px 40px rgba(212,175,55,0.08); }
+        .warehouse-status-badge { padding: 4px 12px; border-radius: 20px; font-size: 0.7rem; font-weight: 600; }
         .warehouse-status-active { background: rgba(76,175,80,0.2); color: #4caf50; border: 1px solid rgba(76,175,80,0.3); }
         .warehouse-status-inactive { background: rgba(158,158,158,0.2); color: #9e9e9e; border: 1px solid rgba(158,158,158,0.3); }
         .warehouse-status-maintenance { background: rgba(255,152,0,0.2); color: #ff9800; border: 1px solid rgba(255,152,0,0.3); }
@@ -60,7 +55,7 @@
         .inv-status-sorted { background: rgba(33,150,243,0.2); color: #2196F3; }
         .inv-status-packed { background: rgba(156,39,176,0.2); color: #9c27b0; }
         .inv-status-loaded { background: rgba(0,188,212,0.2); color: #00bcd4; }
-        .inv-status-dispatched { background: rgba(76,175,80,0.2); color: #4caf50; }
+        .inv-status-dispatched { background: rgba(0,188,212,0.2); color: #00bcd4; }
         .inv-status-delivered { background: rgba(76,175,80,0.3); color: #2e7d32; }
 
         .tabs { display: flex; gap: 12px; margin-bottom: 30px; flex-wrap: wrap; background: rgba(20,20,30,0.3); padding: 8px; border-radius: 50px; backdrop-filter: blur(10px); border: 1px solid rgba(212,175,55,0.1); }
@@ -132,6 +127,7 @@
         .filter-select { background: rgba(255,255,255,0.05); border: 1px solid rgba(212,175,55,0.12); padding: 12px 18px; border-radius: 14px; color: white; cursor: pointer; font-size: 0.85rem; min-width: 150px; transition: all 0.3s ease; }
         .filter-select:focus { outline: none; border-color: #D4AF37; }
         .filter-select option { background: #1a1a2e; }
+        .filter-bar-inv { display: flex; gap: 15px; flex-wrap: wrap; margin-bottom: 20px; align-items: center; }
         .search-filters { background: rgba(255,255,255,0.02); border-radius: 20px; padding: 20px; margin-bottom: 25px; border: 1px solid rgba(212,175,55,0.05); }
         .filter-row { display: flex; gap: 15px; margin-bottom: 15px; flex-wrap: wrap; align-items: center; }
         .filter-row:last-child { margin-bottom: 0; }
@@ -364,6 +360,41 @@
         @media (max-width: 992px) { .profit-grid { grid-template-columns: repeat(3, 1fr); } }
         @media (max-width: 768px) { .profit-grid { grid-template-columns: repeat(2, 1fr); } }
         @media (max-width: 480px) { .profit-grid { grid-template-columns: 1fr 1fr; } }
+
+        .assignment-config-card { background: rgba(20,20,30,0.4); backdrop-filter: blur(16px); border-radius: 20px; border: 1px solid rgba(212,175,55,0.08); padding: 20px; margin-bottom: 25px; }
+        .assignment-config-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 15px; }
+        .assignment-config-item { background: rgba(255,255,255,0.02); padding: 15px; border-radius: 12px; border: 1px solid rgba(212,175,55,0.1); text-align: center; }
+        .assignment-config-item .config-label { color: #888; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.5px; }
+        .assignment-config-item .config-value { color: #D4AF37; font-size: 1.5rem; font-weight: 700; margin-top: 4px; }
+        .assignment-log-entry { padding: 8px 12px; border-bottom: 1px solid rgba(255,255,255,0.03); color: #b0b0b0; font-size: 0.85rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 5px; }
+        .assignment-log-entry .log-time { color: #666; font-size: 0.7rem; }
+        .assignment-log-container { max-height: 300px; overflow-y: auto; border-radius: 12px; background: rgba(0,0,0,0.2); }
+        .assignment-log-container::-webkit-scrollbar { width: 4px; }
+        .assignment-log-container::-webkit-scrollbar-track { background: transparent; }
+        .assignment-log-container::-webkit-scrollbar-thumb { background: rgba(212,175,55,0.3); border-radius: 10px; }
+        .status-badge-enabled { background: rgba(76,175,80,0.2); color: #4caf50; padding: 4px 14px; border-radius: 20px; font-size: 0.75rem; font-weight: 600; }
+        .status-badge-disabled { background: rgba(255,107,107,0.2); color: #ff6b6b; padding: 4px 14px; border-radius: 20px; font-size: 0.75rem; font-weight: 600; }
+        .assignment-info-box { background: rgba(255,165,0,0.05); padding: 15px; border-radius: 12px; border: 1px solid rgba(255,165,0,0.1); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-top: 15px; }
+        .assignment-info-box .info-item { color: #ffa500; font-size: 0.85rem; }
+        .assignment-info-box .info-item strong { color: #fff; }
+        
+        .pagination { display: flex; justify-content: center; gap: 8px; margin-top: 20px; flex-wrap: wrap; }
+        .pagination button { padding: 8px 16px; border-radius: 8px; border: 1px solid rgba(212,175,55,0.2); background: transparent; color: #ccc; cursor: pointer; transition: all 0.3s ease; font-size: 0.85rem; }
+        .pagination button:hover { background: rgba(212,175,55,0.1); border-color: #D4AF37; }
+        .pagination button.active { background: linear-gradient(135deg, #D4AF37, #FFD700); color: #050505; border-color: #D4AF37; }
+        .pagination button:disabled { opacity: 0.3; cursor: not-allowed; }
+        .pagination button:disabled:hover { background: transparent; border-color: rgba(212,175,55,0.2); }
+        .table-container { overflow-x: auto; background: rgba(20,20,30,0.3); border-radius: 20px; border: 1px solid rgba(212,175,55,0.08); padding: 5px; }
+
+        .reset-assign-btn { background: rgba(33,150,243,0.1); border: 1px solid rgba(33,150,243,0.3); color: #2196F3; padding: 4px 12px; border-radius: 30px; cursor: pointer; font-size: 0.7rem; transition: all 0.3s ease; margin-bottom: 5px; display: inline-block; }
+        .reset-assign-btn:hover { background: #2196F3; color: #050505; box-shadow: 0 4px 15px rgba(33,150,243,0.3); }
+
+        @media (max-width: 768px) {
+            .assignment-config-grid { grid-template-columns: repeat(2, 1fr); }
+            .assignment-info-box { flex-direction: column; align-items: flex-start; }
+            .filter-bar-inv { flex-direction: column; align-items: stretch; }
+            .filter-bar-inv .filter-input { min-width: unset; }
+        }
     </style>
 </head>
 <body>
@@ -389,37 +420,27 @@
                 <a href="contact.html" class="nav-link"><i class="fas fa-envelope"></i> Contact</a>
                 <a href="tracking-public.html" class="nav-link"><i class="fas fa-map-marker-alt"></i> Track</a>
                 <a href="dashboard.html" class="nav-link"><i class="fas fa-tachometer-alt"></i> Dashboard</a>
-                <!-- 🚛 FLEET MANAGEMENT - ADMIN ONLY -->
-<a href="fleet-dashboard.html" class="nav-link" id="fleetNavLink"><i class="fas fa-truck"></i> Fleet</a>
-<!-- 🎫 SUPPORT TICKETS - Admin -->
-<a href="admin-tickets.html" class="nav-link" id="ticketsNavLink"><i class="fas fa-ticket-alt"></i> Tickets</a>
-                <!-- 🆕 REAL-TIME DASHBOARD - ADMIN ONLY -->
-<a href="realtime-dashboard.html" class="nav-link" id="realtimeNavLink"><i class="fas fa-chart-line"></i> Live</a>
+                <a href="fleet-dashboard.html" class="nav-link" id="fleetNavLink"><i class="fas fa-truck"></i> Fleet</a>
+                <a href="admin-tickets.html" class="nav-link" id="ticketsNavLink"><i class="fas fa-ticket-alt"></i> Tickets</a>
+                <a href="realtime-dashboard.html" class="nav-link" id="realtimeNavLink"><i class="fas fa-chart-line"></i> Live</a>
                 <a href="gps-tracker.html" class="nav-link"><i class="fas fa-map-marker-alt"></i> GPS Tracker</a>
-                <!-- 🗺️ GPS MAP -->
-<a href="gps-map.html" class="nav-link"><i class="fas fa-map"></i> GPS Map</a>
+                <a href="gps-map.html" class="nav-link"><i class="fas fa-map"></i> GPS Map</a>
                 <a href="how-it-works.html" class="nav-link"><i class="fas fa-question-circle"></i> How It Works</a>
                 <a href="chatbot.html" class="nav-link"><i class="fas fa-robot"></i> Chat Assistant</a>
-                
-                <!-- 🗺️ ROUTE LINKS - Admin sees all -->
-<a href="route-dashboard.html" class="nav-link" id="routesNavLink"><i class="fas fa-route"></i> Routes</a>
-<a href="route-create.html" class="nav-link" id="createRouteNavLink"><i class="fas fa-plus-circle"></i> Create Route</a>
-<a href="route-details.html?id=6a3a89bd90876001b574c3a2" class="nav-link" id="myRouteNavLink">
-    <i class="fas fa-info-circle"></i> My Route
-</a>
-                
-                <!-- 🏢 WAREHOUSE LINKS -->
+                <a href="route-dashboard.html" class="nav-link" id="routesNavLink"><i class="fas fa-route"></i> Routes</a>
+                <a href="route-create.html" class="nav-link" id="createRouteNavLink"><i class="fas fa-plus-circle"></i> Create Route</a>
+                <a href="route-details.html?id=6a3a89bd90876001b574c3a2" class="nav-link" id="myRouteNavLink"><i class="fas fa-info-circle"></i> My Route</a>
                 <a href="warehouse-dashboard.html" class="nav-link" id="warehouseMgmtLink"><i class="fas fa-warehouse"></i> Warehouse</a>
                 <a href="warehouse-inventory.html" class="nav-link" id="warehouseInventoryLink"><i class="fas fa-boxes"></i> Inventory</a>
                 <a href="warehouse-service.html" class="nav-link" id="warehouseServiceLink" style="display:none;"><i class="fas fa-warehouse"></i> My Storage</a>
                 <a href="driver-warehouse.html" class="nav-link" id="driverWarehouseLink" style="display:none;"><i class="fas fa-warehouse"></i> Pickups</a>
-                
                 <a href="forecast.html" class="nav-link" id="forecastNavLink"><i class="fas fa-chart-line"></i> Forecast</a>
                 <a href="profile.html" class="nav-link" id="profileNavLink"><i class="fas fa-user"></i> Profile</a>
                 <a href="admin.html" class="nav-link" id="adminNavLink"><i class="fas fa-crown"></i> Admin</a>
                 <a href="#" id="authNavLink" class="nav-link"><i class="fas fa-sign-in-alt"></i> Login</a>
                 <span id="userNameDisplay" style="display: none;"></span>
             </div>
+        </div>
     </nav>
 
     <section class="admin-section">
@@ -452,8 +473,14 @@
                 <button class="tab-btn" onclick="showTab('messages')"><i class="fas fa-envelope"></i> Messages</button>
                 <button class="tab-btn" onclick="showTab('profit')"><i class="fas fa-coins"></i> Profit</button>
                 <button class="tab-btn" onclick="showTab('ratings')"><i class="fas fa-star"></i> Ratings</button>
-                <!-- 🆕 WAREHOUSE TAB -->
                 <button class="tab-btn" onclick="showTab('warehouse')"><i class="fas fa-warehouse"></i> Warehouse</button>
+                <button class="tab-btn" onclick="showTab('insurance')">
+                    <i class="fas fa-shield-alt"></i> Insurance
+                </button>
+                <button class="tab-btn" onclick="showTab('assignment')"><i class="fas fa-robot"></i> Auto-Assign</button>
+                <button class="tab-btn" onclick="showTab('assignmentLogs')">
+                    <i class="fas fa-clipboard-list"></i> Assignment Logs
+                </button>
             </div>
 
             <!-- ===== TAB CONTENTS ===== -->
@@ -472,8 +499,217 @@
             <div id="messages" class="tab-content"><div class="loading"><i class="fas fa-spinner fa-pulse"></i> Loading messages...</div></div>
             <div id="profit" class="tab-content"><div class="loading"><i class="fas fa-spinner fa-pulse"></i> Loading profit & cost analysis...</div></div>
             <div id="ratings" class="tab-content"><div class="loading"><i class="fas fa-spinner fa-pulse"></i> Loading ratings...</div></div>
-            <!-- 🆕 WAREHOUSE TAB CONTENT -->
             <div id="warehouse" class="tab-content"><div class="loading"><i class="fas fa-spinner fa-pulse"></i> Loading warehouse data...</div></div>
+
+            <!-- 🔥 INSURANCE TAB CONTENT -->
+            <div id="insurance" class="tab-content">
+                <div class="loading"><i class="fas fa-spinner fa-pulse"></i> Loading insurance claims...</div>
+            </div>
+
+            <!-- ===== AUTO-ASSIGNMENT TAB ===== -->
+            <div id="assignment" class="tab-content">
+                <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 15px; margin-bottom: 25px;">
+                    <h2 style="color: #D4AF37; display: flex; align-items: center; gap: 12px; margin: 0;">
+                        <i class="fas fa-robot"></i> Smart Auto-Assignment
+                        <span style="font-size: 0.7rem; background: #4caf50; color: white; padding: 2px 12px; border-radius: 20px;">AI Powered</span>
+                    </h2>
+                    <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+                        <button onclick="runAutoAssignment()" class="btn-gold-premium" id="runAssignBtn">
+                            <i class="fas fa-play"></i> Run Auto-Assign Now
+                        </button>
+                        <button onclick="refreshAssignmentStats()" class="btn-outline-gold">
+                            <i class="fas fa-sync-alt"></i> Refresh
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Stats Cards -->
+                <div class="stats-grid" id="assignmentStats">
+                    <div class="stat-card">
+                        <i class="fas fa-box"></i>
+                        <div class="stat-number" id="pendingCount">---</div>
+                        <div class="stat-label">📦 Pending Shipments</div>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fas fa-truck"></i>
+                        <div class="stat-number" id="assignedCount">---</div>
+                        <div class="stat-label">🚚 Assigned Shipments</div>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fas fa-users"></i>
+                        <div class="stat-number" id="availableDrivers">---</div>
+                        <div class="stat-label">👤 Available Drivers</div>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fas fa-chart-line"></i>
+                        <div class="stat-number" id="avgLoad">---</div>
+                        <div class="stat-label">📊 Average Driver Load</div>
+                    </div>
+                    <div class="stat-card" style="border-color: rgba(76,175,80,0.3);">
+                        <i class="fas fa-check-circle" style="color: #4caf50;"></i>
+                        <div class="stat-number" id="totalDrivers">---</div>
+                        <div class="stat-label">✅ Total Drivers</div>
+                    </div>
+                    <div class="stat-card" style="border-color: rgba(212,175,55,0.3);">
+                        <i class="fas fa-percent"></i>
+                        <div class="stat-number" id="assignmentRate">---</div>
+                        <div class="stat-label">📈 Assignment Rate</div>
+                    </div>
+                </div>
+
+                <!-- Configuration Section -->
+                <div class="assignment-config-card">
+                    <h3 style="color: #D4AF37; margin-bottom: 15px;">
+                        <i class="fas fa-sliders-h"></i> Assignment Settings
+                    </h3>
+                    <div class="assignment-config-grid">
+                        <div class="assignment-config-item">
+                            <div class="config-label">📏 Proximity Weight</div>
+                            <div class="config-value" id="weightProximity">35%</div>
+                        </div>
+                        <div class="assignment-config-item">
+                            <div class="config-label">📦 Load Weight</div>
+                            <div class="config-value" id="weightLoad">25%</div>
+                        </div>
+                        <div class="assignment-config-item">
+                            <div class="config-label">⭐ Rating Weight</div>
+                            <div class="config-value" id="weightRating">20%</div>
+                        </div>
+                        <div class="assignment-config-item">
+                            <div class="config-label">🚗 Vehicle Weight</div>
+                            <div class="config-value" id="weightVehicle">20%</div>
+                        </div>
+                    </div>
+                    <div class="assignment-info-box">
+                        <span class="info-item">
+                            <i class="fas fa-info-circle"></i> Minimum Score Required: 
+                            <strong id="minScoreDisplay">30</strong>
+                        </span>
+                        <span class="info-item">
+                            <i class="fas fa-truck"></i> Max Load Per Driver: 
+                            <strong id="maxLoadDisplay">5</strong>
+                        </span>
+                        <span class="info-item">
+                            <i class="fas fa-robot"></i> Auto-Assign: 
+                            <strong id="autoAssignStatus" style="color: #4caf50;">🟢 Enabled</strong>
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Recent Assignments -->
+                <div class="glass-card" style="padding: 25px; margin-bottom: 25px;">
+                    <h3 style="color: #D4AF37; margin-bottom: 15px;">
+                        <i class="fas fa-history"></i> Recent Assignments
+                    </h3>
+                    <div id="recentAssignments">
+                        <div class="empty-state">
+                            <i class="fas fa-inbox"></i>
+                            <p>No assignments yet</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Assignment Log -->
+                <div class="glass-card" style="padding: 25px;">
+                    <h3 style="color: #D4AF37; margin-bottom: 15px;">
+                        <i class="fas fa-list"></i> Assignment Log
+                    </h3>
+                    <div id="assignmentLog" class="assignment-log-container">
+                        <div class="empty-state">
+                            <i class="fas fa-clock"></i>
+                            <p>Waiting for assignments...</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ===== ASSIGNMENT LOGS TAB ===== -->
+            <div id="assignmentLogs" class="tab-content">
+                <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 15px; margin-bottom: 25px;">
+                    <h2 style="color: #D4AF37; display: flex; align-items: center; gap: 12px; margin: 0;">
+                        <i class="fas fa-clipboard-list"></i> Assignment Logs
+                        <span style="font-size: 0.7rem; background: #2196F3; color: white; padding: 2px 12px; border-radius: 20px;">Real-time</span>
+                    </h2>
+                    <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+                        <button onclick="loadAssignmentLogs()" class="btn-gold-premium">
+                            <i class="fas fa-sync-alt"></i> Refresh
+                        </button>
+                        <button onclick="clearAssignmentLogs()" class="btn-outline-gold">
+                            <i class="fas fa-trash"></i> Clear View
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Filters -->
+                <div class="filter-bar-inv">
+                    <select id="logStatusFilter" class="filter-select" onchange="loadAssignmentLogs()" style="min-width:150px;">
+                        <option value="">All Status</option>
+                        <option value="assigned">📋 Assigned</option>
+                        <option value="accepted">✅ Accepted</option>
+                        <option value="rejected">❌ Rejected</option>
+                        <option value="completed">✔️ Completed</option>
+                        <option value="timed_out">⏰ Timed Out</option>
+                    </select>
+                    <input type="text" id="logSearch" placeholder="🔍 Search tracking or driver..." class="filter-input" style="flex:1; min-width:200px;">
+                    <button onclick="loadAssignmentLogs()" class="btn-gold-premium">Apply</button>
+                    <button onclick="clearLogFilters()" class="btn-outline-gold">Clear</button>
+                </div>
+
+                <!-- Stats Summary -->
+                <div class="stats-grid" id="logStats" style="margin-bottom: 25px;">
+                    <div class="stat-card">
+                        <i class="fas fa-tasks"></i>
+                        <div class="stat-number" id="logTotal">0</div>
+                        <div class="stat-label">Total Assignments</div>
+                    </div>
+                    <div class="stat-card" style="border-color: rgba(76,175,80,0.3);">
+                        <i class="fas fa-check-circle" style="color: #4caf50;"></i>
+                        <div class="stat-number" id="logAccepted" style="color: #4caf50;">0</div>
+                        <div class="stat-label">✅ Accepted</div>
+                    </div>
+                    <div class="stat-card" style="border-color: rgba(255,107,107,0.3);">
+                        <i class="fas fa-times-circle" style="color: #ff6b6b;"></i>
+                        <div class="stat-number" id="logRejected" style="color: #ff6b6b;">0</div>
+                        <div class="stat-label">❌ Rejected</div>
+                    </div>
+                    <div class="stat-card" style="border-color: rgba(33,150,243,0.3);">
+                        <i class="fas fa-check-double" style="color: #2196F3;"></i>
+                        <div class="stat-number" id="logCompleted" style="color: #2196F3;">0</div>
+                        <div class="stat-label">✔️ Completed</div>
+                    </div>
+                </div>
+
+                <!-- Logs Table -->
+                <div class="table-container">
+                    <table class="data-table" id="logsTable">
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>Tracking</th>
+                                <th>Driver</th>
+                                <th>Status</th>
+                                <th>Score</th>
+                                <th>Factors</th>
+                                <th>Accepted At</th>
+                                <th>Rejected At</th>
+                                <th>Completed At</th>
+                                <th>Rejection Reason</th>
+                            </tr>
+                        </thead>
+                        <tbody id="logsBody">
+                            <tr>
+                                <td colspan="10" style="text-align:center; padding:40px; color:#666;">
+                                    <i class="fas fa-spinner fa-pulse"></i> Loading logs...
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Pagination -->
+                <div class="pagination" id="logPagination"></div>
+            </div>
+
         </div>
     </section>
 
@@ -492,7 +728,6 @@
     </footer>
 
     <!-- ===== MODALS ===== -->
-    <!-- NOTES MODAL -->
     <div id="notesModal" class="modal" style="display: none;">
         <div class="modal-content">
             <div class="modal-header">
@@ -507,7 +742,6 @@
         </div>
     </div>
 
-    <!-- REPLY MODAL -->
     <div id="replyModal" class="modal" style="display: none;">
         <div class="modal-content">
             <div class="modal-header">
@@ -526,7 +760,6 @@
         </div>
     </div>
 
-    <!-- APPROVE MODAL -->
     <div id="approveModal" class="modal" style="display: none;">
         <div class="modal-content">
             <div class="modal-header">
@@ -544,7 +777,6 @@
         </div>
     </div>
 
-    <!-- REJECT MODAL -->
     <div id="rejectModal" class="modal" style="display: none;">
         <div class="modal-content">
             <div class="modal-header">
@@ -562,7 +794,94 @@
         </div>
     </div>
 
-    <!-- ASSIGN DRIVER MODAL -->
+    <!-- ===== INSURANCE MODALS ===== -->
+    <div id="approveInsuranceModal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="fas fa-check-circle" style="color: #4caf50;"></i> Approve Insurance Claim</h3>
+                <button class="modal-close" onclick="closeApproveInsuranceModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p style="color: rgba(255,255,255,0.6); margin-bottom: 10px;">
+                    <strong>Claim #:</strong> <span id="approveClaimNumber" style="color: #D4AF37;"></span>
+                </p>
+                <p style="color: rgba(255,255,255,0.6); margin-bottom: 15px;">
+                    <strong>Tracking:</strong> <span id="approveTrackingNumber" style="color: #D4AF37;"></span>
+                </p>
+                <label style="color: #b0b0b0; font-size: 0.85rem; font-weight: 500; display: block; margin-bottom: 6px;">
+                    Approval Note <span style="color: #888; font-size: 0.75rem;">(optional)</span>
+                </label>
+                <textarea id="approveDescription" rows="4" placeholder="Add approval notes, e.g., Claim verified and approved..." style="width:100%; padding:12px; background:rgba(255,255,255,0.05); border:1px solid rgba(212,175,55,0.2); border-radius:12px; color:white; resize:vertical; font-family:inherit; font-size:0.95rem;"></textarea>
+                <div class="modal-buttons" style="margin-top: 15px;">
+                    <button class="modal-cancel" onclick="closeApproveInsuranceModal()">Cancel</button>
+                    <button class="modal-submit" onclick="confirmApproveClaim()" style="background: linear-gradient(135deg, #4caf50, #45a049);">
+                        <i class="fas fa-check"></i> Approve Claim
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="rejectInsuranceModal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="fas fa-times-circle" style="color: #f44336;"></i> Reject Insurance Claim</h3>
+                <button class="modal-close" onclick="closeRejectInsuranceModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p style="color: rgba(255,255,255,0.6); margin-bottom: 10px;">
+                    <strong>Claim #:</strong> <span id="rejectClaimNumber" style="color: #D4AF37;"></span>
+                </p>
+                <p style="color: rgba(255,255,255,0.6); margin-bottom: 15px;">
+                    <strong>Tracking:</strong> <span id="rejectTrackingNumber" style="color: #D4AF37;"></span>
+                </p>
+                <label style="color: #b0b0b0; font-size: 0.85rem; font-weight: 500; display: block; margin-bottom: 6px;">
+                    Rejection Reason <span style="color: #f44336;">*</span>
+                </label>
+                <textarea id="rejectDescription" rows="4" placeholder="Enter rejection reason, e.g., Insufficient evidence, Claim not covered..." style="width:100%; padding:12px; background:rgba(255,255,255,0.05); border:1px solid rgba(212,175,55,0.2); border-radius:12px; color:white; resize:vertical; font-family:inherit; font-size:0.95rem;"></textarea>
+                <div class="modal-buttons" style="margin-top: 15px;">
+                    <button class="modal-cancel" onclick="closeRejectInsuranceModal()">Cancel</button>
+                    <button class="modal-submit" onclick="confirmRejectClaim()" style="background: linear-gradient(135deg, #f44336, #d32f2f);">
+                        <i class="fas fa-times"></i> Reject Claim
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="deleteInsuranceModal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="fas fa-trash" style="color: #f44336;"></i> Delete Insurance Claim</h3>
+                <button class="modal-close" onclick="closeDeleteInsuranceModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p style="color: rgba(255,255,255,0.6); margin-bottom: 10px;">
+                    <strong>Claim #:</strong> <span id="deleteClaimNumber" style="color: #D4AF37;"></span>
+                </p>
+                <p style="color: rgba(255,255,255,0.6); margin-bottom: 15px;">
+                    <strong>Tracking:</strong> <span id="deleteTrackingNumber" style="color: #D4AF37;"></span>
+                </p>
+                <div style="background: rgba(244,67,54,0.1); border: 1px solid rgba(244,67,54,0.2); border-radius: 12px; padding: 12px; margin-bottom: 15px;">
+                    <p style="color: #ff6b6b; font-size: 0.85rem; margin: 0;">
+                        <i class="fas fa-exclamation-triangle"></i> 
+                        Warning: This action cannot be undone!
+                    </p>
+                </div>
+                <label style="color: #b0b0b0; font-size: 0.85rem; font-weight: 500; display: block; margin-bottom: 6px;">
+                    Deletion Reason <span style="color: #888; font-size: 0.75rem;">(optional)</span>
+                </label>
+                <textarea id="deleteDescription" rows="4" placeholder="Enter reason for deletion..." style="width:100%; padding:12px; background:rgba(255,255,255,0.05); border:1px solid rgba(212,175,55,0.2); border-radius:12px; color:white; resize:vertical; font-family:inherit; font-size:0.95rem;"></textarea>
+                <div class="modal-buttons" style="margin-top: 15px;">
+                    <button class="modal-cancel" onclick="closeDeleteInsuranceModal()">Cancel</button>
+                    <button class="modal-submit" onclick="confirmDeleteClaim()" style="background: linear-gradient(135deg, #f44336, #d32f2f);">
+                        <i class="fas fa-trash"></i> Delete Claim
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <div id="assignDriverModal" class="modal" style="display: none;">
         <div class="modal-content">
             <div class="modal-header">
@@ -582,7 +901,6 @@
         </div>
     </div>
 
-    <!-- CREATE DRIVER MODAL -->
     <div id="createDriverModal" class="modal" style="display: none;">
         <div class="modal-content">
             <div class="modal-header">
@@ -610,7 +928,6 @@
         </div>
     </div>
 
-    <!-- QR CODE MODAL -->
     <div id="qrModal" class="qr-modal" style="display: none;">
         <div class="qr-modal-content">
             <h3 id="qrModalTitle"><i class="fas fa-qrcode"></i> Shipment QR Code</h3>
@@ -632,8 +949,6 @@
         </div>
     </div>
 
-    <!-- ===== 🆕 WAREHOUSE MODALS ===== -->
-    <!-- WAREHOUSE CREATE/EDIT MODAL -->
     <div id="warehouseModal" class="modal" style="display: none;">
         <div class="modal-content">
             <div class="modal-header">
@@ -670,7 +985,6 @@
         </div>
     </div>
 
-    <!-- RECEIVE SHIPMENT MODAL -->
     <div id="receiveShipmentModal" class="modal" style="display: none;">
         <div class="modal-content">
             <div class="modal-header">
@@ -698,10 +1012,271 @@
     <script src="js/script.js"></script>
     <script>
         AOS.init({ duration: 600, once: true });
+
+        // ============================================================
+        // 📑 SHOW TAB FUNCTION - PERMANENT FIX
+        // ============================================================
+        window.showTab = function(tabName) {
+            console.log('🔄 Switching to tab:', tabName);
+            
+            document.querySelectorAll('.tab-content').forEach(t => {
+                t.classList.remove('active');
+            });
+            
+            document.querySelectorAll('.tab-btn').forEach(b => {
+                b.classList.remove('active');
+            });
+            
+            const selectedTab = document.getElementById(tabName);
+            if (selectedTab) {
+                selectedTab.classList.add('active');
+                console.log('✅ Tab "' + tabName + '" activated');
+            }
+            
+            document.querySelectorAll('.tab-btn').forEach(b => {
+                const onclick = b.getAttribute('onclick');
+                if (onclick && onclick.includes(tabName)) {
+                    b.classList.add('active');
+                }
+            });
+            
+            if (tabName === 'insurance') {
+                loadInsuranceClaimsNow();
+            } else if (tabName === 'contacts') {
+                if (typeof fetchContacts === 'function') fetchContacts();
+            } else if (tabName === 'applications') {
+                if (typeof fetchApplications === 'function') fetchApplications();
+            } else if (tabName === 'shipments') {
+                if (typeof fetchShipments === 'function') fetchShipments();
+            } else if (tabName === 'users') {
+                if (typeof fetchUsers === 'function') fetchUsers();
+            } else if (tabName === 'drivers') {
+                if (typeof fetchDrivers === 'function') fetchDrivers();
+            } else if (tabName === 'audit') {
+                if (typeof fetchAuditLogs === 'function') fetchAuditLogs();
+            } else if (tabName === 'analytics') {
+                if (typeof loadAnalytics === 'function') loadAnalytics();
+            } else if (tabName === 'reports') {
+                if (typeof loadReportsTab === 'function') loadReportsTab();
+            } else if (tabName === 'sla') {
+                if (typeof loadSlaPerformance === 'function') loadSlaPerformance();
+            } else if (tabName === 'customers') {
+                if (typeof loadCustomerAnalytics === 'function') loadCustomerAnalytics();
+            } else if (tabName === 'failed') {
+                if (typeof loadFailedDeliveryAnalysis === 'function') loadFailedDeliveryAnalysis();
+            } else if (tabName === 'geographic') {
+                if (typeof loadGeographicAnalytics === 'function') loadGeographicAnalytics();
+            } else if (tabName === 'messages') {
+                if (typeof loadMessagesTab === 'function') loadMessagesTab();
+            } else if (tabName === 'profit') {
+                if (typeof loadProfitAnalysis === 'function') loadProfitAnalysis();
+            } else if (tabName === 'ratings') {
+                if (typeof loadRatings === 'function') loadRatings();
+            } else if (tabName === 'warehouse') {
+                if (typeof loadWarehouseTab === 'function') loadWarehouseTab();
+            } else if (tabName === 'assignment') {
+                if (typeof refreshAssignmentStats === 'function') refreshAssignmentStats();
+            } else if (tabName === 'assignmentLogs') {
+                if (typeof loadAssignmentLogs === 'function') loadAssignmentLogs();
+            }
+        };
+
+        // ============================================================
+        // 📋 LOAD INSURANCE CLAIMS
+        // ============================================================
+        async function loadInsuranceClaimsNow() {
+            console.log('🛡️ Loading insurance claims...');
+            const container = document.getElementById('insurance');
+            if (!container) return;
+            
+            container.innerHTML = '<div class="loading"><i class="fas fa-spinner fa-pulse"></i> Loading insurance claims...</div>';
+            
+            try {
+                const token = localStorage.getItem('token');
+                const res = await fetch('http://localhost:5000/api/insurance/admin/claims', {
+                    headers: { 'Authorization': 'Bearer ' + token }
+                });
+                const data = await res.json();
+                
+                if (!data.success) {
+                    container.innerHTML = '<p style="color:#ff6b6b;">Error: ' + data.message + '</p>';
+                    return;
+                }
+                
+                const claims = data.claims || [];
+                
+                if (claims.length === 0) {
+                    container.innerHTML = '<div class="empty-state"><i class="fas fa-shield-alt"></i><p>No insurance claims yet</p></div>';
+                    return;
+                }
+                
+                let html = '<div style="overflow-x:auto;"><table class="data-table"><thead><tr><th>Claim #</th><th>Tracking</th><th>Customer</th><th>Reason</th><th>Amount</th><th>Status</th><th>Submitted</th><th>Actions</th></tr></thead><tbody>';
+                
+                const statusColors = { pending: '#ff9800', approved: '#4caf50', rejected: '#ff6b6b', paid: '#2196F3' };
+                const statusIcons = { pending: '⏳', approved: '✅', rejected: '❌', paid: '💰' };
+                const reasonLabels = { damaged: '💔 Damaged', lost: '🔍 Lost', wrong_item: '📦 Wrong Item', defective: '🔧 Defective', other: '❓ Other' };
+                
+                claims.forEach(function(c) {
+                    var actions = '';
+                    if (c.status === 'pending') {
+                        actions = `
+                            <button class="approve-contact-btn" onclick="openApproveInsuranceModal('${c._id}','${c.claimNumber}','${c.trackingNumber}')" style="font-size:0.7rem;padding:4px 10px;margin-bottom:4px;width:100%;">Approve</button>
+                            <button class="reject-contact-btn" onclick="openRejectInsuranceModal('${c._id}','${c.claimNumber}','${c.trackingNumber}')" style="font-size:0.7rem;padding:4px 10px;margin-bottom:4px;width:100%;">Reject</button>
+                            <button class="delete-btn" onclick="openDeleteInsuranceModal('${c._id}','${c.claimNumber}','${c.trackingNumber}')" style="font-size:0.65rem;padding:4px 10px;width:100%;">Delete</button>
+                        `;
+                    } else if (c.status === 'approved') {
+                        actions = `
+                            <button class="btn-gold-premium" onclick="markClaimPaid('${c._id}')" style="padding:4px 12px;font-size:0.7rem;width:100%;margin-bottom:4px;">Mark Paid</button>
+                            <button class="delete-btn" onclick="openDeleteInsuranceModal('${c._id}','${c.claimNumber}','${c.trackingNumber}')" style="font-size:0.65rem;padding:4px 10px;width:100%;">Delete</button>
+                        `;
+                    } else if (c.status === 'paid') {
+                        actions = '<span style="color:#4caf50;font-size:0.75rem;">✅ Completed</span>
+                            <button class="delete-btn" onclick="openDeleteInsuranceModal('${c._id}','${c.claimNumber}','${c.trackingNumber}')" style="font-size:0.65rem;padding:4px 10px;width:100%;margin-top:4px;">Delete</button>';
+                    } else {
+                        actions = '<span style="color:#888;font-size:0.7rem;">No action</span>
+                            <button class="delete-btn" onclick="openDeleteInsuranceModal('${c._id}','${c.claimNumber}','${c.trackingNumber}')" style="font-size:0.65rem;padding:4px 10px;width:100%;margin-top:4px;">Delete</button>';
+                    }
+                    
+                    html += '<tr>
+                        <td><strong style="color:#D4AF37;">' + c.claimNumber + '</strong></td>
+                        <td>' + c.trackingNumber + '</td>
+                        <td>' + c.customerName + '</td>
+                        <td>' + (reasonLabels[c.reason] || c.reason) + '</td>
+                        <td style="color:#D4AF37;font-weight:600;">$' + (c.amount||0).toFixed(2) + '</td>
+                        <td><span style="color:' + (statusColors[c.status]||'#888') + ';font-weight:600;">' + (statusIcons[c.status]||'') + ' ' + c.status + '</span></td>
+                        <td style="font-size:0.75rem;">' + new Date(c.createdAt).toLocaleDateString() + '</td>
+                        <td><div style="display:flex;flex-direction:column;gap:4px;min-width:100px;">' + actions + '</div></td>
+                    </tr>';
+                });
+                
+                html += '</tbody></table></div>';
+                container.innerHTML = html;
+                console.log('✅ Insurance claims loaded!');
+                
+            } catch(err) {
+                container.innerHTML = '<p style="color:#ff6b6b;">Error: ' + err.message + '</p>';
+            }
+        }
+
+        // ============================================================
+        // 🔧 INSURANCE MODAL FUNCTIONS
+        // ============================================================
+        window.currentClaimId = null;
+
+        window.openApproveInsuranceModal = function(id, num, tracking) {
+            window.currentClaimId = id;
+            document.getElementById('approveClaimNumber').textContent = num;
+            document.getElementById('approveTrackingNumber').textContent = tracking;
+            document.getElementById('approveDescription').value = '';
+            document.getElementById('approveInsuranceModal').style.display = 'flex';
+        };
+
+        window.closeApproveInsuranceModal = function() {
+            document.getElementById('approveInsuranceModal').style.display = 'none';
+        };
+
+        window.confirmApproveClaim = async function() {
+            var note = document.getElementById('approveDescription').value.trim();
+            if (!window.currentClaimId) { showToast('❌ No claim selected', 'error'); return; }
+            try {
+                var token = localStorage.getItem('token');
+                var res = await fetch('http://localhost:5000/api/insurance/admin/' + window.currentClaimId + '/approve', {
+                    method: 'PUT',
+                    headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + token },
+                    body: JSON.stringify({ note: note || 'Approved by admin' })
+                });
+                var data = await res.json();
+                if (data.success) {
+                    showToast('✅ Claim approved!', 'success');
+                    closeApproveInsuranceModal();
+                    loadInsuranceClaimsNow();
+                } else { showToast('❌ ' + data.message, 'error'); }
+            } catch(err) { showToast('❌ Connection error', 'error'); }
+        };
+
+        window.openRejectInsuranceModal = function(id, num, tracking) {
+            window.currentClaimId = id;
+            document.getElementById('rejectClaimNumber').textContent = num;
+            document.getElementById('rejectTrackingNumber').textContent = tracking;
+            document.getElementById('rejectDescription').value = '';
+            document.getElementById('rejectInsuranceModal').style.display = 'flex';
+        };
+
+        window.closeRejectInsuranceModal = function() {
+            document.getElementById('rejectInsuranceModal').style.display = 'none';
+        };
+
+        window.confirmRejectClaim = async function() {
+            var reason = document.getElementById('rejectDescription').value.trim();
+            if (!reason) { showToast('❌ Please enter a rejection reason', 'error'); return; }
+            if (!window.currentClaimId) { showToast('❌ No claim selected', 'error'); return; }
+            try {
+                var token = localStorage.getItem('token');
+                var res = await fetch('http://localhost:5000/api/insurance/admin/' + window.currentClaimId + '/reject', {
+                    method: 'PUT',
+                    headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + token },
+                    body: JSON.stringify({ rejectionReason: reason })
+                });
+                var data = await res.json();
+                if (data.success) {
+                    showToast('❌ Claim rejected', 'success');
+                    closeRejectInsuranceModal();
+                    loadInsuranceClaimsNow();
+                } else { showToast('❌ ' + data.message, 'error'); }
+            } catch(err) { showToast('❌ Connection error', 'error'); }
+        };
+
+        window.openDeleteInsuranceModal = function(id, num, tracking) {
+            window.currentClaimId = id;
+            document.getElementById('deleteClaimNumber').textContent = num;
+            document.getElementById('deleteTrackingNumber').textContent = tracking;
+            document.getElementById('deleteDescription').value = '';
+            document.getElementById('deleteInsuranceModal').style.display = 'flex';
+        };
+
+        window.closeDeleteInsuranceModal = function() {
+            document.getElementById('deleteInsuranceModal').style.display = 'none';
+        };
+
+        window.confirmDeleteClaim = async function() {
+            var reason = document.getElementById('deleteDescription').value.trim();
+            if (!window.currentClaimId) { showToast('❌ No claim selected', 'error'); return; }
+            if (!confirm('Delete this claim?\n\nReason: ' + (reason || 'No reason'))) return;
+            try {
+                var token = localStorage.getItem('token');
+                var res = await fetch('http://localhost:5000/api/insurance/admin/' + window.currentClaimId, {
+                    method: 'DELETE',
+                    headers: { 'Authorization': 'Bearer ' + token }
+                });
+                var data = await res.json();
+                if (data.success) {
+                    showToast('🗑️ Claim deleted', 'success');
+                    closeDeleteInsuranceModal();
+                    loadInsuranceClaimsNow();
+                } else { showToast('❌ ' + data.message, 'error'); }
+            } catch(err) { showToast('❌ Connection error', 'error'); }
+        };
+
+        window.markClaimPaid = async function(id) {
+            if (!confirm('Mark this claim as paid?')) return;
+            try {
+                var token = localStorage.getItem('token');
+                var res = await fetch('http://localhost:5000/api/insurance/admin/' + id + '/paid', {
+                    method: 'PUT',
+                    headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + token }
+                });
+                var data = await res.json();
+                if (data.success) {
+                    showToast('💰 Claim marked as paid!', 'success');
+                    loadInsuranceClaimsNow();
+                } else { showToast('❌ ' + data.message, 'error'); }
+            } catch(err) { showToast('❌ Connection error', 'error'); }
+        };
+
+        console.log('✅ showTab and insurance functions permanently fixed!');
         
         const token = localStorage.getItem('token');
         const user = JSON.parse(localStorage.getItem('user') || '{}');
-        const API_BASE_URL = 'https://tamyokiy-backend-1.onrender.com/api';
         if (!token || user.role !== 'admin') {
             alert('⚠️ Admin access only. Redirecting to login...');
             window.location.href = 'login.html';
@@ -719,8 +1294,15 @@
         let currentConversationId = null;
         let messageInterval = null;
         let currentQRCode = null;
+        let assignmentLogEntries = [];
+        let currentInsuranceClaimId = null;
 
-        // ===== GENERATE ALL 51 MONTHS =====
+        // Assignment Logs Variables
+        let allLogs = [];
+        let filteredLogs = [];
+        let currentLogPage = 1;
+        const logsPerPage = 20;
+
         function generateAllMonths() {
             const monthNames = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
             const months = [];
@@ -763,13 +1345,25 @@
         }
         updateAdminNavigation();
 
-        // ===== FETCH STATS =====
+        // ===== FETCH STATS WITH AT-RISK COUNTER =====
         async function fetchStats() {
             try {
-                const res = await fetch('https://tamyokiy-backend-1.onrender.com/api/admin/stats', {
+                const res = await fetch('http://localhost:5000/api/admin/stats', {
                     headers: { 'Authorization': `Bearer ${token}` }
                 });
                 const stats = await res.json();
+                
+                let atRiskCount = 0;
+                try {
+                    const riskRes = await fetch('http://localhost:5000/api/eta/stats', {
+                        headers: { 'Authorization': `Bearer ${token}` }
+                    });
+                    const riskData = await riskRes.json();
+                    if (riskData.success) {
+                        atRiskCount = riskData.stats?.withDelayRisk || 0;
+                    }
+                } catch (e) { console.log('Risk stats unavailable'); }
+                
                 document.getElementById('statsGrid').innerHTML = `
                     <div class="stat-card" data-aos="fade-up" data-aos-delay="100">
                         <i class="fas fa-envelope"></i>
@@ -791,6 +1385,11 @@
                         <div class="stat-number">${stats.users || 0}</div>
                         <div class="stat-label">Registered Users</div>
                     </div>
+                    <div class="stat-card" data-aos="fade-up" data-aos-delay="300" style="border-color: ${atRiskCount > 0 ? 'rgba(255,107,107,0.5)' : 'rgba(76,175,80,0.3)'};">
+                        <i class="fas fa-exclamation-triangle" style="color: ${atRiskCount > 0 ? '#ff6b6b' : '#4caf50'};"></i>
+                        <div class="stat-number" style="color: ${atRiskCount > 0 ? '#ff6b6b' : '#4caf50'};">${atRiskCount}</div>
+                        <div class="stat-label">${atRiskCount > 0 ? '⚠️ At-Risk Shipments' : '✅ No At-Risk Shipments'}</div>
+                    </div>
                 `;
             } catch (err) { console.error('Stats error:', err); }
         }
@@ -799,7 +1398,7 @@
         // CONTACTS
         // ================================================================
         async function fetchContacts() {
-            const res = await fetch('https://tamyokiy-backend-1.onrender.com/api/admin/contacts', { 
+            const res = await fetch('http://localhost:5000/api/admin/contacts', { 
                 headers: { 'Authorization': `Bearer ${token}` } 
             });
             const data = await res.json();
@@ -867,7 +1466,7 @@
             const status = document.getElementById('filterContactStatus')?.value || '';
             const search = document.getElementById('searchContact')?.value.toLowerCase() || '';
             
-            fetch('https://tamyokiy-backend-1.onrender.com/api/admin/contacts', { 
+            fetch('http://localhost:5000/api/admin/contacts', { 
                 headers: { 'Authorization': `Bearer ${token}` } 
             })
             .then(res => res.json())
@@ -947,7 +1546,7 @@
 
         async function deleteContact(id) { 
             if (confirm('Delete this contact message?')) { 
-                await fetch(`https://tamyokiy-backend-1.onrender.com/api/admin/contacts/${id}`, { 
+                await fetch(`http://localhost:5000/api/admin/contacts/${id}`, { 
                     method: 'DELETE', 
                     headers: { 'Authorization': `Bearer ${token}` } 
                 }); 
@@ -956,7 +1555,6 @@
             } 
         }
 
-        // ===== MODAL FUNCTIONS =====
         function openReplyModal(id, name, email, message) {
             currentContactId = id;
             currentContactName = name;
@@ -972,7 +1570,7 @@
             const replyText = document.getElementById('replyMessage').value.trim();
             if (!replyText) { showToast('Please enter a reply message', 'error'); return; }
             try {
-                const res = await fetch(`https://tamyokiy-backend-1.onrender.com/api/contact/${currentContactId}/reply`, {
+                const res = await fetch(`http://localhost:5000/api/contact/${currentContactId}/reply`, {
                     method: 'PUT',
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify({ adminResponse: replyText })
@@ -999,7 +1597,7 @@
         async function sendApprove() {
             const approveText = document.getElementById('approveMessage').value.trim();
             try {
-                const res = await fetch(`https://tamyokiy-backend-1.onrender.com/api/contact/${currentContactId}/approve`, {
+                const res = await fetch(`http://localhost:5000/api/contact/${currentContactId}/approve`, {
                     method: 'PUT',
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify({ adminResponse: approveText })
@@ -1026,7 +1624,7 @@
         async function sendReject() {
             const rejectText = document.getElementById('rejectMessage').value.trim();
             try {
-                const res = await fetch(`https://tamyokiy-backend-1.onrender.com/api/contact/${currentContactId}/reject`, {
+                const res = await fetch(`http://localhost:5000/api/contact/${currentContactId}/reject`, {
                     method: 'PUT',
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify({ adminResponse: rejectText })
@@ -1042,7 +1640,7 @@
 
         // ===== APPLICATIONS =====
         async function fetchApplications() {
-            const res = await fetch('https://tamyokiy-backend-1.onrender.com/api/admin/applications', { 
+            const res = await fetch('http://localhost:5000/api/admin/applications', { 
                 headers: { 'Authorization': `Bearer ${token}` } 
             });
             const data = await res.json();
@@ -1067,17 +1665,17 @@
             document.getElementById('applications').innerHTML = html;
         }
 
-        async function deleteApplication(id) { if (confirm('Delete this application?')) { await fetch(`https://tamyokiy-backend-1.onrender.com/api/admin/applications/${id}`, { method: 'DELETE', headers: { 'Authorization': `Bearer ${token}` } }); fetchApplications(); fetchStats(); } }
-        function downloadCV(applicationId) { window.open(`https://tamyokiy-backend-1.onrender.com/api/admin/applications/${applicationId}/download-cv?token=${token}`, '_blank'); }
-        async function approveApplication(applicationId) { const note = prompt('Add approval message:'); await fetch(`https://tamyokiy-backend-1.onrender.com/api/admin/applications/${applicationId}/approve`, { method: 'PUT', headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` }, body: JSON.stringify({ reviewNote: note }) }); fetchApplications(); }
-        async function rejectApplication(applicationId) { const note = prompt('Add rejection message:'); await fetch(`https://tamyokiy-backend-1.onrender.com/api/admin/applications/${applicationId}/reject`, { method: 'PUT', headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` }, body: JSON.stringify({ reviewNote: note }) }); fetchApplications(); }
+        async function deleteApplication(id) { if (confirm('Delete this application?')) { await fetch(`http://localhost:5000/api/admin/applications/${id}`, { method: 'DELETE', headers: { 'Authorization': `Bearer ${token}` } }); fetchApplications(); fetchStats(); } }
+        function downloadCV(applicationId) { window.open(`http://localhost:5000/api/admin/applications/${applicationId}/download-cv?token=${token}`, '_blank'); }
+        async function approveApplication(applicationId) { const note = prompt('Add approval message:'); await fetch(`http://localhost:5000/api/admin/applications/${applicationId}/approve`, { method: 'PUT', headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` }, body: JSON.stringify({ reviewNote: note }) }); fetchApplications(); }
+        async function rejectApplication(applicationId) { const note = prompt('Add rejection message:'); await fetch(`http://localhost:5000/api/admin/applications/${applicationId}/reject`, { method: 'PUT', headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` }, body: JSON.stringify({ reviewNote: note }) }); fetchApplications(); }
 
         // ================================================================
-        // SHIPMENTS
+        // SHIPMENTS WITH AI ETA COLUMN & ASSIGNMENT STATUS
         // ================================================================
         async function fetchShipments() {
             try {
-                const res = await fetch('https://tamyokiy-backend-1.onrender.com/api/admin/shipments', { headers: { 'Authorization': `Bearer ${token}` } });
+                const res = await fetch('http://localhost:5000/api/admin/shipments', { headers: { 'Authorization': `Bearer ${token}` } });
                 allShipmentsData = await res.json();
                 displayShipmentsTable(allShipmentsData);
             } catch (err) { document.getElementById('shipments').innerHTML = '<div class="empty-state"><i class="fas fa-exclamation-triangle"></i><p>Error loading shipments</p></div>'; }
@@ -1104,6 +1702,12 @@
                             <option value="failed">Failed</option>
                             <option value="cancelled">Cancelled</option>
                         </select>
+                        <select id="searchAssignmentStatus" class="filter-select">
+                            <option value="">All Assignment</option>
+                            <option value="pending">⏳ Pending</option>
+                            <option value="accepted">✅ Accepted</option>
+                            <option value="rejected">❌ Rejected</option>
+                        </select>
                     </div>
                     <div class="filter-row">
                         <input type="date" id="searchDateFrom" class="filter-input">
@@ -1119,10 +1723,12 @@
                             <th>From</th>
                             <th>To</th>
                             <th>Status</th>
+                            <th>Assignment</th>
                             <th>User</th>
                             <th>Amount</th>
                             <th>Driver</th>
                             <th>ETA</th>
+                            <th>🤖 AI ETA</th>
                             <th>Photos</th>
                             <th>QR / Barcode</th>
                             <th>Notes</th>
@@ -1138,7 +1744,6 @@
                     `<button class="photo-btn" onclick="uploadDeliveryPhoto('${s.trackingNumber}', 1)"><i class="fas fa-camera"></i> Add</button>` : 
                     `<button class="photo-btn-view" onclick="viewAllPhotos('${s.trackingNumber}')"><i class="fas fa-images"></i> View (${photoCount})</button>`;
                 
-                // ===== QR CODE & BARCODE BUTTONS - UPDATED =====
                 let qrButtons = '';
                 if (s.qrCode) {
                     qrButtons += `<button class="qr-btn" onclick="viewQR('${s.trackingNumber}')"><i class="fas fa-qrcode"></i> QR</button>`;
@@ -1161,6 +1766,20 @@
                     driverInfo = `<span style="color:#ff9800;">⚠️ Not Assigned</span>`;
                 }
                 
+                // ===== ASSIGNMENT STATUS DISPLAY =====
+                let assignmentBadge = '';
+                const assignmentStatus = s.assignmentStatus || 'pending';
+                if (assignmentStatus === 'accepted') {
+                    assignmentBadge = `<span class="assignment-status-badge assignment-accepted">✅ Accepted</span>`;
+                } else if (assignmentStatus === 'rejected') {
+                    assignmentBadge = `<span class="assignment-status-badge assignment-rejected">❌ Rejected</span>`;
+                    if (s.rejectionReason) {
+                        assignmentBadge += `<br><small style="color:#888; font-size:0.6rem;">Reason: ${escapeHtml(s.rejectionReason)}</small>`;
+                    }
+                } else {
+                    assignmentBadge = `<span class="assignment-status-badge assignment-pending">⏳ Pending</span>`;
+                }
+                
                 let proofButton = '';
                 if (s.status === 'delivered' && s.deliveryProof) {
                     proofButton = `<button class="proof-btn" onclick="viewDeliveryProof('${s.trackingNumber}')"><i class="fas fa-image"></i> View Proof</button><br>`;
@@ -1174,12 +1793,9 @@
                     const today = new Date();
                     today.setHours(0, 0, 0, 0);
                     estDate.setHours(0, 0, 0, 0);
-                    
                     const daysLeft = Math.ceil((estDate - today) / (1000 * 60 * 60 * 24));
-                    
                     let etaColor = '#D4AF37';
                     let etaText = '';
-                    
                     if (s.status === 'delivered') {
                         etaText = '✅ Delivered';
                         etaColor = '#4caf50';
@@ -1199,7 +1815,6 @@
                         etaText = 'N/A';
                         etaColor = '#888';
                     }
-                    
                     etaDisplay = `
                         <div style="font-size:0.8rem;">
                             <div style="color:${etaColor}; font-weight:600;">${estDate.toLocaleDateString()}</div>
@@ -1208,6 +1823,48 @@
                     `;
                 } else {
                     etaDisplay = '<span style="color:#888; font-size:0.7rem;">N/A</span>';
+                }
+                
+                let aiEtaDisplay = '';
+                if (s.realTimeETA && s.realTimeETA.minutesLeft) {
+                    const mins = s.realTimeETA.minutesLeft;
+                    const hours = Math.floor(mins / 60);
+                    const minutes = mins % 60;
+                    const confidence = s.realTimeETA.confidence || 70;
+                    const riskLevel = s.delayRisk?.level || 'low';
+                    const riskColors = {
+                        'low': '#4caf50',
+                        'medium': '#ffa500',
+                        'high': '#ff6b6b',
+                        'critical': '#ff0000'
+                    };
+                    const riskLabels = {
+                        'low': '🟢 Low',
+                        'medium': '🟡 Medium',
+                        'high': '🔴 High',
+                        'critical': '🚨 Critical'
+                    };
+                    const riskColor = riskColors[riskLevel] || '#4caf50';
+                    const riskLabel = riskLabels[riskLevel] || '🟢 Low';
+                    const factors = s.delayRisk?.factors || [];
+                    
+                    aiEtaDisplay = `
+                        <div style="font-size:0.8rem;">
+                            <div style="color:#D4AF37; font-weight:600;">
+                                ${hours > 0 ? `${hours}h ${minutes}m` : `${minutes}m`}
+                            </div>
+                            <small style="color:#888;">🎯 ${confidence}%</small>
+                            <br>
+                            <small style="color:${riskColor}; font-weight:600;">${riskLabel}</small>
+                            ${factors.length > 0 ? `
+                                <br><small style="color:#666; font-size:0.6rem;">
+                                    ${factors.slice(0, 2).join(' • ')}
+                                </small>
+                            ` : ''}
+                        </div>
+                    `;
+                } else {
+                    aiEtaDisplay = `<span style="color:#888; font-size:0.7rem;">N/A</span>`;
                 }
                 
                 let failureDisplay = '';
@@ -1232,19 +1889,23 @@
                     <td>${escapeHtml(s.senderName)}</td>
                     <td>${escapeHtml(s.receiverName)}</td>
                     <td><select class="status-select" onchange="updateStatus('${s.trackingNumber}',this.value)"><option ${s.status === 'pending' ? 'selected' : ''}>pending</option><option ${s.status === 'picked_up' ? 'selected' : ''}>picked_up</option><option ${s.status === 'in_transit' ? 'selected' : ''}>in_transit</option><option ${s.status === 'out_for_delivery' ? 'selected' : ''}>out_for_delivery</option><option ${s.status === 'delivered' ? 'selected' : ''}>delivered</option><option ${s.status === 'failed' ? 'selected' : ''}>failed</option><option ${s.status === 'cancelled' ? 'selected' : ''}>cancelled</option></select></td>
+                    <td>${assignmentBadge}</td>
                     <td>${s.userId?.name || 'N/A'}<br><small>${s.userId?.email || ''}</small></td>
                     <td>$${(s.amount || 0).toFixed(2)}</td>
                     <td>
                         ${driverInfo}<br>
-                        ${s.status !== 'delivered' && s.status !== 'failed' && s.status !== 'cancelled' ? `<button class="assign-driver-btn" onclick="showAssignDriverModal('${s.trackingNumber}')"><i class="fas fa-truck"></i> Assign</button>` : ''}
+                        ${s.status !== 'delivered' && s.status !== 'failed' && s.status !== 'cancelled' && s.assignmentStatus !== 'rejected' ? `<button class="assign-driver-btn" onclick="showAssignDriverModal('${s.trackingNumber}')"><i class="fas fa-truck"></i> Assign</button>` : ''}
                         ${unassignButton}
+                        ${s.assignmentStatus === 'rejected' ? `<br><small style="color:#ff6b6b;">⚠️ Driver rejected this assignment</small>` : ''}
                     </td>
                     <td>${etaDisplay}</td>
+                    <td>${aiEtaDisplay}</td>
                     <td><div class="photo-group">${photoButtons}</div></td>
                     <td><div class="qr-code-cell">${qrButtons}</div></td>
                     <td><button class="note-btn" onclick="viewNotes('${s.trackingNumber}')"><i class="fas fa-sticky-note"></i> ${s.notes?.length || 0}</button></td>
                     <td>
                         ${proofButton}
+                        ${s.assignmentStatus === 'rejected' ? `<button class="reset-assign-btn" onclick="resetAssignment('${s.trackingNumber}')"><i class="fas fa-undo"></i> Reset</button><br>` : ''}
                         <button class="delete-btn" onclick="deleteShipment('${s.trackingNumber}')">Delete</button>
                     </td>
                 </tr>`;
@@ -1254,16 +1915,43 @@
             document.getElementById('shipments').innerHTML = html;
         }
 
+        // ===== RESET ASSIGNMENT =====
+        async function resetAssignment(trackingNumber) {
+            if (!confirm(`Reset assignment for ${trackingNumber}? This will allow re-assignment.`)) return;
+            
+            try {
+                const res = await fetch(`http://localhost:5000/api/admin/shipments/${trackingNumber}/reset-assignment`, {
+                    method: 'PUT',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${token}`
+                    }
+                });
+                const data = await res.json();
+                
+                if (data.success) {
+                    showToast('✅ Assignment reset! Shipment is now available for re-assignment.', 'success');
+                    fetchShipments();
+                } else {
+                    showToast('❌ Error: ' + data.message, 'error');
+                }
+            } catch (err) {
+                showToast('❌ Connection error', 'error');
+            }
+        }
+
         function applyShipmentFilters() {
             const tracking = document.getElementById('searchTracking')?.value.toLowerCase() || '';
             const userEmail = document.getElementById('searchUser')?.value.toLowerCase() || '';
             const status = document.getElementById('searchStatus')?.value || '';
+            const assignmentStatus = document.getElementById('searchAssignmentStatus')?.value || '';
             const dateFrom = document.getElementById('searchDateFrom')?.value;
             const dateTo = document.getElementById('searchDateTo')?.value;
             let filtered = [...allShipmentsData];
             if (tracking) filtered = filtered.filter(s => s.trackingNumber.toLowerCase().includes(tracking));
             if (userEmail) filtered = filtered.filter(s => s.userId?.email?.toLowerCase().includes(userEmail));
             if (status) filtered = filtered.filter(s => s.status === status);
+            if (assignmentStatus) filtered = filtered.filter(s => s.assignmentStatus === assignmentStatus);
             if (dateFrom) filtered = filtered.filter(s => new Date(s.createdAt) >= new Date(dateFrom));
             if (dateTo) filtered = filtered.filter(s => new Date(s.createdAt) <= new Date(dateTo));
             displayShipmentsTable(filtered);
@@ -1273,12 +1961,13 @@
             document.getElementById('searchTracking').value = '';
             document.getElementById('searchUser').value = '';
             document.getElementById('searchStatus').value = '';
+            document.getElementById('searchAssignmentStatus').value = '';
             document.getElementById('searchDateFrom').value = '';
             document.getElementById('searchDateTo').value = '';
             displayShipmentsTable(allShipmentsData);
         }
 
-        async function deleteShipment(tn) { if (confirm('Delete this shipment?')) { await fetch(`https://tamyokiy-backend-1.onrender.com/api/admin/shipments/${tn}`, { method: 'DELETE', headers: { 'Authorization': `Bearer ${token}` } }); fetchShipments(); fetchStats(); } }
+        async function deleteShipment(tn) { if (confirm('Delete this shipment?')) { await fetch(`http://localhost:5000/api/admin/shipments/${tn}`, { method: 'DELETE', headers: { 'Authorization': `Bearer ${token}` } }); fetchShipments(); fetchStats(); } }
         
         async function updateStatus(tn, status) { 
             let bodyData = { status };
@@ -1289,7 +1978,7 @@
                     bodyData.failureNote = prompt('Enter additional note (optional):') || '';
                 }
             }
-            await fetch(`https://tamyokiy-backend-1.onrender.com/api/admin/shipments/${tn}/status`, { 
+            await fetch(`http://localhost:5000/api/admin/shipments/${tn}/status`, { 
                 method: 'PUT', 
                 headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` }, 
                 body: JSON.stringify(bodyData) 
@@ -1302,7 +1991,7 @@
             const modal = document.getElementById('notesModal');
             modal.style.display = 'flex';
             try {
-                const res = await fetch(`https://tamyokiy-backend-1.onrender.com/api/admin/shipments/${trackingNumber}/notes`, { headers: { 'Authorization': `Bearer ${token}` } });
+                const res = await fetch(`http://localhost:5000/api/admin/shipments/${trackingNumber}/notes`, { headers: { 'Authorization': `Bearer ${token}` } });
                 const notes = await res.json();
                 const notesList = document.getElementById('notesList');
                 if (notes.length === 0) notesList.innerHTML = '<p style="color:rgba(255,255,255,0.3);">No notes yet</p>';
@@ -1317,7 +2006,7 @@
             const noteText = document.getElementById('newNote').value.trim();
             if (!noteText) { alert('Please enter a note'); return; }
             try {
-                await fetch(`https://tamyokiy-backend-1.onrender.com/api/admin/shipments/${currentTrackingNumber}/notes`, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` }, body: JSON.stringify({ text: noteText }) });
+                await fetch(`http://localhost:5000/api/admin/shipments/${currentTrackingNumber}/notes`, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` }, body: JSON.stringify({ text: noteText }) });
                 await viewNotes(currentTrackingNumber);
                 fetchShipments();
             } catch (err) { alert('Error adding note'); }
@@ -1336,7 +2025,7 @@
                 formData.append('photoSlot', slot);
                 showToast(`Uploading photo ${slot}...`, 'info');
                 try {
-                    const res = await fetch(`https://tamyokiy-backend-1.onrender.com/api/admin/shipments/${trackingNumber}/upload-photo`, { method: 'POST', headers: { 'Authorization': `Bearer ${token}` }, body: formData });
+                    const res = await fetch(`http://localhost:5000/api/admin/shipments/${trackingNumber}/upload-photo`, { method: 'POST', headers: { 'Authorization': `Bearer ${token}` }, body: formData });
                     const data = await res.json();
                     if (data.success) { showToast(`✅ Photo ${slot} uploaded!`, 'success'); fetchShipments(); }
                     else { showToast('❌ Error: ' + data.message, 'error'); }
@@ -1347,7 +2036,7 @@
 
         async function viewAllPhotos(trackingNumber) {
             try {
-                const res = await fetch(`https://tamyokiy-backend-1.onrender.com/api/admin/shipments/${trackingNumber}/delivery-photos`, { headers: { 'Authorization': `Bearer ${token}` } });
+                const res = await fetch(`http://localhost:5000/api/admin/shipments/${trackingNumber}/delivery-photos`, { headers: { 'Authorization': `Bearer ${token}` } });
                 const data = await res.json();
                 if (data.success && data.photos && data.photos.length > 0) {
                     const modal = document.createElement('div');
@@ -1363,8 +2052,8 @@
                     gallery.className = 'photo-gallery-grid';
                     data.photos.forEach((photo) => {
                         const img = document.createElement('img');
-                        img.src = `https://tamyokiy-backend-1.onrender.com${photo.url}`;
-                        img.onclick = () => window.open(`https://tamyokiy-backend-1.onrender.com${photo.url}`, '_blank');
+                        img.src = `http://localhost:5000${photo.url}`;
+                        img.onclick = () => window.open(`http://localhost:5000${photo.url}`, '_blank');
                         gallery.appendChild(img);
                     });
                     const info = document.createElement('p');
@@ -1409,9 +2098,9 @@
                 signatureHtml = `
                     <div style="text-align:center; margin-top:10px;">
                         <p style="color:#888; font-size:0.8rem; margin-bottom:10px;">✍️ Customer Signature</p>
-                        <img src="https://tamyokiy-backend-1.onrender.com${proof.recipientSignature}" 
+                        <img src="http://localhost:5000${proof.recipientSignature}" 
                              style="max-width:100%; max-height:100px; border-radius:8px; border:1px solid #D4AF37; cursor:pointer;"
-                             onclick="window.open('https://tamyokiy-backend-1.onrender.com${proof.recipientSignature}', '_blank')">
+                             onclick="window.open('http://localhost:5000${proof.recipientSignature}', '_blank')">
                     </div>
                 `;
             } else {
@@ -1443,9 +2132,9 @@
                         ${proof.deliveryPhoto ? `
                             <div style="text-align:center; margin-top:15px;">
                                 <p style="color:#888; font-size:0.8rem; margin-bottom:10px;">📸 Delivery Photo</p>
-                                <img src="https://tamyokiy-backend-1.onrender.com${proof.deliveryPhoto}" 
+                                <img src="http://localhost:5000${proof.deliveryPhoto}" 
                                      style="max-width:100%; max-height:250px; border-radius:12px; border:2px solid #4caf50; cursor:pointer;"
-                                     onclick="window.open('https://tamyokiy-backend-1.onrender.com${proof.deliveryPhoto}', '_blank')">
+                                     onclick="window.open('http://localhost:5000${proof.deliveryPhoto}', '_blank')">
                             </div>
                         ` : `
                             <div style="text-align:center; padding:20px; background:rgba(255,255,255,0.02); border-radius:12px; margin-top:10px;">
@@ -1466,9 +2155,6 @@
             document.body.appendChild(modal);
         }
 
-        // ================================================================
-        // 📱 QR CODE FUNCTIONS
-        // ================================================================
         function viewQR(trackingNumber) {
             const shipment = allShipmentsData.find(s => s.trackingNumber === trackingNumber);
             if (!shipment || !shipment.qrCode) {
@@ -1476,7 +2162,7 @@
                 return;
             }
             
-            const qrUrl = `https://tamyokiy-backend-1.onrender.com${shipment.qrCode}`;
+            const qrUrl = `http://localhost:5000${shipment.qrCode}`;
             currentQRCode = qrUrl;
             
             document.getElementById('qrModalTitle').innerHTML = '<i class="fas fa-qrcode"></i> Shipment QR Code';
@@ -1487,9 +2173,6 @@
             document.getElementById('qrModal').style.display = 'flex';
         }
 
-        // ================================================================
-        // 📱 VIEW BARCODE - NEW
-        // ================================================================
         function viewBarcode(trackingNumber) {
             const shipment = allShipmentsData.find(s => s.trackingNumber === trackingNumber);
             if (!shipment || !shipment.barcode) {
@@ -1497,7 +2180,7 @@
                 return;
             }
             
-            const barcodeUrl = `https://tamyokiy-backend-1.onrender.com${shipment.barcode}`;
+            const barcodeUrl = `http://localhost:5000${shipment.barcode}`;
             currentQRCode = barcodeUrl;
             
             document.getElementById('qrModalTitle').innerHTML = '<i class="fas fa-barcode"></i> Shipment Barcode';
@@ -1531,12 +2214,11 @@
             showToast(`✅ ${prefix} downloaded!`, 'success');
         }
 
-        // ===== ASSIGN DRIVER FUNCTIONS =====
         async function showAssignDriverModal(trackingNumber) {
             currentAssignTracking = trackingNumber;
             document.getElementById('assignShipmentTracking').innerText = trackingNumber;
             try {
-                const res = await fetch('https://tamyokiy-backend-1.onrender.com/api/admin/drivers/available/list', {
+                const res = await fetch('http://localhost:5000/api/admin/drivers/available/list', {
                     headers: { 'Authorization': `Bearer ${token}` }
                 });
                 const data = await res.json();
@@ -1565,7 +2247,7 @@
                 return;
             }
             try {
-                const res = await fetch(`https://tamyokiy-backend-1.onrender.com/api/admin/shipments/${currentAssignTracking}/assign-driver`, {
+                const res = await fetch(`http://localhost:5000/api/admin/shipments/${currentAssignTracking}/assign-driver`, {
                     method: 'PUT',
                     headers: {
                         'Content-Type': 'application/json',
@@ -1592,7 +2274,7 @@
             }
             
             try {
-                const res = await fetch(`https://tamyokiy-backend-1.onrender.com/api/admin/shipments/${trackingNumber}/unassign-driver`, {
+                const res = await fetch(`http://localhost:5000/api/admin/shipments/${trackingNumber}/unassign-driver`, {
                     method: 'PUT',
                     headers: {
                         'Content-Type': 'application/json',
@@ -1612,10 +2294,9 @@
             }
         }
 
-        // ===== EDIT DRIVER FUNCTIONS =====
         async function editDriver(driverId) {
             try {
-                const res = await fetch(`https://tamyokiy-backend-1.onrender.com/api/admin/drivers/${driverId}`, {
+                const res = await fetch(`http://localhost:5000/api/admin/drivers/${driverId}`, {
                     headers: { 'Authorization': `Bearer ${token}` }
                 });
                 const data = await res.json();
@@ -1681,7 +2362,7 @@
             }
             
             try {
-                const res = await fetch(`https://tamyokiy-backend-1.onrender.com/api/admin/drivers/${driverId}`, {
+                const res = await fetch(`http://localhost:5000/api/admin/drivers/${driverId}`, {
                     method: 'PUT',
                     headers: {
                         'Content-Type': 'application/json',
@@ -1703,10 +2384,9 @@
             }
         }
 
-        // ===== DRIVERS MANAGEMENT =====
         async function fetchDrivers() {
             try {
-                const res = await fetch('https://tamyokiy-backend-1.onrender.com/api/admin/drivers', {
+                const res = await fetch('http://localhost:5000/api/admin/drivers', {
                     headers: { 'Authorization': `Bearer ${token}` }
                 });
                 const data = await res.json();
@@ -1799,7 +2479,7 @@
             }
             
             try {
-                const res = await fetch('https://tamyokiy-backend-1.onrender.com/api/admin/drivers', {
+                const res = await fetch('http://localhost:5000/api/admin/drivers', {
                     method: 'POST',
                     headers: {
                         'Content-Type': 'application/json',
@@ -1829,7 +2509,7 @@
         async function deleteDriver(id, name) {
             if (confirm(`Delete driver "${name}"? This will unassign their shipments.`)) {
                 try {
-                    await fetch(`https://tamyokiy-backend-1.onrender.com/api/admin/drivers/${id}`, {
+                    await fetch(`http://localhost:5000/api/admin/drivers/${id}`, {
                         method: 'DELETE',
                         headers: { 'Authorization': `Bearer ${token}` }
                     });
@@ -1845,7 +2525,7 @@
         // ===== USERS =====
         async function fetchUsers() {
             try {
-                const res = await fetch('https://tamyokiy-backend-1.onrender.com/api/admin/users', { headers: { 'Authorization': `Bearer ${token}` } });
+                const res = await fetch('http://localhost:5000/api/admin/users', { headers: { 'Authorization': `Bearer ${token}` } });
                 const users = await res.json();
                 const container = document.getElementById('users');
                 if (!container) return;
@@ -1877,15 +2557,15 @@
             } catch (err) { console.error('Error fetching users:', err); document.getElementById('users').innerHTML = '<div class="empty-state"><i class="fas fa-exclamation-triangle"></i><p>Error loading users</p></div>'; }
         }
 
-        async function deleteUser(id, userName) { if (confirm(`Delete user "${userName}"?`)) { await fetch(`https://tamyokiy-backend-1.onrender.com/api/admin/users/${id}`, { method: 'DELETE', headers: { 'Authorization': `Bearer ${token}` } }); fetchUsers(); fetchStats(); } }
-        async function makeAdmin(id) { if (confirm('Make this user an admin?')) { await fetch(`https://tamyokiy-backend-1.onrender.com/api/admin/users/${id}/make-admin`, { method: 'PUT', headers: { 'Authorization': `Bearer ${token}` } }); fetchUsers(); } }
-        async function unlockUser(userId) { if (confirm('Unlock this user account?')) { await fetch(`https://tamyokiy-backend-1.onrender.com/api/admin/users/${userId}/unlock`, { method: 'PUT', headers: { 'Authorization': `Bearer ${token}` } }); fetchUsers(); } }
+        async function deleteUser(id, userName) { if (confirm(`Delete user "${userName}"?`)) { await fetch(`http://localhost:5000/api/admin/users/${id}`, { method: 'DELETE', headers: { 'Authorization': `Bearer ${token}` } }); fetchUsers(); fetchStats(); } }
+        async function makeAdmin(id) { if (confirm('Make this user an admin?')) { await fetch(`http://localhost:5000/api/admin/users/${id}/make-admin`, { method: 'PUT', headers: { 'Authorization': `Bearer ${token}` } }); fetchUsers(); } }
+        async function unlockUser(userId) { if (confirm('Unlock this user account?')) { await fetch(`http://localhost:5000/api/admin/users/${userId}/unlock`, { method: 'PUT', headers: { 'Authorization': `Bearer ${token}` } }); fetchUsers(); } }
 
         // ===== AUDIT LOGS =====
         async function fetchAuditLogs() {
             const action = document.getElementById('auditActionFilter')?.value || '';
             const entityType = document.getElementById('auditEntityFilter')?.value || '';
-            let url = 'https://tamyokiy-backend-1.onrender.com/api/audit?';
+            let url = 'http://localhost:5000/api/audit?';
             if (action) url += `action=${action}&`;
             if (entityType) url += `entityType=${entityType}&`;
             try {
@@ -1904,16 +2584,16 @@
         }
 
         // ================================================================
-        // ANALYTICS
+        // ANALYTICS WITH ETA ACCURACY
         // ================================================================
         async function loadAnalytics() {
             try {
-                const statsRes = await fetch('https://tamyokiy-backend-1.onrender.com/api/admin/stats', { 
+                const statsRes = await fetch('http://localhost:5000/api/admin/stats', { 
                     headers: { 'Authorization': `Bearer ${token}` } 
                 });
                 const stats = await statsRes.json();
                 
-                const shipmentsRes = await fetch('https://tamyokiy-backend-1.onrender.com/api/admin/shipments', { 
+                const shipmentsRes = await fetch('http://localhost:5000/api/admin/shipments', { 
                     headers: { 'Authorization': `Bearer ${token}` } 
                 });
                 const shipments = await shipmentsRes.json();
@@ -1946,6 +2626,20 @@
                 const avgDeliveryTime = deliveredCount > 0 ? (totalDeliveryDays / deliveredCount).toFixed(1) : 0;
                 const totalDelivered = shipments.filter(s => s.status === 'delivered').length;
                 const completionRate = shipments.length > 0 ? Math.round((totalDelivered / shipments.length) * 100) : 0;
+                
+                let etaAccuracy = '--';
+                let etaAccuracyColor = '#888';
+                try {
+                    const accRes = await fetch('http://localhost:5000/api/eta/accuracy-stats', {
+                        headers: { 'Authorization': `Bearer ${token}` }
+                    });
+                    const accData = await accRes.json();
+                    if (accData.success) {
+                        etaAccuracy = `${accData.stats.accuracyScore}%`;
+                        etaAccuracyColor = accData.stats.accuracyScore >= 80 ? '#4caf50' : 
+                                           accData.stats.accuracyScore >= 60 ? '#ffa500' : '#ff6b6b';
+                    }
+                } catch (e) { console.log('ETA accuracy unavailable'); }
                 
                 const monthNames = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
                 const yearlyData = {};
@@ -1995,30 +2689,29 @@
                         <div class="stat-card"><i class="fas fa-file-alt"></i><div class="stat-number">${stats.applications || 0}</div><div class="stat-label">Applications</div></div>
                     </div>
                     
-                    <div class="analytics-grid" style="margin-top: 20px;">
-                        <div class="perf-stat-card" style="border-color: rgba(76,175,80,0.3);">
+                    <div class="analytics-grid" style="margin-top: 10px;">
+                        <div class="stat-card" style="border-color: rgba(212,175,55,0.3);">
+                            <i class="fas fa-robot" style="color: #D4AF37;"></i>
+                            <div class="stat-number" style="color: ${etaAccuracyColor};">${etaAccuracy}</div>
+                            <div class="stat-label">🤖 AI ETA Accuracy</div>
+                        </div>
+                        <div class="stat-card" style="border-color: rgba(76,175,80,0.3);">
                             <i class="fas fa-clock" style="color: #4caf50;"></i>
-                            <div class="perf-number" style="color: #4caf50;">${onTimeRate}%</div>
-                            <div class="perf-label">On-Time Delivery</div>
-                            <div class="perf-sub">${onTime} / ${deliveredCount} deliveries on time</div>
+                            <div class="stat-number" style="color: #4caf50;">${onTimeRate}%</div>
+                            <div class="stat-label">On-Time Delivery</div>
+                            <div class="stat-sub">${onTime} / ${deliveredCount} deliveries on time</div>
                         </div>
-                        <div class="perf-stat-card" style="border-color: rgba(255,107,107,0.3);">
+                        <div class="stat-card" style="border-color: rgba(255,107,107,0.3);">
                             <i class="fas fa-exclamation-triangle" style="color: #ff6b6b;"></i>
-                            <div class="perf-number" style="color: #ff6b6b;">${delayed}</div>
-                            <div class="perf-label">Delayed Deliveries</div>
-                            <div class="perf-sub">${delayed > 0 ? '⚠️ ' + delayed + ' shipments delayed' : '✅ No delays'}</div>
+                            <div class="stat-number" style="color: #ff6b6b;">${delayed}</div>
+                            <div class="stat-label">Delayed Deliveries</div>
+                            <div class="stat-sub">${delayed > 0 ? '⚠️ ' + delayed + ' shipments delayed' : '✅ No delays'}</div>
                         </div>
-                        <div class="perf-stat-card" style="border-color: rgba(33,150,243,0.3);">
+                        <div class="stat-card" style="border-color: rgba(33,150,243,0.3);">
                             <i class="fas fa-calendar-alt" style="color: #2196F3;"></i>
-                            <div class="perf-number" style="color: #2196F3;">${avgDeliveryTime}</div>
-                            <div class="perf-label">Avg Delivery Days</div>
-                            <div class="perf-sub">${deliveredCount > 0 ? 'Based on ' + deliveredCount + ' deliveries' : 'No data yet'}</div>
-                        </div>
-                        <div class="perf-stat-card" style="border-color: rgba(212,175,55,0.3);">
-                            <i class="fas fa-truck" style="color: #D4AF37;"></i>
-                            <div class="perf-number" style="color: #D4AF37;">${totalDelivered}</div>
-                            <div class="perf-label">Total Delivered</div>
-                            <div class="perf-sub">${completionRate}% completion rate</div>
+                            <div class="stat-number" style="color: #2196F3;">${avgDeliveryTime}</div>
+                            <div class="stat-label">Avg Delivery Days</div>
+                            <div class="stat-sub">${deliveredCount > 0 ? 'Based on ' + deliveredCount + ' deliveries' : 'No data yet'}</div>
                         </div>
                     </div>
                     
@@ -2185,7 +2878,7 @@
             
             try {
                 const token = localStorage.getItem('token');
-                const res = await fetch(`https://tamyokiy-backend-1.onrender.com/api/admin/reports/revenue-growth?months=${months}`, {
+                const res = await fetch(`http://localhost:5000/api/admin/reports/revenue-growth?months=${months}`, {
                     headers: { 'Authorization': `Bearer ${token}` }
                 });
                 const data = await res.json();
@@ -2332,7 +3025,7 @@
             
             try {
                 const token = localStorage.getItem('token');
-                const res = await fetch(`https://tamyokiy-backend-1.onrender.com/api/admin/reports/driver-performance?period=${period}`, {
+                const res = await fetch(`http://localhost:5000/api/admin/reports/driver-performance?period=${period}`, {
                     headers: { 'Authorization': `Bearer ${token}` }
                 });
                 const data = await res.json();
@@ -2446,7 +3139,7 @@
             
             try {
                 const token = localStorage.getItem('token');
-                const res = await fetch('https://tamyokiy-backend-1.onrender.com/api/admin/reports/sla-performance?period=month', {
+                const res = await fetch('http://localhost:5000/api/admin/reports/sla-performance?period=month', {
                     headers: { 'Authorization': `Bearer ${token}` }
                 });
                 const data = await res.json();
@@ -2582,7 +3275,7 @@
             
             try {
                 const token = localStorage.getItem('token');
-                const res = await fetch('https://tamyokiy-backend-1.onrender.com/api/admin/reports/customer-analytics?period=month', {
+                const res = await fetch('http://localhost:5000/api/admin/reports/customer-analytics?period=month', {
                     headers: { 'Authorization': `Bearer ${token}` }
                 });
                 const data = await res.json();
@@ -2750,7 +3443,7 @@
             
             try {
                 const token = localStorage.getItem('token');
-                const res = await fetch('https://tamyokiy-backend-1.onrender.com/api/admin/reports/failed-delivery-analysis?period=month', {
+                const res = await fetch('http://localhost:5000/api/admin/reports/failed-delivery-analysis?period=month', {
                     headers: { 'Authorization': `Bearer ${token}` }
                 });
                 const data = await res.json();
@@ -3025,7 +3718,7 @@
             try {
                 const token = localStorage.getItem('token');
                 const period = 'all';
-                const res = await fetch(`https://tamyokiy-backend-1.onrender.com/api/admin/reports/geographic-analytics?period=${period}`, {
+                const res = await fetch(`http://localhost:5000/api/admin/reports/geographic-analytics?period=${period}`, {
                     headers: { 'Authorization': `Bearer ${token}` }
                 });
                 const data = await res.json();
@@ -3187,7 +3880,7 @@
             
             try {
                 const token = localStorage.getItem('token');
-                const res = await fetch(`https://tamyokiy-backend-1.onrender.com/api/admin/reports/geographic-analytics?period=${period}`, {
+                const res = await fetch(`http://localhost:5000/api/admin/reports/geographic-analytics?period=${period}`, {
                     headers: { 'Authorization': `Bearer ${token}` }
                 });
                 const data = await res.json();
@@ -3342,7 +4035,7 @@
             
             try {
                 const token = localStorage.getItem('token');
-                const res = await fetch('https://tamyokiy-backend-1.onrender.com/api/admin/reports/profit-analysis', {
+                const res = await fetch('http://localhost:5000/api/admin/reports/profit-analysis', {
                     headers: { 'Authorization': `Bearer ${token}` }
                 });
                 const data = await res.json();
@@ -3625,7 +4318,7 @@
                 const user = JSON.parse(localStorage.getItem('user') || '{}');
                 const isAdmin = user.role === 'admin';
                 
-                const convRes = await fetch('https://tamyokiy-backend-1.onrender.com/api/messages/conversations', {
+                const convRes = await fetch('http://localhost:5000/api/messages/conversations', {
                     headers: { 'Authorization': `Bearer ${token}` }
                 });
                 const convData = await convRes.json();
@@ -3637,13 +4330,13 @@
                 
                 let userList = [];
                 if (isAdmin) {
-                    const driversRes = await fetch('https://tamyokiy-backend-1.onrender.com/api/messages/admin/drivers', {
+                    const driversRes = await fetch('http://localhost:5000/api/messages/admin/drivers', {
                         headers: { 'Authorization': `Bearer ${token}` }
                     });
                     const driversData = await driversRes.json();
                     userList = driversData.drivers || [];
                 } else {
-                    const adminsRes = await fetch('https://tamyokiy-backend-1.onrender.com/api/messages/admin/list', {
+                    const adminsRes = await fetch('http://localhost:5000/api/messages/admin/list', {
                         headers: { 'Authorization': `Bearer ${token}` }
                     });
                     const adminsData = await adminsRes.json();
@@ -3769,9 +4462,6 @@
             }
         }
 
-        // ================================================================
-        // LOAD CONVERSATION
-        // ================================================================
         async function loadConversation(conversationId, silent = false) {
             if (!conversationId) {
                 console.warn('⚠️ No conversationId provided');
@@ -3788,7 +4478,7 @@
             }
             
             try {
-                const res = await fetch(`https://tamyokiy-backend-1.onrender.com/api/messages/conversation/${conversationId}?limit=50`, {
+                const res = await fetch(`http://localhost:5000/api/messages/conversation/${conversationId}?limit=50`, {
                     headers: { 'Authorization': `Bearer ${token}` }
                 });
                 const data = await res.json();
@@ -3888,9 +4578,6 @@
             }
         }
 
-        // ================================================================
-        // SEND REPLY
-        // ================================================================
         async function sendReply() {
             const messageInput = document.getElementById('replyMessageInput');
             const message = messageInput?.value?.trim();
@@ -3913,7 +4600,7 @@
             }
             
             try {
-                const convRes = await fetch(`https://tamyokiy-backend-1.onrender.com/api/messages/conversation/${currentConversationId}?limit=1`, {
+                const convRes = await fetch(`http://localhost:5000/api/messages/conversation/${currentConversationId}?limit=1`, {
                     headers: { 'Authorization': `Bearer ${token}` }
                 });
                 const convData = await convRes.json();
@@ -3934,7 +4621,7 @@
                     return;
                 }
                 
-                const res = await fetch('https://tamyokiy-backend-1.onrender.com/api/messages/send', {
+                const res = await fetch('http://localhost:5000/api/messages/send', {
                     method: 'POST',
                     headers: {
                         'Content-Type': 'application/json',
@@ -3970,9 +4657,6 @@
             }
         }
 
-        // ================================================================
-        // START NEW CONVERSATION
-        // ================================================================
         async function startNewConversation() {
             const recipientSelect = document.getElementById('newMessageRecipient');
             const subjectInput = document.getElementById('newMessageSubject');
@@ -4007,9 +4691,6 @@
             document.body.appendChild(modal);
         }
 
-        // ================================================================
-        // SEND NEW MESSAGE
-        // ================================================================
         async function sendNewMessage(recipientId, subject) {
             const messageText = document.getElementById('newMessageText')?.value?.trim();
             
@@ -4026,7 +4707,7 @@
             }
             
             try {
-                const res = await fetch('https://tamyokiy-backend-1.onrender.com/api/messages/send', {
+                const res = await fetch('http://localhost:5000/api/messages/send', {
                     method: 'POST',
                     headers: {
                         'Content-Type': 'application/json',
@@ -4060,12 +4741,9 @@
             }
         }
 
-        // ================================================================
-        // UPDATE UNREAD MESSAGE COUNT
-        // ================================================================
         async function updateUnreadMessageCount() {
             try {
-                const res = await fetch('https://tamyokiy-backend-1.onrender.com/api/messages/unread/count', {
+                const res = await fetch('http://localhost:5000/api/messages/unread/count', {
                     headers: { 'Authorization': `Bearer ${token}` }
                 });
                 const data = await res.json();
@@ -4093,46 +4771,13 @@
         }
 
         // ================================================================
-        // SHOW TAB - UPDATED WITH WAREHOUSE
-        // ================================================================
-        function showTab(tabName) {
-            document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
-            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-            document.getElementById(tabName).classList.add('active');
-            
-            document.querySelectorAll('.tab-btn').forEach(b => {
-                const btnText = b.textContent.trim().toLowerCase();
-                if (btnText.includes(tabName.toLowerCase())) {
-                    b.classList.add('active');
-                }
-            });
-            
-            if (tabName === 'contacts') fetchContacts();
-            else if (tabName === 'applications') fetchApplications();
-            else if (tabName === 'shipments') fetchShipments();
-            else if (tabName === 'users') fetchUsers();
-            else if (tabName === 'drivers') fetchDrivers();
-            else if (tabName === 'audit') fetchAuditLogs();
-            else if (tabName === 'analytics') loadAnalytics();
-            else if (tabName === 'reports') loadReportsTab();
-            else if (tabName === 'sla') loadSlaPerformance();
-            else if (tabName === 'customers') loadCustomerAnalytics();
-            else if (tabName === 'failed') loadFailedDeliveryAnalysis();
-            else if (tabName === 'geographic') loadGeographicAnalytics();
-            else if (tabName === 'messages') loadMessagesTab();
-            else if (tabName === 'profit') loadProfitAnalysis();
-            else if (tabName === 'ratings') loadRatings();
-            else if (tabName === 'warehouse') loadWarehouseTab(); // 🆕 WAREHOUSE
-        }
-
-        // ================================================================
-        // ⭐ LOAD RATINGS (Admin)
+        // ⭐ LOAD RATINGS
         // ================================================================
         async function loadRatings() {
             const container = document.getElementById('ratings');
             
             try {
-                const res = await fetch('https://tamyokiy-backend-1.onrender.com/api/admin/ratings', {
+                const res = await fetch('http://localhost:5000/api/admin/ratings', {
                     headers: { 'Authorization': `Bearer ${token}` }
                 });
                 const data = await res.json();
@@ -4236,14 +4881,11 @@
             }
         }
 
-        // ================================================================
-        // ⭐ DELETE RATING (Admin)
-        // ================================================================
         async function deleteRating(ratingId) {
             if (!confirm('Delete this rating?')) return;
             
             try {
-                const res = await fetch(`https://tamyokiy-backend-1.onrender.com/api/admin/ratings/${ratingId}`, {
+                const res = await fetch(`http://localhost:5000/api/admin/ratings/${ratingId}`, {
                     method: 'DELETE',
                     headers: { 'Authorization': `Bearer ${token}` }
                 });
@@ -4260,13 +4902,826 @@
             }
         }
 
-        // ================================================================
-        // ⭐ VIEW RATING COMMENT (Admin)
-        // ================================================================
         function viewRatingComment(ratingId) {
             showToast('Click the comment in the table to view full text', 'info');
         }
 
+        // ================================================================
+        // 🧠 AUTO-ASSIGNMENT FUNCTIONS - FULLY INTEGRATED
+        // ================================================================
+
+        async function refreshAssignmentStats() {
+            try {
+                const token = localStorage.getItem('token');
+                const res = await fetch('http://localhost:5000/api/assignment/stats', {
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+                const data = await res.json();
+
+                if (data.success) {
+                    const stats = data.stats;
+                    document.getElementById('pendingCount').textContent = stats.pendingShipments || 0;
+                    document.getElementById('assignedCount').textContent = stats.assignedShipments || 0;
+                    document.getElementById('availableDrivers').textContent = stats.availableDrivers || 0;
+                    document.getElementById('avgLoad').textContent = stats.averageDriverLoad || '0.0';
+                    document.getElementById('totalDrivers').textContent = stats.totalDrivers || 0;
+
+                    const rate = stats.totalDrivers > 0 
+                        ? Math.round((stats.assignedShipments / (stats.assignedShipments + stats.pendingShipments)) * 100)
+                        : 0;
+                    document.getElementById('assignmentRate').textContent = rate + '%';
+
+                    // Update config display
+                    document.getElementById('weightProximity').textContent = '35%';
+                    document.getElementById('weightLoad').textContent = '25%';
+                    document.getElementById('weightRating').textContent = '20%';
+                    document.getElementById('weightVehicle').textContent = '20%';
+                    document.getElementById('minScoreDisplay').textContent = '30';
+                    document.getElementById('maxLoadDisplay').textContent = '5';
+                    document.getElementById('autoAssignStatus').textContent = '🟢 Enabled';
+
+                    // Load recent assignments
+                    loadRecentAssignments();
+                }
+            } catch (err) {
+                console.error('Stats error:', err);
+                showToast('Error loading assignment stats', 'error');
+            }
+        }
+
+        async function loadRecentAssignments() {
+            try {
+                const res = await fetch('http://localhost:5000/api/assignment/recent', {
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+                const data = await res.json();
+                const container = document.getElementById('recentAssignments');
+
+                if (data.success && data.assignments && data.assignments.length > 0) {
+                    let html = `
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Shipment</th>
+                                    <th>Driver</th>
+                                    <th>Score</th>
+                                    <th>Time</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                    `;
+                    data.assignments.forEach(a => {
+                        html += `
+                            <tr>
+                                <td><strong>${escapeHtml(a.trackingNumber)}</strong></td>
+                                <td>${escapeHtml(a.driverName)}</td>
+                                <td style="color:#D4AF37;">${a.score}</td>
+                                <td>${new Date(a.timestamp).toLocaleString()}</td>
+                            </tr>
+                        `;
+                    });
+                    html += '</tbody></table>';
+                    container.innerHTML = html;
+                } else {
+                    container.innerHTML = `
+                        <div class="empty-state">
+                            <i class="fas fa-inbox"></i>
+                            <p>No assignments yet</p>
+                        </div>
+                    `;
+                }
+            } catch (err) {
+                console.error('Recent assignments error:', err);
+            }
+        }
+
+        async function runAutoAssignment() {
+            const btn = document.getElementById('runAssignBtn');
+            const originalText = btn.innerHTML;
+            btn.innerHTML = '<i class="fas fa-spinner fa-pulse"></i> Running...';
+            btn.disabled = true;
+
+            try {
+                const token = localStorage.getItem('token');
+                const res = await fetch('http://localhost:5000/api/assignment/auto-assign', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${token}`
+                    }
+                });
+                const data = await res.json();
+
+                if (data.success) {
+                    showToast(`✅ ${data.message}`, 'success');
+                    addAssignmentLog(`✅ ${data.message} - ${new Date().toLocaleString()}`);
+                    setTimeout(refreshAssignmentStats, 1000);
+                } else {
+                    showToast('❌ ' + data.message, 'error');
+                }
+            } catch (err) {
+                console.error('Auto-assign error:', err);
+                showToast('❌ Error running auto-assignment', 'error');
+            } finally {
+                btn.innerHTML = originalText;
+                btn.disabled = false;
+            }
+        }
+
+        function addAssignmentLog(message) {
+            const container = document.getElementById('assignmentLog');
+            if (!container) return;
+
+            const emptyState = container.querySelector('.empty-state');
+            if (emptyState) emptyState.remove();
+
+            const entry = document.createElement('div');
+            entry.className = 'assignment-log-entry';
+            entry.innerHTML = `
+                <span>${message}</span>
+                <span class="log-time">${new Date().toLocaleTimeString()}</span>
+            `;
+            container.prepend(entry);
+
+            while (container.children.length > 50) {
+                container.removeChild(container.lastChild);
+            }
+        }
+
+        // ================================================================
+        // 📋 ASSIGNMENT LOGS FUNCTIONS - ADMIN PANEL
+        // ================================================================
+
+        async function loadAssignmentLogs() {
+            try {
+                const token = localStorage.getItem('token');
+                const status = document.getElementById('logStatusFilter')?.value || '';
+                const search = document.getElementById('logSearch')?.value.toLowerCase() || '';
+                
+                let url = 'http://localhost:5000/api/assignment/logs?limit=100';
+                if (status) url += `&status=${status}`;
+                
+                const res = await fetch(url, {
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+                const data = await res.json();
+                
+                if (data.success) {
+                    allLogs = data.logs || [];
+                    
+                    // Apply search filter
+                    if (search) {
+                        filteredLogs = allLogs.filter(log => 
+                            log.trackingNumber?.toLowerCase().includes(search) ||
+                            log.driverName?.toLowerCase().includes(search)
+                        );
+                    } else {
+                        filteredLogs = allLogs;
+                    }
+                    
+                    updateLogStats();
+                    renderLogs();
+                }
+            } catch (err) {
+                console.error('Error loading logs:', err);
+                document.getElementById('logsBody').innerHTML = `
+                    <tr>
+                        <td colspan="10" style="text-align:center; padding:40px; color:#ff6b6b;">
+                            <i class="fas fa-exclamation-triangle"></i> Error loading logs: ${err.message}
+                        </td>
+                    </tr>
+                `;
+            }
+        }
+
+        function updateLogStats() {
+            const total = filteredLogs.length;
+            const accepted = filteredLogs.filter(l => l.status === 'accepted').length;
+            const rejected = filteredLogs.filter(l => l.status === 'rejected').length;
+            const completed = filteredLogs.filter(l => l.status === 'completed').length;
+            
+            document.getElementById('logTotal').textContent = total;
+            document.getElementById('logAccepted').textContent = accepted;
+            document.getElementById('logRejected').textContent = rejected;
+            document.getElementById('logCompleted').textContent = completed;
+        }
+
+        function renderLogs() {
+            const tbody = document.getElementById('logsBody');
+            const totalItems = filteredLogs.length;
+            const totalPages = Math.ceil(totalItems / logsPerPage) || 1;
+            
+            if (currentLogPage > totalPages) currentLogPage = totalPages;
+            if (currentLogPage < 1) currentLogPage = 1;
+            
+            const start = (currentLogPage - 1) * logsPerPage;
+            const end = Math.min(start + logsPerPage, totalItems);
+            const pageItems = filteredLogs.slice(start, end);
+            
+            if (pageItems.length === 0) {
+                tbody.innerHTML = `
+                    <tr>
+                        <td colspan="10" style="text-align:center; padding:40px; color:#666;">
+                            <i class="fas fa-inbox" style="font-size:2rem; display:block; margin-bottom:10px; opacity:0.3;"></i>
+                            No assignment logs found
+                        </td>
+                    </tr>
+                `;
+                document.getElementById('logPagination').innerHTML = '';
+                return;
+            }
+            
+            const statusColors = {
+                'assigned': '#ffa500',
+                'accepted': '#4caf50',
+                'rejected': '#ff6b6b',
+                'completed': '#2196F3',
+                'timed_out': '#9e9e9e'
+            };
+            
+            const statusIcons = {
+                'assigned': '📋',
+                'accepted': '✅',
+                'rejected': '❌',
+                'completed': '✔️',
+                'timed_out': '⏰'
+            };
+            
+            tbody.innerHTML = pageItems.map((log, index) => {
+                const statusColor = statusColors[log.status] || '#888';
+                const statusIcon = statusIcons[log.status] || '📋';
+                
+                return `
+                    <tr>
+                        <td>${start + index + 1}</td>
+                        <td><strong style="color:#D4AF37;">${escapeHtml(log.trackingNumber || 'N/A')}</strong></td>
+                        <td>${escapeHtml(log.driverName || 'Unknown')}</td>
+                        <td>
+                            <span style="color:${statusColor}; font-weight:600;">
+                                ${statusIcon} ${log.status || 'assigned'}
+                            </span>
+                        </td>
+                        <td style="color:#D4AF37; font-weight:700;">${log.score || 'N/A'}</td>
+                        <td style="font-size:0.7rem;">
+                            ${log.factors ? 
+                                `P:${log.factors.proximity || 0}% L:${log.factors.load || 0}% R:${log.factors.rating || 0}%` : 
+                                'N/A'
+                            }
+                        </td>
+                        <td style="font-size:0.75rem; color:#4caf50;">
+                            ${log.acceptedAt ? new Date(log.acceptedAt).toLocaleString() : '-'}
+                        </td>
+                        <td style="font-size:0.75rem; color:#ff6b6b;">
+                            ${log.rejectedAt ? new Date(log.rejectedAt).toLocaleString() : '-'}
+                        </td>
+                        <td style="font-size:0.75rem; color:#2196F3;">
+                            ${log.completedAt ? new Date(log.completedAt).toLocaleString() : '-'}
+                        </td>
+                        <td style="font-size:0.75rem; color:#ff6b6b;">
+                            ${log.rejectionReason || '-'}
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+            
+            // Render pagination
+            renderLogPagination(totalPages);
+        }
+
+        function renderLogPagination(totalPages) {
+            const container = document.getElementById('logPagination');
+            if (totalPages <= 1) {
+                container.innerHTML = '';
+                return;
+            }
+            
+            let html = '';
+            html += `<button onclick="goToLogPage(1)" ${currentLogPage === 1 ? 'disabled' : ''}>First</button>`;
+            html += `<button onclick="goToLogPage(${currentLogPage - 1})" ${currentLogPage === 1 ? 'disabled' : ''}>‹ Prev</button>`;
+            
+            for (let i = 1; i <= Math.min(totalPages, 5); i++) {
+                html += `<button onclick="goToLogPage(${i})" class="${i === currentLogPage ? 'active' : ''}">${i}</button>`;
+            }
+            
+            html += `<button onclick="goToLogPage(${currentLogPage + 1})" ${currentLogPage === totalPages ? 'disabled' : ''}>Next ›</button>`;
+            html += `<button onclick="goToLogPage(${totalPages})" ${currentLogPage === totalPages ? 'disabled' : ''}>Last</button>`;
+            
+            container.innerHTML = html;
+        }
+
+        function goToLogPage(page) {
+            const totalPages = Math.ceil(filteredLogs.length / logsPerPage) || 1;
+            if (page < 1 || page > totalPages) return;
+            currentLogPage = page;
+            renderLogs();
+        }
+
+        function clearLogFilters() {
+            document.getElementById('logStatusFilter').value = '';
+            document.getElementById('logSearch').value = '';
+            loadAssignmentLogs();
+        }
+
+        function clearAssignmentLogs() {
+            if (confirm('Clear the log view? (This only clears the display, not the database)')) {
+                filteredLogs = [];
+                renderLogs();
+                document.getElementById('logTotal').textContent = '0';
+                document.getElementById('logAccepted').textContent = '0';
+                document.getElementById('logRejected').textContent = '0';
+                document.getElementById('logCompleted').textContent = '0';
+            }
+        }
+
+        // ================================================================
+        // 🆕 WAREHOUSE FUNCTIONS
+        // ================================================================
+        async function loadWarehouseTab() {
+            const container = document.getElementById('warehouse');
+            if (!container) return;
+            
+            container.innerHTML = `
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 25px; flex-wrap: wrap; gap: 15px;">
+                    <h2 style="color: #D4AF37; margin: 0;"><i class="fas fa-warehouse"></i> Warehouse Management</h2>
+                    <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+                        <button onclick="showCreateWarehouseModal()" class="btn-gold-premium">
+                            <i class="fas fa-plus"></i> Add Warehouse
+                        </button>
+                        <button onclick="loadWarehouseTab()" class="btn-outline-gold">
+                            <i class="fas fa-sync-alt"></i> Refresh
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="stats-grid" id="warehouseStats">
+                    <div class="stat-card"><i class="fas fa-spinner fa-pulse"></i><div class="stat-number">---</div><div class="stat-label">Loading...</div></div>
+                </div>
+                
+                <div style="margin-top: 30px;">
+                    <h3 style="color: #D4AF37; margin-bottom: 15px;">🏢 Warehouses</h3>
+                    <div id="warehouseList" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 20px;">
+                        <div class="loading"><i class="fas fa-spinner fa-pulse"></i> Loading warehouses...</div>
+                    </div>
+                </div>
+                
+                <div style="margin-top: 40px;">
+                    <h3 style="color: #D4AF37; margin-bottom: 15px;">📦 Warehouse Inventory</h3>
+                    <div style="display: flex; gap: 15px; flex-wrap: wrap; margin-bottom: 15px;">
+                        <select id="inventoryWarehouseFilter" class="filter-select" onchange="loadWarehouseInventory()" style="min-width:180px;">
+                            <option value="">All Warehouses</option>
+                        </select>
+                        <input type="text" id="inventorySearch" placeholder="🔍 Search tracking..." class="filter-input" style="flex:1; min-width:150px;">
+                        <select id="inventoryStatusFilter" class="filter-select" onchange="loadWarehouseInventory()">
+                            <option value="">All Status</option>
+                            <option value="received">📋 Received</option>
+                            <option value="sorted">📊 Sorted</option>
+                            <option value="packed">📦 Packed</option>
+                            <option value="loaded">🚛 Loaded</option>
+                            <option value="dispatched">🚚 Dispatched</option>
+                            <option value="delivered">✅ Delivered</option>
+                        </select>
+                        <button onclick="loadWarehouseInventory()" class="btn-gold-premium">Apply</button>
+                        <button onclick="document.getElementById('inventorySearch').value=''; document.getElementById('inventoryStatusFilter').value=''; document.getElementById('inventoryWarehouseFilter').value=''; loadWarehouseInventory();" class="btn-outline-gold">Clear</button>
+                    </div>
+                    <div id="inventoryList" style="overflow-x: auto;">
+                        <div class="loading"><i class="fas fa-spinner fa-pulse"></i> Loading inventory...</div>
+                    </div>
+                </div>
+            `;
+            
+            await loadWarehouseStats();
+            await loadWarehouses();
+            await loadWarehouseInventory();
+        }
+
+        async function loadWarehouseStats() {
+            try {
+                const res = await fetch('http://localhost:5000/api/warehouse/stats', {
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+                const data = await res.json();
+                
+                if (data.success) {
+                    const stats = data.stats;
+                    document.getElementById('warehouseStats').innerHTML = `
+                        <div class="stat-card">
+                            <i class="fas fa-warehouse"></i>
+                            <div class="stat-number">${stats.totalWarehouses || 0}</div>
+                            <div class="stat-label">Total Warehouses</div>
+                        </div>
+                        <div class="stat-card">
+                            <i class="fas fa-box"></i>
+                            <div class="stat-number">${stats.totalInventory || 0}</div>
+                            <div class="stat-label">Total Inventory</div>
+                        </div>
+                        <div class="stat-card">
+                            <i class="fas fa-percent"></i>
+                            <div class="stat-number">${stats.capacity?.utilization || 0}%</div>
+                            <div class="stat-label">Capacity Utilization</div>
+                        </div>
+                        <div class="stat-card">
+                            <i class="fas fa-check-circle"></i>
+                            <div class="stat-number">${stats.inventoryByStatus?.delivered || 0}</div>
+                            <div class="stat-label">Delivered</div>
+                        </div>
+                    `;
+                }
+            } catch (err) {
+                console.error('Error loading warehouse stats:', err);
+            }
+        }
+
+        async function loadWarehouses() {
+            try {
+                const res = await fetch('http://localhost:5000/api/warehouse/warehouses', {
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+                const data = await res.json();
+                const container = document.getElementById('warehouseList');
+                
+                if (!data.success || data.warehouses.length === 0) {
+                    container.innerHTML = `
+                        <div class="empty-state" style="grid-column: 1 / -1;">
+                            <i class="fas fa-warehouse"></i>
+                            <p>No warehouses found. Create your first warehouse!</p>
+                            <button onclick="showCreateWarehouseModal()" class="btn-gold-premium" style="margin-top:15px;">
+                                <i class="fas fa-plus"></i> Create Warehouse
+                            </button>
+                        </div>
+                    `;
+                    return;
+                }
+                
+                container.innerHTML = data.warehouses.map(w => {
+                    const utilization = w.capacity.total > 0 ? Math.round((w.capacity.used / w.capacity.total) * 100) : 0;
+                    const statusClass = w.status === 'active' ? 'warehouse-status-active' : 
+                                       w.status === 'maintenance' ? 'warehouse-status-maintenance' : 'warehouse-status-inactive';
+                    
+                    return `
+                        <div class="warehouse-card">
+                            <div style="display: flex; justify-content: space-between; align-items: flex-start;">
+                                <div>
+                                    <h4 style="color: #D4AF37; margin: 0;">${escapeHtml(w.name)}</h4>
+                                    <span style="font-size: 0.75rem; color: #888;">${escapeHtml(w.code)}</span>
+                                </div>
+                                <span class="warehouse-status-badge ${statusClass}">${w.status.toUpperCase()}</span>
+                            </div>
+                            
+                            <div style="margin-top: 15px;">
+                                <p style="color: #b0b0b0; font-size: 0.85rem; margin: 5px 0;">
+                                    <i class="fas fa-map-marker-alt" style="color: #D4AF37;"></i> 
+                                    ${escapeHtml(w.location?.city || 'N/A')}, ${escapeHtml(w.location?.country || 'N/A')}
+                                </p>
+                                <p style="color: #b0b0b0; font-size: 0.85rem; margin: 5px 0;">
+                                    <i class="fas fa-user" style="color: #D4AF37;"></i> 
+                                    ${escapeHtml(w.contact?.manager || 'No manager')}
+                                </p>
+                                <p style="color: #b0b0b0; font-size: 0.85rem; margin: 5px 0;">
+                                    <i class="fas fa-clock" style="color: #D4AF37;"></i> 
+                                    ${escapeHtml(w.operatingHours?.open || '08:00')} - ${escapeHtml(w.operatingHours?.close || '18:00')}
+                                </p>
+                            </div>
+                            
+                            <div style="margin-top: 15px;">
+                                <div style="display: flex; justify-content: space-between; font-size: 0.8rem; color: #888;">
+                                    <span>Capacity: ${w.capacity.used}/${w.capacity.total}</span>
+                                    <span>${utilization}% used</span>
+                                </div>
+                                <div style="width: 100%; height: 6px; background: rgba(255,255,255,0.05); border-radius: 10px; overflow: hidden; margin-top: 5px;">
+                                    <div style="width: ${utilization}%; height: 100%; background: linear-gradient(90deg, #D4AF37, #FFD700); border-radius: 10px;"></div>
+                                </div>
+                            </div>
+                            
+                            <div style="display: flex; gap: 8px; margin-top: 15px; flex-wrap: wrap;">
+                                <button onclick="showReceiveShipmentModal('${w._id}')" class="btn-gold-premium" style="padding: 6px 14px; font-size: 0.75rem;">
+                                    <i class="fas fa-box"></i> Receive
+                                </button>
+                                <button onclick="editWarehouse('${w._id}')" class="edit-btn" style="padding: 6px 14px; font-size: 0.75rem;">
+                                    <i class="fas fa-edit"></i> Edit
+                                </button>
+                                <button onclick="deleteWarehouse('${w._id}', '${escapeHtml(w.name)}')" class="delete-btn" style="padding: 6px 14px; font-size: 0.75rem;">
+                                    <i class="fas fa-trash"></i> Delete
+                                </button>
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+                
+                const filterSelect = document.getElementById('inventoryWarehouseFilter');
+                if (filterSelect) {
+                    const currentValue = filterSelect.value;
+                    filterSelect.innerHTML = '<option value="">All Warehouses</option>' + 
+                        data.warehouses.map(w => `<option value="${w._id}">${escapeHtml(w.name)} (${escapeHtml(w.code)})</option>`).join('');
+                    filterSelect.value = currentValue;
+                }
+                
+            } catch (err) {
+                console.error('Error loading warehouses:', err);
+                document.getElementById('warehouseList').innerHTML = `<p style="color:#ff6b6b;">Error loading warehouses</p>`;
+            }
+        }
+
+        async function loadWarehouseInventory() {
+            try {
+                const warehouseId = document.getElementById('inventoryWarehouseFilter')?.value || '';
+                const status = document.getElementById('inventoryStatusFilter')?.value || '';
+                const search = document.getElementById('inventorySearch')?.value || '';
+                
+                let url = 'http://localhost:5000/api/warehouse/inventory/' + (warehouseId || 'all');
+                const params = new URLSearchParams();
+                if (status) params.append('status', status);
+                if (search) params.append('search', search);
+                if (params.toString()) url += '?' + params.toString();
+                
+                const res = await fetch(url, {
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+                const data = await res.json();
+                const container = document.getElementById('inventoryList');
+                
+                if (!data.success || data.inventory?.length === 0) {
+                    container.innerHTML = '<div class="empty-state"><i class="fas fa-inbox"></i><p>No inventory items found</p></div>';
+                    return;
+                }
+                
+                const statusLabels = {
+                    'received': '📋 Received',
+                    'sorted': '📊 Sorted',
+                    'packed': '📦 Packed',
+                    'loaded': '🚛 Loaded',
+                    'dispatched': '🚚 Dispatched',
+                    'delivered': '✅ Delivered'
+                };
+                
+                const statusClasses = {
+                    'received': 'inv-status-received',
+                    'sorted': 'inv-status-sorted',
+                    'packed': 'inv-status-packed',
+                    'loaded': 'inv-status-loaded',
+                    'dispatched': 'inv-status-dispatched',
+                    'delivered': 'inv-status-delivered'
+                };
+                
+                const inventory = data.inventory || [];
+                
+                container.innerHTML = `
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Tracking</th>
+                                <th>Warehouse</th>
+                                <th>Status</th>
+                                <th>Location</th>
+                                <th>Driver</th>
+                                <th>Received</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            ${inventory.map(item => `
+                                <tr>
+                                    <td><strong style="color:#D4AF37;">${escapeHtml(item.trackingNumber)}</strong></td>
+                                    <td>${escapeHtml(item.warehouseId?.name || 'N/A')}</td>
+                                    <td><span class="warehouse-status-badge ${statusClasses[item.status] || ''}">${statusLabels[item.status] || item.status}</span></td>
+                                    <td>${item.location?.aisle ? `Aisle ${escapeHtml(item.location.aisle)}` : '-'}${item.location?.shelf ? ` / Shelf ${escapeHtml(item.location.shelf)}` : ''}${item.location?.bin ? ` / Bin ${escapeHtml(item.location.bin)}` : ''}</td>
+                                    <td>${item.assignedDriverName ? escapeHtml(item.assignedDriverName) : '-'}</td>
+                                    <td>${new Date(item.receivedAt).toLocaleDateString()}</td>
+                                    <td>
+                                        ${item.status !== 'delivered' ? `
+                                            <select class="status-select" onchange="updateInventoryStatus('${item._id}', this.value)" style="font-size:0.7rem; padding:4px 8px;">
+                                                <option value="">Update Status</option>
+                                                ${item.status === 'received' ? '<option value="sorted">📊 Sort</option>' : ''}
+                                                ${item.status === 'sorted' ? '<option value="packed">📦 Pack</option>' : ''}
+                                                ${item.status === 'packed' ? '<option value="loaded">🚛 Load</option>' : ''}
+                                                ${item.status === 'loaded' ? '<option value="dispatched">🚚 Dispatch</option>' : ''}
+                                                ${item.status === 'dispatched' ? '<option value="delivered">✅ Deliver</option>' : ''}
+                                            </select>
+                                        ` : '<span style="color:#4caf50;">✅ Done</span>'}
+                                    </td>
+                                </tr>
+                            `).join('')}
+                        </tbody>
+                    </table>
+                `;
+            } catch (err) {
+                console.error('Error loading inventory:', err);
+                document.getElementById('inventoryList').innerHTML = `<p style="color:#ff6b6b;">Error loading inventory</p>`;
+            }
+        }
+
+        async function updateInventoryStatus(inventoryId, status) {
+            if (!status) return;
+            if (!confirm(`Update inventory status to ${status}?`)) return;
+            
+            try {
+                const res = await fetch(`http://localhost:5000/api/warehouse/inventory/${inventoryId}/status`, {
+                    method: 'PUT',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${token}`
+                    },
+                    body: JSON.stringify({ status })
+                });
+                const data = await res.json();
+                if (data.success) {
+                    showToast(`✅ Status updated to ${status}`, 'success');
+                    loadWarehouseInventory();
+                    loadWarehouseStats();
+                } else {
+                    showToast('❌ ' + data.message, 'error');
+                }
+            } catch (err) {
+                showToast('❌ Connection error', 'error');
+            }
+        }
+
+        function showCreateWarehouseModal() {
+            document.getElementById('warehouseModalTitle').innerHTML = '<i class="fas fa-warehouse"></i> Create Warehouse';
+            document.getElementById('warehouseForm').reset();
+            document.getElementById('warehouseEditId').value = '';
+            document.getElementById('whCountry').value = 'Ethiopia';
+            document.getElementById('whOpen').value = '08:00';
+            document.getElementById('whClose').value = '18:00';
+            document.getElementById('warehouseModal').style.display = 'flex';
+        }
+
+        function closeWarehouseModal() {
+            document.getElementById('warehouseModal').style.display = 'none';
+        }
+
+        document.getElementById('warehouseForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const editId = document.getElementById('warehouseEditId').value;
+            const data = {
+                name: document.getElementById('whName').value,
+                code: document.getElementById('whCode').value.toUpperCase(),
+                location: {
+                    address: document.getElementById('whAddress').value,
+                    city: document.getElementById('whCity').value,
+                    country: document.getElementById('whCountry').value
+                },
+                contact: {
+                    phone: document.getElementById('whPhone').value,
+                    email: document.getElementById('whEmail').value,
+                    manager: document.getElementById('whManager').value
+                },
+                capacity: parseInt(document.getElementById('whCapacity').value) || 0,
+                status: document.getElementById('whStatus').value,
+                operatingHours: {
+                    open: document.getElementById('whOpen').value,
+                    close: document.getElementById('whClose').value
+                }
+            };
+            
+            const url = editId ? 
+                `http://localhost:5000/api/warehouse/warehouses/${editId}` : 
+                'http://localhost:5000/api/warehouse/warehouses';
+            const method = editId ? 'PUT' : 'POST';
+            
+            try {
+                const res = await fetch(url, {
+                    method: method,
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${token}`
+                    },
+                    body: JSON.stringify(data)
+                });
+                const result = await res.json();
+                if (result.success) {
+                    showToast(`✅ ${editId ? 'Updated' : 'Created'} warehouse successfully!`, 'success');
+                    closeWarehouseModal();
+                    loadWarehouseTab();
+                } else {
+                    showToast('❌ ' + result.message, 'error');
+                }
+            } catch (err) {
+                showToast('❌ Connection error', 'error');
+            }
+        });
+
+        async function editWarehouse(warehouseId) {
+            try {
+                const res = await fetch(`http://localhost:5000/api/warehouse/warehouses/${warehouseId}`, {
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+                const data = await res.json();
+                if (!data.success) {
+                    showToast('Error loading warehouse', 'error');
+                    return;
+                }
+                const w = data.warehouse;
+                
+                document.getElementById('warehouseModalTitle').innerHTML = '<i class="fas fa-edit"></i> Edit Warehouse';
+                document.getElementById('warehouseEditId').value = w._id;
+                document.getElementById('whName').value = w.name || '';
+                document.getElementById('whCode').value = w.code || '';
+                document.getElementById('whAddress').value = w.location?.address || '';
+                document.getElementById('whCity').value = w.location?.city || '';
+                document.getElementById('whCountry').value = w.location?.country || 'Ethiopia';
+                document.getElementById('whManager').value = w.contact?.manager || '';
+                document.getElementById('whPhone').value = w.contact?.phone || '';
+                document.getElementById('whEmail').value = w.contact?.email || '';
+                document.getElementById('whCapacity').value = w.capacity?.total || 0;
+                document.getElementById('whStatus').value = w.status || 'active';
+                document.getElementById('whOpen').value = w.operatingHours?.open || '08:00';
+                document.getElementById('whClose').value = w.operatingHours?.close || '18:00';
+                document.getElementById('warehouseModal').style.display = 'flex';
+            } catch (err) {
+                showToast('Error loading warehouse', 'error');
+            }
+        }
+
+        async function deleteWarehouse(warehouseId, warehouseName) {
+            if (!confirm(`Delete warehouse "${warehouseName}"? This will remove all its data.`)) return;
+            
+            try {
+                const res = await fetch(`http://localhost:5000/api/warehouse/warehouses/${warehouseId}`, {
+                    method: 'DELETE',
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+                const data = await res.json();
+                if (data.success) {
+                    showToast('✅ Warehouse deleted', 'success');
+                    loadWarehouseTab();
+                } else {
+                    showToast('❌ ' + data.message, 'error');
+                }
+            } catch (err) {
+                showToast('❌ Connection error', 'error');
+            }
+        }
+
+        function showReceiveShipmentModal(warehouseId) {
+            document.getElementById('receiveWarehouseId').value = warehouseId;
+            document.getElementById('receiveShipmentForm').reset();
+            document.getElementById('receiveShipmentModal').style.display = 'flex';
+        }
+
+        function closeReceiveShipmentModal() {
+            document.getElementById('receiveShipmentModal').style.display = 'none';
+        }
+
+        document.getElementById('receiveShipmentForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const warehouseId = document.getElementById('receiveWarehouseId').value;
+            const data = {
+                trackingNumber: document.getElementById('receiveTracking').value.trim(),
+                warehouseCode: document.getElementById('whCode')?.value || 'WH001',
+                location: {
+                    aisle: document.getElementById('receiveAisle').value || null,
+                    shelf: document.getElementById('receiveShelf').value || null,
+                    bin: document.getElementById('receiveBin').value || null
+                },
+                notes: document.getElementById('receiveNotes').value || null
+            };
+            
+            if (!data.trackingNumber) {
+                showToast('Please enter a tracking number', 'error');
+                return;
+            }
+            
+            try {
+                const whRes = await fetch(`http://localhost:5000/api/warehouse/warehouses/${warehouseId}`, {
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+                const whData = await whRes.json();
+                if (whData.success) {
+                    data.warehouseCode = whData.warehouse.code;
+                }
+                
+                const res = await fetch('http://localhost:5000/api/warehouse/inventory/receive', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${token}`
+                    },
+                    body: JSON.stringify(data)
+                });
+                const result = await res.json();
+                if (result.success) {
+                    showToast(`✅ ${result.message}`, 'success');
+                    closeReceiveShipmentModal();
+                    loadWarehouseInventory();
+                    loadWarehouseStats();
+                    loadWarehouses();
+                } else {
+                    showToast('❌ ' + result.message, 'error');
+                }
+            } catch (err) {
+                showToast('❌ Connection error', 'error');
+            }
+        });
+
+        // ================================================================
+        // SHOW TAB FUNCTION - FIXED (already defined at top)
+        // ================================================================
+
+        // ================================================================
+        // UTILITY FUNCTIONS
+        // ================================================================
         function escapeHtml(str) { 
             if (!str) return ''; 
             return str.replace(/[&<>]/g, function(m) { 
@@ -4363,501 +5818,36 @@
             }, 3000);
         }
 
-        // ===== 🆕 WAREHOUSE FUNCTIONS =====
-        async function loadWarehouseTab() {
-            const container = document.getElementById('warehouse');
-            if (!container) return;
-            
-            container.innerHTML = `
-                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 25px; flex-wrap: wrap; gap: 15px;">
-                    <h2 style="color: #D4AF37; margin: 0;"><i class="fas fa-warehouse"></i> Warehouse Management</h2>
-                    <div style="display: flex; gap: 10px; flex-wrap: wrap;">
-                        <button onclick="showCreateWarehouseModal()" class="btn-gold-premium">
-                            <i class="fas fa-plus"></i> Add Warehouse
-                        </button>
-                        <button onclick="loadWarehouseTab()" class="btn-outline-gold">
-                            <i class="fas fa-sync-alt"></i> Refresh
-                        </button>
-                    </div>
-                </div>
-                
-                <div class="stats-grid" id="warehouseStats">
-                    <div class="stat-card"><i class="fas fa-spinner fa-pulse"></i><div class="stat-number">---</div><div class="stat-label">Loading...</div></div>
-                </div>
-                
-                <div style="margin-top: 30px;">
-                    <h3 style="color: #D4AF37; margin-bottom: 15px;">🏢 Warehouses</h3>
-                    <div id="warehouseList" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 20px;">
-                        <div class="loading"><i class="fas fa-spinner fa-pulse"></i> Loading warehouses...</div>
-                    </div>
-                </div>
-                
-                <div style="margin-top: 40px;">
-                    <h3 style="color: #D4AF37; margin-bottom: 15px;">📦 Warehouse Inventory</h3>
-                    <div style="display: flex; gap: 15px; flex-wrap: wrap; margin-bottom: 15px;">
-                        <select id="inventoryWarehouseFilter" class="filter-select" onchange="loadWarehouseInventory()" style="min-width:180px;">
-                            <option value="">All Warehouses</option>
-                        </select>
-                        <input type="text" id="inventorySearch" placeholder="🔍 Search tracking..." class="filter-input" style="flex:1; min-width:150px;">
-                        <select id="inventoryStatusFilter" class="filter-select" onchange="loadWarehouseInventory()">
-                            <option value="">All Status</option>
-                            <option value="received">📋 Received</option>
-                            <option value="sorted">📊 Sorted</option>
-                            <option value="packed">📦 Packed</option>
-                            <option value="loaded">🚛 Loaded</option>
-                            <option value="dispatched">🚚 Dispatched</option>
-                            <option value="delivered">✅ Delivered</option>
-                        </select>
-                        <button onclick="loadWarehouseInventory()" class="btn-gold-premium">Apply</button>
-                        <button onclick="document.getElementById('inventorySearch').value=''; document.getElementById('inventoryStatusFilter').value=''; document.getElementById('inventoryWarehouseFilter').value=''; loadWarehouseInventory();" class="btn-outline-gold">Clear</button>
-                    </div>
-                    <div id="inventoryList" style="overflow-x: auto;">
-                        <div class="loading"><i class="fas fa-spinner fa-pulse"></i> Loading inventory...</div>
-                    </div>
-                </div>
-            `;
-            
-            await loadWarehouseStats();
-            await loadWarehouses();
-            await loadWarehouseInventory();
-        }
-
-        async function loadWarehouseStats() {
-            try {
-                const res = await fetch('https://tamyokiy-backend-1.onrender.com/api/warehouse/stats', {
-                    headers: { 'Authorization': `Bearer ${token}` }
-                });
-                const data = await res.json();
-                
-                if (data.success) {
-                    const stats = data.stats;
-                    document.getElementById('warehouseStats').innerHTML = `
-                        <div class="stat-card">
-                            <i class="fas fa-warehouse"></i>
-                            <div class="stat-number">${stats.totalWarehouses || 0}</div>
-                            <div class="stat-label">Total Warehouses</div>
-                        </div>
-                        <div class="stat-card">
-                            <i class="fas fa-box"></i>
-                            <div class="stat-number">${stats.totalInventory || 0}</div>
-                            <div class="stat-label">Total Inventory</div>
-                        </div>
-                        <div class="stat-card">
-                            <i class="fas fa-percent"></i>
-                            <div class="stat-number">${stats.capacity?.utilization || 0}%</div>
-                            <div class="stat-label">Capacity Utilization</div>
-                        </div>
-                        <div class="stat-card">
-                            <i class="fas fa-check-circle"></i>
-                            <div class="stat-number">${stats.inventoryByStatus?.delivered || 0}</div>
-                            <div class="stat-label">Delivered</div>
-                        </div>
-                    `;
-                }
-            } catch (err) {
-                console.error('Error loading warehouse stats:', err);
-            }
-        }
-
-        async function loadWarehouses() {
-            try {
-                const res = await fetch('https://tamyokiy-backend-1.onrender.com/api/warehouse/warehouses', {
-                    headers: { 'Authorization': `Bearer ${token}` }
-                });
-                const data = await res.json();
-                const container = document.getElementById('warehouseList');
-                
-                if (!data.success || data.warehouses.length === 0) {
-                    container.innerHTML = `
-                        <div class="empty-state" style="grid-column: 1 / -1;">
-                            <i class="fas fa-warehouse"></i>
-                            <p>No warehouses found. Create your first warehouse!</p>
-                            <button onclick="showCreateWarehouseModal()" class="btn-gold-premium" style="margin-top:15px;">
-                                <i class="fas fa-plus"></i> Create Warehouse
-                            </button>
-                        </div>
-                    `;
-                    return;
-                }
-                
-                container.innerHTML = data.warehouses.map(w => {
-                    const utilization = w.capacity.total > 0 ? Math.round((w.capacity.used / w.capacity.total) * 100) : 0;
-                    const statusClass = w.status === 'active' ? 'warehouse-status-active' : 
-                                       w.status === 'maintenance' ? 'warehouse-status-maintenance' : 'warehouse-status-inactive';
-                    
-                    return `
-                        <div class="warehouse-card">
-                            <div style="display: flex; justify-content: space-between; align-items: flex-start;">
-                                <div>
-                                    <h4 style="color: #D4AF37; margin: 0;">${escapeHtml(w.name)}</h4>
-                                    <span style="font-size: 0.75rem; color: #888;">${escapeHtml(w.code)}</span>
-                                </div>
-                                <span class="warehouse-status-badge ${statusClass}">${w.status.toUpperCase()}</span>
-                            </div>
-                            
-                            <div style="margin-top: 15px;">
-                                <p style="color: #b0b0b0; font-size: 0.85rem; margin: 5px 0;">
-                                    <i class="fas fa-map-marker-alt" style="color: #D4AF37;"></i> 
-                                    ${escapeHtml(w.location?.city || 'N/A')}, ${escapeHtml(w.location?.country || 'N/A')}
-                                </p>
-                                <p style="color: #b0b0b0; font-size: 0.85rem; margin: 5px 0;">
-                                    <i class="fas fa-user" style="color: #D4AF37;"></i> 
-                                    ${escapeHtml(w.contact?.manager || 'No manager')}
-                                </p>
-                                <p style="color: #b0b0b0; font-size: 0.85rem; margin: 5px 0;">
-                                    <i class="fas fa-clock" style="color: #D4AF37;"></i> 
-                                    ${escapeHtml(w.operatingHours?.open || '08:00')} - ${escapeHtml(w.operatingHours?.close || '18:00')}
-                                </p>
-                            </div>
-                            
-                            <div style="margin-top: 15px;">
-                                <div style="display: flex; justify-content: space-between; font-size: 0.8rem; color: #888;">
-                                    <span>Capacity: ${w.capacity.used}/${w.capacity.total}</span>
-                                    <span>${utilization}% used</span>
-                                </div>
-                                <div style="width: 100%; height: 6px; background: rgba(255,255,255,0.05); border-radius: 10px; overflow: hidden; margin-top: 5px;">
-                                    <div style="width: ${utilization}%; height: 100%; background: linear-gradient(90deg, #D4AF37, #FFD700); border-radius: 10px;"></div>
-                                </div>
-                            </div>
-                            
-                            <div style="display: flex; gap: 8px; margin-top: 15px; flex-wrap: wrap;">
-                                <button onclick="showReceiveShipmentModal('${w._id}')" class="btn-gold-premium" style="padding: 6px 14px; font-size: 0.75rem;">
-                                    <i class="fas fa-box"></i> Receive
-                                </button>
-                                <button onclick="editWarehouse('${w._id}')" class="edit-btn" style="padding: 6px 14px; font-size: 0.75rem;">
-                                    <i class="fas fa-edit"></i> Edit
-                                </button>
-                                <button onclick="deleteWarehouse('${w._id}', '${escapeHtml(w.name)}')" class="delete-btn" style="padding: 6px 14px; font-size: 0.75rem;">
-                                    <i class="fas fa-trash"></i> Delete
-                                </button>
-                            </div>
-                        </div>
-                    `;
-                }).join('');
-                
-                const filterSelect = document.getElementById('inventoryWarehouseFilter');
-                if (filterSelect) {
-                    const currentValue = filterSelect.value;
-                    filterSelect.innerHTML = '<option value="">All Warehouses</option>' + 
-                        data.warehouses.map(w => `<option value="${w._id}">${escapeHtml(w.name)} (${escapeHtml(w.code)})</option>`).join('');
-                    filterSelect.value = currentValue;
-                }
-                
-            } catch (err) {
-                console.error('Error loading warehouses:', err);
-                document.getElementById('warehouseList').innerHTML = `<p style="color:#ff6b6b;">Error loading warehouses</p>`;
-            }
-        }
-
-        async function loadWarehouseInventory() {
-            try {
-                const warehouseId = document.getElementById('inventoryWarehouseFilter')?.value || '';
-                const status = document.getElementById('inventoryStatusFilter')?.value || '';
-                const search = document.getElementById('inventorySearch')?.value || '';
-                
-                let url = 'https://tamyokiy-backend-1.onrender.com/api/warehouse/inventory/' + (warehouseId || 'all');
-                const params = new URLSearchParams();
-                if (status) params.append('status', status);
-                if (search) params.append('search', search);
-                if (params.toString()) url += '?' + params.toString();
-                
-                const res = await fetch(url, {
-                    headers: { 'Authorization': `Bearer ${token}` }
-                });
-                const data = await res.json();
-                const container = document.getElementById('inventoryList');
-                
-                if (!data.success || data.inventory?.length === 0) {
-                    container.innerHTML = '<div class="empty-state"><i class="fas fa-inbox"></i><p>No inventory items found</p></div>';
-                    return;
-                }
-                
-                const statusLabels = {
-                    'received': '📋 Received',
-                    'sorted': '📊 Sorted',
-                    'packed': '📦 Packed',
-                    'loaded': '🚛 Loaded',
-                    'dispatched': '🚚 Dispatched',
-                    'delivered': '✅ Delivered'
-                };
-                
-                const statusClasses = {
-                    'received': 'inv-status-received',
-                    'sorted': 'inv-status-sorted',
-                    'packed': 'inv-status-packed',
-                    'loaded': 'inv-status-loaded',
-                    'dispatched': 'inv-status-dispatched',
-                    'delivered': 'inv-status-delivered'
-                };
-                
-                const inventory = data.inventory || [];
-                
-                container.innerHTML = `
-                    <table class="data-table">
-                        <thead>
-                            <tr>
-                                <th>Tracking</th>
-                                <th>Warehouse</th>
-                                <th>Status</th>
-                                <th>Location</th>
-                                <th>Driver</th>
-                                <th>Received</th>
-                                <th>Actions</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            ${inventory.map(item => `
-                                <tr>
-                                    <td><strong style="color:#D4AF37;">${escapeHtml(item.trackingNumber)}</strong></td>
-                                    <td>${escapeHtml(item.warehouseId?.name || 'N/A')}</td>
-                                    <td><span class="warehouse-status-badge ${statusClasses[item.status] || ''}">${statusLabels[item.status] || item.status}</span></td>
-                                    <td>${item.location?.aisle ? `Aisle ${escapeHtml(item.location.aisle)}` : '-'}${item.location?.shelf ? ` / Shelf ${escapeHtml(item.location.shelf)}` : ''}${item.location?.bin ? ` / Bin ${escapeHtml(item.location.bin)}` : ''}</td>
-                                    <td>${item.assignedDriverName ? escapeHtml(item.assignedDriverName) : '-'}</td>
-                                    <td>${new Date(item.receivedAt).toLocaleDateString()}</td>
-                                    <td>
-                                        ${item.status !== 'delivered' ? `
-                                            <select class="status-select" onchange="updateInventoryStatus('${item._id}', this.value)" style="font-size:0.7rem; padding:4px 8px;">
-                                                <option value="">Update Status</option>
-                                                ${item.status === 'received' ? '<option value="sorted">📊 Sort</option>' : ''}
-                                                ${item.status === 'sorted' ? '<option value="packed">📦 Pack</option>' : ''}
-                                                ${item.status === 'packed' ? '<option value="loaded">🚛 Load</option>' : ''}
-                                                ${item.status === 'loaded' ? '<option value="dispatched">🚚 Dispatch</option>' : ''}
-                                                ${item.status === 'dispatched' ? '<option value="delivered">✅ Deliver</option>' : ''}
-                                            </select>
-                                        ` : '<span style="color:#4caf50;">✅ Done</span>'}
-                                    </td>
-                                </tr>
-                            `).join('')}
-                        </tbody>
-                    </table>
-                `;
-            } catch (err) {
-                console.error('Error loading inventory:', err);
-                document.getElementById('inventoryList').innerHTML = `<p style="color:#ff6b6b;">Error loading inventory</p>`;
-            }
-        }
-
-        async function updateInventoryStatus(inventoryId, status) {
-            if (!status) return;
-            if (!confirm(`Update inventory status to ${status}?`)) return;
-            
-            try {
-                const res = await fetch(`https://tamyokiy-backend-1.onrender.com/api/warehouse/inventory/${inventoryId}/status`, {
-                    method: 'PUT',
-                    headers: {
-                        'Content-Type': 'application/json',
-                        'Authorization': `Bearer ${token}`
-                    },
-                    body: JSON.stringify({ status })
-                });
-                const data = await res.json();
-                if (data.success) {
-                    showToast(`✅ Status updated to ${status}`, 'success');
-                    loadWarehouseInventory();
-                    loadWarehouseStats();
-                } else {
-                    showToast('❌ ' + data.message, 'error');
-                }
-            } catch (err) {
-                showToast('❌ Connection error', 'error');
-            }
-        }
-
-        function showCreateWarehouseModal() {
-            document.getElementById('warehouseModalTitle').innerHTML = '<i class="fas fa-warehouse"></i> Create Warehouse';
-            document.getElementById('warehouseForm').reset();
-            document.getElementById('warehouseEditId').value = '';
-            document.getElementById('whCountry').value = 'Ethiopia';
-            document.getElementById('whOpen').value = '08:00';
-            document.getElementById('whClose').value = '18:00';
-            document.getElementById('warehouseModal').style.display = 'flex';
-        }
-
-        function closeWarehouseModal() {
-            document.getElementById('warehouseModal').style.display = 'none';
-        }
-
-        document.getElementById('warehouseForm').addEventListener('submit', async function(e) {
-            e.preventDefault();
-            
-            const editId = document.getElementById('warehouseEditId').value;
-            const data = {
-                name: document.getElementById('whName').value,
-                code: document.getElementById('whCode').value.toUpperCase(),
-                location: {
-                    address: document.getElementById('whAddress').value,
-                    city: document.getElementById('whCity').value,
-                    country: document.getElementById('whCountry').value
-                },
-                contact: {
-                    phone: document.getElementById('whPhone').value,
-                    email: document.getElementById('whEmail').value,
-                    manager: document.getElementById('whManager').value
-                },
-                capacity: parseInt(document.getElementById('whCapacity').value) || 0,
-                status: document.getElementById('whStatus').value,
-                operatingHours: {
-                    open: document.getElementById('whOpen').value,
-                    close: document.getElementById('whClose').value
-                }
-            };
-            
-            const url = editId ? 
-                `https://tamyokiy-backend-1.onrender.com/api/warehouse/warehouses/${editId}` : 
-                'https://tamyokiy-backend-1.onrender.com/api/warehouse/warehouses';
-            const method = editId ? 'PUT' : 'POST';
-            
-            try {
-                const res = await fetch(url, {
-                    method: method,
-                    headers: {
-                        'Content-Type': 'application/json',
-                        'Authorization': `Bearer ${token}`
-                    },
-                    body: JSON.stringify(data)
-                });
-                const result = await res.json();
-                if (result.success) {
-                    showToast(`✅ ${editId ? 'Updated' : 'Created'} warehouse successfully!`, 'success');
-                    closeWarehouseModal();
-                    loadWarehouseTab();
-                } else {
-                    showToast('❌ ' + result.message, 'error');
-                }
-            } catch (err) {
-                showToast('❌ Connection error', 'error');
-            }
-        });
-
-        async function editWarehouse(warehouseId) {
-            try {
-                const res = await fetch(`https://tamyokiy-backend-1.onrender.com/api/warehouse/warehouses/${warehouseId}`, {
-                    headers: { 'Authorization': `Bearer ${token}` }
-                });
-                const data = await res.json();
-                if (!data.success) {
-                    showToast('Error loading warehouse', 'error');
-                    return;
-                }
-                const w = data.warehouse;
-                
-                document.getElementById('warehouseModalTitle').innerHTML = '<i class="fas fa-edit"></i> Edit Warehouse';
-                document.getElementById('warehouseEditId').value = w._id;
-                document.getElementById('whName').value = w.name || '';
-                document.getElementById('whCode').value = w.code || '';
-                document.getElementById('whAddress').value = w.location?.address || '';
-                document.getElementById('whCity').value = w.location?.city || '';
-                document.getElementById('whCountry').value = w.location?.country || 'Ethiopia';
-                document.getElementById('whManager').value = w.contact?.manager || '';
-                document.getElementById('whPhone').value = w.contact?.phone || '';
-                document.getElementById('whEmail').value = w.contact?.email || '';
-                document.getElementById('whCapacity').value = w.capacity?.total || 0;
-                document.getElementById('whStatus').value = w.status || 'active';
-                document.getElementById('whOpen').value = w.operatingHours?.open || '08:00';
-                document.getElementById('whClose').value = w.operatingHours?.close || '18:00';
-                document.getElementById('warehouseModal').style.display = 'flex';
-            } catch (err) {
-                showToast('Error loading warehouse', 'error');
-            }
-        }
-
-        async function deleteWarehouse(warehouseId, warehouseName) {
-            if (!confirm(`Delete warehouse "${warehouseName}"? This will remove all its data.`)) return;
-            
-            try {
-                const res = await fetch(`https://tamyokiy-backend-1.onrender.com/api/warehouse/warehouses/${warehouseId}`, {
-                    method: 'DELETE',
-                    headers: { 'Authorization': `Bearer ${token}` }
-                });
-                const data = await res.json();
-                if (data.success) {
-                    showToast('✅ Warehouse deleted', 'success');
-                    loadWarehouseTab();
-                } else {
-                    showToast('❌ ' + data.message, 'error');
-                }
-            } catch (err) {
-                showToast('❌ Connection error', 'error');
-            }
-        }
-
-        function showReceiveShipmentModal(warehouseId) {
-            document.getElementById('receiveWarehouseId').value = warehouseId;
-            document.getElementById('receiveShipmentForm').reset();
-            document.getElementById('receiveShipmentModal').style.display = 'flex';
-        }
-
-        function closeReceiveShipmentModal() {
-            document.getElementById('receiveShipmentModal').style.display = 'none';
-        }
-
-        document.getElementById('receiveShipmentForm').addEventListener('submit', async function(e) {
-            e.preventDefault();
-            
-            const warehouseId = document.getElementById('receiveWarehouseId').value;
-            const data = {
-                trackingNumber: document.getElementById('receiveTracking').value.trim(),
-                warehouseCode: document.getElementById('whCode')?.value || 'WH001',
-                location: {
-                    aisle: document.getElementById('receiveAisle').value || null,
-                    shelf: document.getElementById('receiveShelf').value || null,
-                    bin: document.getElementById('receiveBin').value || null
-                },
-                notes: document.getElementById('receiveNotes').value || null
-            };
-            
-            if (!data.trackingNumber) {
-                showToast('Please enter a tracking number', 'error');
-                return;
-            }
-            
-            try {
-                const whRes = await fetch(`https://tamyokiy-backend-1.onrender.com/api/warehouse/warehouses/${warehouseId}`, {
-                    headers: { 'Authorization': `Bearer ${token}` }
-                });
-                const whData = await whRes.json();
-                if (whData.success) {
-                    data.warehouseCode = whData.warehouse.code;
-                }
-                
-                const res = await fetch('https://tamyokiy-backend-1.onrender.com/api/warehouse/inventory/receive', {
-                    method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/json',
-                        'Authorization': `Bearer ${token}`
-                    },
-                    body: JSON.stringify(data)
-                });
-                const result = await res.json();
-                if (result.success) {
-                    showToast(`✅ ${result.message}`, 'success');
-                    closeReceiveShipmentModal();
-                    loadWarehouseInventory();
-                    loadWarehouseStats();
-                    loadWarehouses();
-                } else {
-                    showToast('❌ ' + result.message, 'error');
-                }
-            } catch (err) {
-                showToast('❌ Connection error', 'error');
-            }
-        });
-
-        // ===== INIT =====
+        // ================================================================
+        // INIT
+        // ================================================================
         fetchStats();
         fetchShipments();
         updateUnreadMessageCount();
+        refreshAssignmentStats();
+        loadAssignmentLogs();
 
-        // ===== CLOSE QR MODAL ON ESC =====
+        // Refresh assignment logs every 30 seconds
+        setInterval(() => {
+            if (document.getElementById('assignmentLogs')?.classList.contains('active')) {
+                loadAssignmentLogs();
+            }
+            if (document.getElementById('assignment')?.classList.contains('active')) {
+                refreshAssignmentStats();
+            }
+        }, 30000);
+
         document.addEventListener('keydown', function(e) {
             if (e.key === 'Escape') {
                 closeQRModal();
                 closeWarehouseModal();
                 closeReceiveShipmentModal();
+                closeApproveInsuranceModal();
+                closeRejectInsuranceModal();
+                closeDeleteInsuranceModal();
             }
         });
 
-        // ===== CLOSE MODALS ON OUTSIDE CLICK =====
         document.addEventListener('click', function(e) {
             const qrModal = document.getElementById('qrModal');
             if (qrModal && e.target === qrModal) {
@@ -4871,7 +5861,25 @@
             if (receiveModal && e.target === receiveModal) {
                 closeReceiveShipmentModal();
             }
+            const approveInsModal = document.getElementById('approveInsuranceModal');
+            if (approveInsModal && e.target === approveInsModal) {
+                closeApproveInsuranceModal();
+            }
+            const rejectInsModal = document.getElementById('rejectInsuranceModal');
+            if (rejectInsModal && e.target === rejectInsModal) {
+                closeRejectInsuranceModal();
+            }
+            const deleteInsModal = document.getElementById('deleteInsuranceModal');
+            if (deleteInsModal && e.target === deleteInsModal) {
+                closeDeleteInsuranceModal();
+            }
         });
+
+        console.log('🧠 Auto-Assignment Panel Loaded!');
+        console.log('📋 Assignment Logs Loaded!');
+        console.log('✅ Rejected assignments can be viewed and reset by admin!');
+        console.log('🛡️ Insurance Claims Panel Loaded with Description Modals!');
+        console.log('✅ Tab functionality fixed!');
     </script>
 </body>
 </html>

@@ -9,105 +9,494 @@
     <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
     <link rel="stylesheet" href="css/style.css">
     <style>
+        /* ===== REGISTRATION PAGE STYLES ===== */
         .auth-section {
             min-height: 100vh;
             display: flex;
             align-items: center;
-            padding-top: 80px;
+            justify-content: center;
+            padding: 100px 20px 60px;
             position: relative;
         }
-        .auth-card {
+
+        .register-container {
             max-width: 550px;
-            margin: 0 auto;
-            padding: 50px;
-            background: rgba(20, 20, 30, 0.85);
-            backdrop-filter: blur(12px);
+            width: 100%;
+            padding: 40px 45px;
+            background: rgba(20, 20, 30, 0.92);
+            backdrop-filter: blur(16px);
             border-radius: 24px;
-            border: 1px solid rgba(212, 175, 55, 0.3);
+            border: 1px solid rgba(212, 175, 55, 0.25);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
             position: relative;
             z-index: 2;
         }
-        .auth-card h2 {
+
+        .register-container h2 {
             text-align: center;
-            margin-bottom: 30px;
             color: #D4AF37;
             font-size: 2rem;
+            font-weight: 800;
+            margin-bottom: 6px;
         }
-        .auth-input, .auth-select {
+
+        .register-container .subtitle {
+            text-align: center;
+            color: #888;
+            font-size: 0.9rem;
+            margin-bottom: 30px;
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        .form-group label {
+            display: block;
+            color: #e0e0e0;
+            font-size: 0.85rem;
+            font-weight: 500;
+            margin-bottom: 5px;
+        }
+
+        .form-group .required {
+            color: #ff6b6b;
+            margin-left: 2px;
+        }
+
+        .form-group input,
+        .form-group select {
             width: 100%;
-            padding: 14px 18px;
-            margin-bottom: 20px;
-            background: rgba(255, 255, 255, 0.08);
+            padding: 12px 16px;
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            border-radius: 10px;
+            color: #fff;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: #D4AF37;
+            background: rgba(212, 175, 55, 0.08);
+            box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.1);
+        }
+
+        .form-group input::placeholder {
+            color: #666;
+        }
+
+        .form-group select {
+            appearance: none;
+            cursor: pointer;
+            color: #e0e0e0;
+        }
+
+        .form-group select option {
+            background: #1a1a2e;
+            color: #e0e0e0;
+        }
+
+        .form-group small {
+            display: block;
+            margin-top: 4px;
+            color: #666;
+            font-size: 0.7rem;
+        }
+
+        /* ===== PHONE INPUT WITH COUNTRY CODE ===== */
+        .phone-input-group {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+        }
+
+        .phone-input-group .country-select {
+            width: 140px;
+            min-width: 140px;
+            padding: 12px 10px;
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            border-radius: 10px;
+            color: #fff;
+            font-size: 0.85rem;
+            cursor: pointer;
+            font-family: 'Inter', sans-serif;
+            flex-shrink: 0;
+        }
+
+        .phone-input-group .country-select:focus {
+            outline: none;
+            border-color: #D4AF37;
+            background: rgba(212, 175, 55, 0.08);
+        }
+
+        .phone-input-group .country-select option {
+            background: #1a1a2e;
+            color: #e0e0e0;
+            padding: 8px;
+        }
+
+        .phone-input-group input {
+            flex: 1;
+        }
+
+        /* ===== OTP INPUT ===== */
+        .otp-input-group {
+            display: flex;
+            gap: 8px;
+            justify-content: center;
+            margin: 10px 0;
+        }
+
+        .otp-input {
+            width: 45px;
+            height: 50px;
+            text-align: center;
+            font-size: 1.2rem;
+            font-weight: 700;
+            background: rgba(255, 255, 255, 0.06);
             border: 1px solid rgba(212, 175, 55, 0.3);
-            border-radius: 12px;
-            color: white;
-            font-size: 1rem;
+            border-radius: 10px;
+            color: #fff;
             transition: all 0.3s ease;
         }
-        .auth-input:focus, .auth-select:focus {
+
+        .otp-input:focus {
             outline: none;
             border-color: #D4AF37;
             background: rgba(212, 175, 55, 0.12);
+            box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.15);
         }
-        .auth-input::placeholder {
-            color: #888;
+
+        .otp-input.filled {
+            border-color: #4caf50;
+            background: rgba(76, 175, 80, 0.1);
         }
-        .auth-select option {
-            background: #1a1a2e;
+
+        .otp-input.filled-email {
+            border-color: #2196F3;
+            background: rgba(33, 150, 243, 0.1);
+        }
+
+        .otp-input.verified {
+            border-color: #4caf50;
+            background: rgba(76, 175, 80, 0.15);
+            pointer-events: none;
+        }
+
+        /* ===== BUTTONS ===== */
+        .btn-gold {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(135deg, #D4AF37, #FFD700);
+            color: #050505;
+            border: none;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 6px;
+        }
+
+        .btn-gold:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 30px rgba(212, 175, 55, 0.3);
+        }
+
+        .btn-gold:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .btn-send-otp {
+            width: 100%;
+            padding: 12px;
+            background: transparent;
+            border: 2px solid;
+            border-radius: 40px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-bottom: 10px;
+        }
+
+        .btn-send-otp:hover {
+            transform: translateY(-2px);
+        }
+
+        .btn-send-otp:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .btn-send-otp.email {
+            border-color: #2196F3;
+            color: #2196F3;
+        }
+
+        .btn-send-otp.email:hover {
+            background: rgba(33, 150, 243, 0.1);
+            box-shadow: 0 8px 30px rgba(33, 150, 243, 0.15);
+        }
+
+        .btn-send-otp.phone {
+            border-color: #4caf50;
+            color: #4caf50;
+        }
+
+        .btn-send-otp.phone:hover {
+            background: rgba(76, 175, 80, 0.1);
+            box-shadow: 0 8px 30px rgba(76, 175, 80, 0.15);
+        }
+
+        .btn-verify-email {
+            padding: 12px;
+            background: linear-gradient(135deg, #2196F3, #1565C0);
+            border: none;
+            border-radius: 40px;
             color: white;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
         }
-        .auth-link {
+
+        .btn-verify-email:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 30px rgba(33, 150, 243, 0.3);
+        }
+
+        .btn-verify-email:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .btn-resend-email {
+            padding: 12px;
+            background: transparent;
+            border: 1px solid rgba(33, 150, 243, 0.3);
+            border-radius: 40px;
+            color: #2196F3;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-resend-email:hover {
+            background: rgba(33, 150, 243, 0.1);
+        }
+
+        .btn-resend-email:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .btn-verify-phone {
+            padding: 12px;
+            background: linear-gradient(135deg, #4caf50, #2e7d32);
+            border: none;
+            border-radius: 40px;
+            color: white;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-verify-phone:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 30px rgba(76, 175, 80, 0.3);
+        }
+
+        .btn-verify-phone:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .btn-resend-phone {
+            padding: 12px;
+            background: transparent;
+            border: 1px solid rgba(76, 175, 80, 0.3);
+            border-radius: 40px;
+            color: #4caf50;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-resend-phone:hover {
+            background: rgba(76, 175, 80, 0.1);
+        }
+
+        .btn-resend-phone:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        /* ===== OTP SECTIONS ===== */
+        #emailOtpSection,
+        #phoneOtpSection {
+            display: none;
+            margin-top: 20px;
+            padding: 20px;
+            border-radius: 12px;
+            animation: slideDown 0.3s ease;
+        }
+
+        #emailOtpSection.show {
+            display: block;
+            background: rgba(33, 150, 243, 0.05);
+            border: 1px solid rgba(33, 150, 243, 0.2);
+        }
+
+        #phoneOtpSection.show {
+            display: block;
+            background: rgba(76, 175, 80, 0.05);
+            border: 1px solid rgba(76, 175, 80, 0.2);
+        }
+
+        #emailOtpSection h4 {
+            color: #2196F3;
             text-align: center;
-            margin-top: 25px;
+            margin-bottom: 10px;
         }
-        .auth-link a {
+
+        #phoneOtpSection h4 {
+            color: #4caf50;
+            text-align: center;
+            margin-bottom: 10px;
+        }
+
+        #emailOtpSection p,
+        #phoneOtpSection p {
+            color: #888;
+            text-align: center;
+            font-size: 0.85rem;
+            margin-bottom: 15px;
+        }
+
+        #emailOtpSection p strong,
+        #phoneOtpSection p strong {
             color: #D4AF37;
-            text-decoration: none;
         }
+
+        /* ===== VERIFIED BADGES ===== */
+        .verified-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-top: 6px;
+        }
+
+        .verified-badge i {
+            font-size: 1rem;
+        }
+
+        .verified-badge.email {
+            color: #2196F3;
+        }
+
+        .verified-badge.phone {
+            color: #4caf50;
+        }
+
+        /* ===== TIMER ===== */
+        #emailOtpTimer,
+        #phoneOtpTimer {
+            text-align: center;
+            color: #888;
+            font-size: 0.75rem;
+            margin-top: 10px;
+        }
+
+        /* ===== PASSWORD STRENGTH ===== */
+        .password-strength {
+            height: 4px;
+            border-radius: 4px;
+            margin-top: 6px;
+            background: rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .password-strength .bar {
+            height: 100%;
+            border-radius: 4px;
+            transition: width 0.3s ease, background 0.3s ease;
+            width: 0%;
+        }
+
+        .password-strength-text {
+            font-size: 0.7rem;
+            color: #666;
+            margin-top: 3px;
+        }
+
+        /* ===== DRIVER FIELDS ===== */
         .driver-fields {
             display: none;
-            animation: slideDown 0.4s ease;
-            padding: 15px;
-            background: rgba(212, 175, 55, 0.05);
-            border-radius: 16px;
-            margin-bottom: 10px;
-            border: 1px solid rgba(212, 175, 55, 0.2);
+            padding: 16px;
+            background: rgba(212, 175, 55, 0.06);
+            border-radius: 12px;
+            border: 1px solid rgba(212, 175, 55, 0.15);
+            margin-top: 6px;
+            animation: slideDown 0.3s ease;
         }
+
         .driver-fields.show {
             display: block;
         }
+
         .driver-fields h4 {
             color: #D4AF37;
-            margin-bottom: 15px;
-            font-size: 0.9rem;
+            font-size: 0.85rem;
+            margin-bottom: 12px;
             display: flex;
             align-items: center;
             gap: 8px;
         }
+
+        /* ===== ANIMATIONS ===== */
         @keyframes slideDown {
             from {
                 opacity: 0;
-                transform: translateY(-20px);
+                transform: translateY(-12px);
             }
             to {
                 opacity: 1;
                 transform: translateY(0);
             }
         }
-        .role-badge {
-            display: inline-block;
-            padding: 4px 12px;
-            border-radius: 20px;
-            font-size: 0.7rem;
-            margin-left: 10px;
-        }
-        .role-client {
-            background: rgba(33, 150, 243, 0.2);
-            color: #2196F3;
-        }
-        .role-driver {
-            background: rgba(76, 175, 80, 0.2);
-            color: #4caf50;
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 480px) {
+            .register-container {
+                padding: 30px 20px;
+            }
+            .register-container h2 {
+                font-size: 1.6rem;
+            }
+            .phone-input-group {
+                flex-direction: column;
+                gap: 10px;
+            }
+            .phone-input-group .country-select {
+                width: 100%;
+                min-width: unset;
+            }
+            .otp-input {
+                width: 38px;
+                height: 44px;
+                font-size: 1rem;
+            }
         }
     </style>
 </head>
@@ -115,6 +504,7 @@
     <div class="mouse-glow" id="mouseGlow"></div>
     <div id="particles"></div>
 
+    <!-- ===== NAVIGATION ===== -->
     <nav class="clean-nav">
         <div class="nav-container">
             <div class="nav-brand">
@@ -133,59 +523,190 @@
                 <a href="tracking-public.html" class="nav-link"><i class="fas fa-map-marker-alt"></i> Track</a>
                 <a href="dashboard.html" class="nav-link"><i class="fas fa-tachometer-alt"></i> Dashboard</a>
                 <a href="gps-map.html" class="nav-link"><i class="fas fa-map"></i> GPS Map</a>
-                <a href="forecast.html" class="nav-link" id="forecastNavLink"><i class="fas fa-chart-line"></i> Forecast</a>
-                <a href="profile.html" class="nav-link" id="profileNavLink"><i class="fas fa-user"></i> Profile</a>
-                <a href="admin.html" class="nav-link" id="adminNavLink"><i class="fas fa-crown"></i> Admin</a>
                 <a href="#" id="authNavLink" class="nav-link"><i class="fas fa-sign-in-alt"></i> Login</a>
                 <span id="userNameDisplay" style="display: none;"></span>
             </div>
         </div>
     </nav>
 
+    <!-- ===== REGISTRATION SECTION ===== -->
     <section class="auth-section">
         <video class="video-bg" autoplay muted loop playsinline>
             <source src="home.mp4" type="video/mp4">
         </video>
         <div class="overlay"></div>
-        <div class="container">
-            <div class="auth-card" data-aos="fade-up">
-                <h2><i class="fas fa-user-plus"></i> Create Account</h2>
-                <form id="registerForm">
-                    <select id="regRole" class="auth-select" required>
-                        <option value="client">📦 Register as Client - Ship packages</option>
-                        <option value="driver">🚚 Register as Driver - Deliver packages</option>
+
+        <div class="register-container" data-aos="fade-up">
+            <h2><i class="fas fa-user-plus"></i> Create Account</h2>
+            <p class="subtitle">Join TAMYOKIY Logistics today</p>
+
+            <form id="registerForm">
+                <!-- ===== FULL NAME ===== -->
+                <div class="form-group">
+                    <label>Full Name <span class="required">*</span></label>
+                    <input type="text" id="name" placeholder="John Doe" required>
+                </div>
+
+                <!-- ===== EMAIL ===== -->
+                <div class="form-group">
+                    <label>Email Address <span class="required">*</span></label>
+                    <input type="email" id="email" placeholder="john@example.com" required>
+                    <div id="emailVerifiedStatus"></div>
+                </div>
+
+                <!-- ===== SEND EMAIL OTP BUTTON ===== -->
+                <button type="button" onclick="sendEmailOTP()" id="sendEmailOtpBtn" class="btn-send-otp email">
+                    <i class="fas fa-envelope"></i> Verify Email
+                </button>
+
+                <!-- ===== EMAIL OTP VERIFICATION SECTION ===== -->
+                <div id="emailOtpSection">
+                    <h4><i class="fas fa-shield-alt"></i> Verify Your Email</h4>
+                    <p>
+                        We've sent a 6-digit code to <strong id="displayEmail"></strong>
+                    </p>
+                    <div class="otp-input-group">
+                        <input type="text" id="emailOtp1" maxlength="1" class="otp-input" oninput="moveToNextEmail(this, 'emailOtp2')" onkeydown="handleOtpDelete(event, this)">
+                        <input type="text" id="emailOtp2" maxlength="1" class="otp-input" oninput="moveToNextEmail(this, 'emailOtp3')" onkeydown="handleOtpDelete(event, this)">
+                        <input type="text" id="emailOtp3" maxlength="1" class="otp-input" oninput="moveToNextEmail(this, 'emailOtp4')" onkeydown="handleOtpDelete(event, this)">
+                        <input type="text" id="emailOtp4" maxlength="1" class="otp-input" oninput="moveToNextEmail(this, 'emailOtp5')" onkeydown="handleOtpDelete(event, this)">
+                        <input type="text" id="emailOtp5" maxlength="1" class="otp-input" oninput="moveToNextEmail(this, 'emailOtp6')" onkeydown="handleOtpDelete(event, this)">
+                        <input type="text" id="emailOtp6" maxlength="1" class="otp-input" oninput="moveToNextEmail(this, null)" onkeydown="handleOtpDelete(event, this)">
+                    </div>
+                    <div style="display: flex; gap: 10px; margin-top: 15px;">
+                        <button onclick="verifyEmailOTP()" id="verifyEmailOtpBtn" class="btn-verify-email" style="flex:1;">
+                            <i class="fas fa-check"></i> Verify Email
+                        </button>
+                        <button onclick="resendEmailOTP()" id="resendEmailOtpBtn" class="btn-resend-email" style="flex:1;">
+                            <i class="fas fa-sync-alt"></i> Resend
+                        </button>
+                    </div>
+                    <p id="emailOtpTimer">
+                        ⏳ Resend available in <span id="emailTimerCount">120</span>s
+                    </p>
+                </div>
+
+                <!-- ===== 📱 PHONE NUMBER WITH COUNTRY CODE ===== -->
+                <div class="form-group">
+                    <label><i class="fas fa-phone"></i> Phone Number <span class="required">*</span></label>
+                    <div class="phone-input-group">
+                        <select id="countryCode" class="country-select">
+                            <option value="+251" data-flag="🇪🇹">🇪🇹 Ethiopia (+251)</option>
+                            <option value="+1" data-flag="🇺🇸">🇺🇸 USA (+1)</option>
+                            <option value="+44" data-flag="🇬🇧">🇬🇧 UK (+44)</option>
+                            <option value="+1" data-flag="🇨🇦">🇨🇦 Canada (+1)</option>
+                            <option value="+971" data-flag="🇦🇪">🇦🇪 UAE (+971)</option>
+                            <option value="+966" data-flag="🇸🇦">🇸🇦 Saudi (+966)</option>
+                            <option value="+20" data-flag="🇪🇬">🇪🇬 Egypt (+20)</option>
+                            <option value="+91" data-flag="🇮🇳">🇮🇳 India (+91)</option>
+                            <option value="+61" data-flag="🇦🇺">🇦🇺 Australia (+61)</option>
+                            <option value="+49" data-flag="🇩🇪">🇩🇪 Germany (+49)</option>
+                            <option value="+33" data-flag="🇫🇷">🇫🇷 France (+33)</option>
+                            <option value="+39" data-flag="🇮🇹">🇮🇹 Italy (+39)</option>
+                            <option value="+34" data-flag="🇪🇸">🇪🇸 Spain (+34)</option>
+                            <option value="+55" data-flag="🇧🇷">🇧🇷 Brazil (+55)</option>
+                            <option value="+27" data-flag="🇿🇦">🇿🇦 South Africa (+27)</option>
+                            <option value="+254" data-flag="🇰🇪">🇰🇪 Kenya (+254)</option>
+                            <option value="+256" data-flag="🇺🇬">🇺🇬 Uganda (+256)</option>
+                            <option value="+255" data-flag="🇹🇿">🇹🇿 Tanzania (+255)</option>
+                            <option value="+250" data-flag="🇷🇼">🇷🇼 Rwanda (+250)</option>
+                        </select>
+                        <input type="tel" id="phone" placeholder="900 000 000" required>
+                    </div>
+                    <small style="color: #666; font-size: 0.7rem;">
+                        ⚠️ A verification code will be sent to this number
+                    </small>
+                    <div id="phoneVerifiedStatus"></div>
+                </div>
+
+                <!-- ===== SEND PHONE OTP BUTTON ===== -->
+                <button type="button" onclick="sendPhoneOTP()" id="sendPhoneOtpBtn" class="btn-send-otp phone">
+                    <i class="fas fa-sms"></i> Verify Phone
+                </button>
+
+                <!-- ===== PHONE OTP VERIFICATION SECTION ===== -->
+                <div id="phoneOtpSection">
+                    <h4><i class="fas fa-shield-alt"></i> Verify Your Phone</h4>
+                    <p>
+                        We've sent a 6-digit code to <strong id="displayPhone"></strong>
+                    </p>
+                    <div class="otp-input-group">
+                        <input type="text" id="phoneOtp1" maxlength="1" class="otp-input" oninput="moveToNextPhone(this, 'phoneOtp2')" onkeydown="handleOtpDelete(event, this)">
+                        <input type="text" id="phoneOtp2" maxlength="1" class="otp-input" oninput="moveToNextPhone(this, 'phoneOtp3')" onkeydown="handleOtpDelete(event, this)">
+                        <input type="text" id="phoneOtp3" maxlength="1" class="otp-input" oninput="moveToNextPhone(this, 'phoneOtp4')" onkeydown="handleOtpDelete(event, this)">
+                        <input type="text" id="phoneOtp4" maxlength="1" class="otp-input" oninput="moveToNextPhone(this, 'phoneOtp5')" onkeydown="handleOtpDelete(event, this)">
+                        <input type="text" id="phoneOtp5" maxlength="1" class="otp-input" oninput="moveToNextPhone(this, 'phoneOtp6')" onkeydown="handleOtpDelete(event, this)">
+                        <input type="text" id="phoneOtp6" maxlength="1" class="otp-input" oninput="moveToNextPhone(this, null)" onkeydown="handleOtpDelete(event, this)">
+                    </div>
+                    <div style="display: flex; gap: 10px; margin-top: 15px;">
+                        <button onclick="verifyPhoneOTP()" id="verifyPhoneOtpBtn" class="btn-verify-phone" style="flex:1;">
+                            <i class="fas fa-check"></i> Verify Phone
+                        </button>
+                        <button onclick="resendPhoneOTP()" id="resendPhoneOtpBtn" class="btn-resend-phone" style="flex:1;">
+                            <i class="fas fa-sync-alt"></i> Resend
+                        </button>
+                    </div>
+                    <p id="phoneOtpTimer">
+                        ⏳ Resend available in <span id="phoneTimerCount">120</span>s
+                    </p>
+                </div>
+
+                <!-- ===== PASSWORD ===== -->
+                <div class="form-group">
+                    <label>Password <span class="required">*</span></label>
+                    <input type="password" id="password" placeholder="Min 6 characters" required minlength="6">
+                    <div class="password-strength">
+                        <div class="bar" id="passwordStrengthBar"></div>
+                    </div>
+                    <div class="password-strength-text" id="passwordStrengthText">Enter a strong password</div>
+                </div>
+
+                <!-- ===== CONFIRM PASSWORD ===== -->
+                <div class="form-group">
+                    <label>Confirm Password <span class="required">*</span></label>
+                    <input type="password" id="confirmPassword" placeholder="Confirm your password" required>
+                </div>
+
+                <!-- ===== ROLE SELECTION ===== -->
+                <div class="form-group">
+                    <label>Role</label>
+                    <select id="role">
+                        <option value="client">👤 Client - Ship packages</option>
+                        <option value="driver">🚚 Driver - Deliver packages</option>
                     </select>
-                    
-                    <input type="text" id="regName" class="auth-input" placeholder="Full Name" required>
-                    <input type="email" id="regEmail" class="auth-input" placeholder="Email Address" required>
-                    <input type="password" id="regPassword" class="auth-input" placeholder="Password (min 6 characters)" required>
-                    <input type="password" id="regConfirm" class="auth-input" placeholder="Confirm Password" required>
-                    
-                    <div id="driverFields" class="driver-fields">
-                        <h4><i class="fas fa-truck"></i> Driver Information</h4>
-                        <input type="tel" id="regPhone" class="auth-input" placeholder="📞 Phone Number">
-                        <input type="text" id="regLicense" class="auth-input" placeholder="📋 License Number">
-                        <select id="regVehicle" class="auth-select">
-                            <option value="">🚗 Select Vehicle Type</option>
-                            <option value="bike">🏍️ Motorcycle/Bike</option>
+                </div>
+
+                <!-- ===== DRIVER FIELDS ===== -->
+                <div id="driverFields" class="driver-fields">
+                    <h4><i class="fas fa-truck"></i> Driver Information</h4>
+                    <div class="form-group">
+                        <label>License Number <span class="required">*</span></label>
+                        <input type="text" id="licenseNumber" placeholder="DL-123456">
+                    </div>
+                    <div class="form-group">
+                        <label>Vehicle Type <span class="required">*</span></label>
+                        <select id="vehicleType">
+                            <option value="">Select vehicle type</option>
+                            <option value="bike">🏍️ Motorcycle / Bike</option>
                             <option value="car">🚗 Car</option>
                             <option value="van">🚐 Van</option>
                             <option value="truck">🚚 Truck</option>
                             <option value="heavy_truck">🚛 Heavy Truck</option>
                         </select>
                     </div>
-                    
-                    <button type="submit" class="btn-gold" style="width:100%;">Register →</button>
-                </form>
-                <div class="auth-link">
-                    <p>Already have an account? <a href="login.html">Login here</a></p>
                 </div>
-            </div>
+
+                <button type="submit" class="btn-gold" id="registerBtn">
+                    <i class="fas fa-user-plus"></i> Create Account
+                </button>
+            </form>
+
+            <p class="login-link">Already have an account? <a href="login.html">Login here</a></p>
         </div>
     </section>
 
+    <!-- ===== FOOTER ===== -->
     <div class="gold-divider">━━━━━━━━━━━━ ✦ ━━━━━━━━━━━━</div>
-
     <footer>
         <div class="footer-slogan">WE MOVE FREIGHT. YOU MOVE FORWARD.</div>
         <p>TAMYOKIY Logistics Inc. © 2026 | Built on Trust. Powered by Precision. Driven by Excellence.</p>
@@ -202,97 +723,774 @@
     <script src="js/script.js"></script>
     <script>
         AOS.init();
-        
-        // ✅ REMOVED: API_BASE_URL is already defined in script.js
-        // Using the global API_BASE_URL from script.js
-        
-        const roleSelect = document.getElementById('regRole');
-        const driverFields = document.getElementById('driverFields');
-        
-        roleSelect.addEventListener('change', function() {
+
+        // ============================================================
+        // 📝 REGISTER USER - WITH EMAIL & PHONE OTP VERIFICATION
+        // ============================================================
+
+        const API_BASE_URL = 'http://localhost:5000/api';
+        let emailVerified = false;
+        let phoneVerified = false;
+        let emailTimer = null;
+        let phoneTimer = null;
+        let emailTimerCount = 120;
+        let phoneTimerCount = 120;
+        let emailOtpToken = null;
+        let phoneOtpToken = null;
+
+        // ============================================================
+        // 🔄 TOGGLE DRIVER FIELDS
+        // ============================================================
+        document.getElementById('role').addEventListener('change', function() {
+            const driverFields = document.getElementById('driverFields');
             if (this.value === 'driver') {
                 driverFields.classList.add('show');
+                document.getElementById('licenseNumber').required = true;
+                document.getElementById('vehicleType').required = true;
             } else {
                 driverFields.classList.remove('show');
+                document.getElementById('licenseNumber').required = false;
+                document.getElementById('vehicleType').required = false;
             }
         });
-        
+
+        // ============================================================
+        // 🔐 PASSWORD STRENGTH INDICATOR
+        // ============================================================
+        document.getElementById('password').addEventListener('input', function() {
+            const password = this.value;
+            const bar = document.getElementById('passwordStrengthBar');
+            const text = document.getElementById('passwordStrengthText');
+
+            let strength = 0;
+            let message = '';
+
+            if (password.length >= 6) strength += 20;
+            if (password.length >= 10) strength += 20;
+            if (/[a-z]/.test(password) && /[A-Z]/.test(password)) strength += 20;
+            if (/\d/.test(password)) strength += 20;
+            if (/[^a-zA-Z0-9]/.test(password)) strength += 20;
+
+            if (strength === 0) {
+                message = 'Enter a strong password';
+                bar.style.background = '#666';
+            } else if (strength < 40) {
+                message = 'Weak password';
+                bar.style.background = '#ff6b6b';
+            } else if (strength < 60) {
+                message = 'Fair password';
+                bar.style.background = '#ffa500';
+            } else if (strength < 80) {
+                message = 'Good password';
+                bar.style.background = '#4caf50';
+            } else {
+                message = 'Strong password 💪';
+                bar.style.background = '#2ecc71';
+            }
+
+            bar.style.width = strength + '%';
+            text.textContent = message;
+            text.style.color = bar.style.background;
+        });
+
+        // ============================================================
+        // 📧 EMAIL OTP FUNCTIONS
+        // ============================================================
+
+        // ===== MOVE TO NEXT EMAIL OTP INPUT =====
+        function moveToNextEmail(current, nextId) {
+            if (current.value.length === 1) {
+                current.classList.add('filled-email');
+                if (nextId) {
+                    document.getElementById(nextId).focus();
+                } else {
+                    const allFilled = ['emailOtp1', 'emailOtp2', 'emailOtp3', 'emailOtp4', 'emailOtp5', 'emailOtp6']
+                        .every(id => document.getElementById(id).value.length === 1);
+                    if (allFilled) {
+                        verifyEmailOTP();
+                    }
+                }
+            } else {
+                current.classList.remove('filled-email');
+            }
+        }
+
+        // ===== HANDLE OTP DELETE KEY =====
+        function handleOtpDelete(event, current) {
+            if (event.key === 'Backspace' && current.value === '') {
+                const prevInput = current.previousElementSibling;
+                if (prevInput && prevInput.classList.contains('otp-input')) {
+                    prevInput.focus();
+                    prevInput.value = '';
+                    prevInput.classList.remove('filled');
+                    prevInput.classList.remove('filled-email');
+                }
+            }
+        }
+
+        // ============================================================
+        // 📧 SEND EMAIL OTP - FIXED
+        // ============================================================
+        async function sendEmailOTP() {
+            const emailInput = document.getElementById('email');
+            const email = emailInput ? emailInput.value.trim() : '';
+            
+            console.log('📧 Sending OTP to email:', email);
+            
+            if (!email || !email.includes('@')) {
+                showToast('Please enter a valid email address', 'error');
+                return;
+            }
+
+            const sendBtn = document.getElementById('sendEmailOtpBtn');
+            sendBtn.disabled = true;
+            sendBtn.innerHTML = '<i class="fas fa-spinner fa-pulse"></i> Sending...';
+
+            try {
+                const res = await fetch(`${API_BASE_URL}/auth/send-email-otp`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ email: email })
+                });
+
+                const data = await res.json();
+                console.log('📥 Send Email Response:', data);
+
+                if (data.success) {
+                    emailOtpToken = data.token;
+                    console.log('✅ Email Token stored:', emailOtpToken);
+                    
+                    document.getElementById('displayEmail').textContent = email;
+                    document.getElementById('emailOtpSection').classList.add('show');
+                    startEmailTimer();
+                    showToast('📧 Verification code sent to your email!', 'success');
+                    
+                    if (data.otp) {
+                        const otpDigits = data.otp.split('');
+                        otpDigits.forEach((digit, index) => {
+                            const input = document.getElementById(`emailOtp${index + 1}`);
+                            if (input) {
+                                input.value = digit;
+                                input.classList.add('filled-email');
+                            }
+                        });
+                        console.log('✅ Email OTP auto-filled!');
+                    }
+                } else {
+                    showToast('❌ ' + data.message, 'error');
+                }
+            } catch (err) {
+                console.error('Send Email OTP error:', err);
+                showToast('❌ Connection error', 'error');
+            } finally {
+                sendBtn.disabled = false;
+                sendBtn.innerHTML = '<i class="fas fa-envelope"></i> Verify Email';
+            }
+        }
+
+        // ============================================================
+        // 📧 VERIFY EMAIL OTP - FIXED
+        // ============================================================
+        async function verifyEmailOTP() {
+            const otpInputs = document.querySelectorAll('#emailOtpSection .otp-input');
+            const code = Array.from(otpInputs).map(input => input.value).join('');
+            
+            console.log('🔵 Verifying Email OTP...');
+            console.log('📝 Code:', code);
+            console.log('🔑 Token:', emailOtpToken);
+            
+            if (code.length !== 6) {
+                showToast('Please enter the 6-digit code', 'error');
+                return;
+            }
+
+            // ✅ FIX: Get email from input field
+            const emailInput = document.getElementById('email');
+            const email = emailInput ? emailInput.value.trim() : '';
+            
+            console.log('📧 Email from input:', email);
+            
+            if (!email) {
+                showToast('Please enter your email address', 'error');
+                return;
+            }
+
+            const verifyBtn = document.getElementById('verifyEmailOtpBtn');
+            verifyBtn.disabled = true;
+            verifyBtn.innerHTML = '<i class="fas fa-spinner fa-pulse"></i> Verifying...';
+
+            try {
+                const res = await fetch(`${API_BASE_URL}/auth/verify-email-otp`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ 
+                        email: email,
+                        code: code,
+                        token: emailOtpToken
+                    })
+                });
+
+                const data = await res.json();
+                console.log('📥 Verify Email Response:', data);
+
+                if (data.success) {
+                    document.querySelectorAll('#emailOtpSection .otp-input').forEach(el => el.classList.add('verified'));
+                    emailVerified = true;
+                    showToast('✅ Email verified!', 'success');
+                    document.getElementById('emailOtpSection').style.borderColor = '#4caf50';
+                    document.getElementById('emailVerifiedStatus').innerHTML = `
+                        <div class="verified-badge email">
+                            <i class="fas fa-check-circle"></i> Email verified!
+                        </div>
+                    `;
+                    
+                    // Disable inputs
+                    ['emailOtp1', 'emailOtp2', 'emailOtp3', 'emailOtp4', 'emailOtp5', 'emailOtp6'].forEach(id => {
+                        document.getElementById(id).disabled = true;
+                    });
+                    document.getElementById('verifyEmailOtpBtn').disabled = true;
+                    document.getElementById('resendEmailOtpBtn').disabled = true;
+                    
+                    if (emailTimer) {
+                        clearInterval(emailTimer);
+                    }
+                } else {
+                    showToast('❌ ' + data.message, 'error');
+                }
+            } catch (err) {
+                console.error('Verify Email OTP error:', err);
+                showToast('❌ Connection error', 'error');
+            } finally {
+                verifyBtn.disabled = false;
+                verifyBtn.innerHTML = '<i class="fas fa-check"></i> Verify Email';
+            }
+        }
+
+        // ===== RESEND EMAIL OTP =====
+        async function resendEmailOTP() {
+            const resendBtn = document.getElementById('resendEmailOtpBtn');
+            resendBtn.disabled = true;
+            resendBtn.innerHTML = '<i class="fas fa-spinner fa-pulse"></i> Sending...';
+
+            try {
+                const emailInput = document.getElementById('email');
+                const email = emailInput ? emailInput.value.trim() : '';
+                
+                const res = await fetch(`${API_BASE_URL}/auth/send-email-otp`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ email: email })
+                });
+
+                const data = await res.json();
+
+                if (data.success) {
+                    emailOtpToken = data.token;
+                    console.log('✅ New Email Token stored:', emailOtpToken);
+                    showToast('✅ New verification code sent!', 'success');
+                    if (emailTimer) {
+                        clearInterval(emailTimer);
+                    }
+                    emailTimerCount = 120;
+                    document.getElementById('emailTimerCount').textContent = emailTimerCount;
+                    startEmailTimer();
+                    
+                    if (data.otp) {
+                        const otpDigits = data.otp.split('');
+                        otpDigits.forEach((digit, index) => {
+                            const input = document.getElementById(`emailOtp${index + 1}`);
+                            if (input) {
+                                input.value = digit;
+                                input.classList.add('filled-email');
+                            }
+                        });
+                        console.log('✅ Email OTP auto-filled!');
+                    }
+                } else {
+                    showToast('❌ ' + data.message, 'error');
+                }
+            } catch (err) {
+                console.error('Resend Email OTP error:', err);
+                showToast('❌ Connection error', 'error');
+            } finally {
+                resendBtn.disabled = false;
+                resendBtn.innerHTML = '<i class="fas fa-sync-alt"></i> Resend';
+            }
+        }
+
+        // ===== START EMAIL TIMER =====
+        function startEmailTimer() {
+            const timerDisplay = document.getElementById('emailTimerCount');
+            const resendBtn = document.getElementById('resendEmailOtpBtn');
+            
+            if (emailTimer) {
+                clearInterval(emailTimer);
+            }
+
+            emailTimerCount = 120;
+            timerDisplay.textContent = emailTimerCount;
+            resendBtn.disabled = true;
+
+            emailTimer = setInterval(() => {
+                emailTimerCount--;
+                timerDisplay.textContent = emailTimerCount;
+
+                if (emailTimerCount <= 0) {
+                    clearInterval(emailTimer);
+                    resendBtn.disabled = false;
+                    timerDisplay.textContent = '0';
+                }
+            }, 1000);
+        }
+
+        // ============================================================
+        // 📱 PHONE OTP FUNCTIONS
+        // ============================================================
+
+        // ===== MOVE TO NEXT PHONE OTP INPUT =====
+        function moveToNextPhone(current, nextId) {
+            if (current.value.length === 1) {
+                current.classList.add('filled');
+                if (nextId) {
+                    document.getElementById(nextId).focus();
+                } else {
+                    const allFilled = ['phoneOtp1', 'phoneOtp2', 'phoneOtp3', 'phoneOtp4', 'phoneOtp5', 'phoneOtp6']
+                        .every(id => document.getElementById(id).value.length === 1);
+                    if (allFilled) {
+                        verifyPhoneOTP();
+                    }
+                }
+            } else {
+                current.classList.remove('filled');
+            }
+        }
+
+        // ============================================================
+        // 📱 SEND PHONE OTP - FIXED
+        // ============================================================
+        async function sendPhoneOTP() {
+            const countryCode = document.getElementById('countryCode').value;
+            const phoneInput = document.getElementById('phone');
+            const phone = phoneInput ? phoneInput.value.replace(/\s/g, '') : '';
+            const fullPhone = countryCode + phone;
+            
+            console.log('📱 Sending OTP to phone:', fullPhone);
+            
+            if (!fullPhone || fullPhone.length < 10) {
+                showToast('Please enter a valid phone number', 'error');
+                return;
+            }
+
+            const sendBtn = document.getElementById('sendPhoneOtpBtn');
+            sendBtn.disabled = true;
+            sendBtn.innerHTML = '<i class="fas fa-spinner fa-pulse"></i> Sending...';
+
+            try {
+                const res = await fetch(`${API_BASE_URL}/auth/send-phone-otp`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ phone: fullPhone })
+                });
+
+                const data = await res.json();
+                console.log('📥 Send Phone Response:', data);
+
+                if (data.success) {
+                    phoneOtpToken = data.token;
+                    console.log('✅ Phone Token stored:', phoneOtpToken);
+                    
+                    document.getElementById('displayPhone').textContent = fullPhone;
+                    document.getElementById('phoneOtpSection').classList.add('show');
+                    startPhoneTimer();
+                    showToast('📱 Verification code sent to your phone!', 'success');
+                    
+                    if (data.otp) {
+                        const otpDigits = data.otp.split('');
+                        otpDigits.forEach((digit, index) => {
+                            const input = document.getElementById(`phoneOtp${index + 1}`);
+                            if (input) {
+                                input.value = digit;
+                                input.classList.add('filled');
+                            }
+                        });
+                        console.log('✅ Phone OTP auto-filled!');
+                    }
+                } else {
+                    showToast('❌ ' + data.message, 'error');
+                }
+            } catch (err) {
+                console.error('Send Phone OTP error:', err);
+                showToast('❌ Connection error', 'error');
+            } finally {
+                sendBtn.disabled = false;
+                sendBtn.innerHTML = '<i class="fas fa-sms"></i> Verify Phone';
+            }
+        }
+
+        // ============================================================
+        // 📱 VERIFY PHONE OTP - FIXED
+        // ============================================================
+        async function verifyPhoneOTP() {
+            const otpInputs = document.querySelectorAll('#phoneOtpSection .otp-input');
+            const code = Array.from(otpInputs).map(input => input.value).join('');
+            
+            console.log('🔵 Verifying Phone OTP...');
+            console.log('📝 Code:', code);
+            console.log('🔑 Token:', phoneOtpToken);
+            
+            if (code.length !== 6) {
+                showToast('Please enter the 6-digit code', 'error');
+                return;
+            }
+
+            const countryCode = document.getElementById('countryCode').value;
+            const phoneInput = document.getElementById('phone');
+            const phone = phoneInput ? phoneInput.value.replace(/\s/g, '') : '';
+            const fullPhone = countryCode + phone;
+            
+            console.log('📱 Full phone:', fullPhone);
+            
+            if (!fullPhone || fullPhone.length < 10) {
+                showToast('Please enter a valid phone number', 'error');
+                return;
+            }
+
+            const verifyBtn = document.getElementById('verifyPhoneOtpBtn');
+            verifyBtn.disabled = true;
+            verifyBtn.innerHTML = '<i class="fas fa-spinner fa-pulse"></i> Verifying...';
+
+            try {
+                const res = await fetch(`${API_BASE_URL}/auth/verify-phone-otp`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ 
+                        phone: fullPhone,
+                        code: code,
+                        token: phoneOtpToken
+                    })
+                });
+
+                const data = await res.json();
+                console.log('📥 Verify Phone Response:', data);
+
+                if (data.success) {
+                    document.querySelectorAll('#phoneOtpSection .otp-input').forEach(el => el.classList.add('verified'));
+                    phoneVerified = true;
+                    showToast('✅ Phone verified!', 'success');
+                    document.getElementById('phoneOtpSection').style.borderColor = '#4caf50';
+                    document.getElementById('phoneVerifiedStatus').innerHTML = `
+                        <div class="verified-badge phone">
+                            <i class="fas fa-check-circle"></i> Phone number verified!
+                        </div>
+                    `;
+                    
+                    ['phoneOtp1', 'phoneOtp2', 'phoneOtp3', 'phoneOtp4', 'phoneOtp5', 'phoneOtp6'].forEach(id => {
+                        document.getElementById(id).disabled = true;
+                    });
+                    document.getElementById('verifyPhoneOtpBtn').disabled = true;
+                    document.getElementById('resendPhoneOtpBtn').disabled = true;
+                    
+                    if (phoneTimer) {
+                        clearInterval(phoneTimer);
+                    }
+                } else {
+                    showToast('❌ ' + data.message, 'error');
+                }
+            } catch (err) {
+                console.error('Verify Phone OTP error:', err);
+                showToast('❌ Connection error', 'error');
+            } finally {
+                verifyBtn.disabled = false;
+                verifyBtn.innerHTML = '<i class="fas fa-check"></i> Verify Phone';
+            }
+        }
+
+        // ===== RESEND PHONE OTP =====
+        async function resendPhoneOTP() {
+            const resendBtn = document.getElementById('resendPhoneOtpBtn');
+            resendBtn.disabled = true;
+            resendBtn.innerHTML = '<i class="fas fa-spinner fa-pulse"></i> Sending...';
+
+            try {
+                const countryCode = document.getElementById('countryCode').value;
+                const phoneInput = document.getElementById('phone');
+                const phone = phoneInput ? phoneInput.value.replace(/\s/g, '') : '';
+                const fullPhone = countryCode + phone;
+                
+                const res = await fetch(`${API_BASE_URL}/auth/send-phone-otp`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ phone: fullPhone })
+                });
+
+                const data = await res.json();
+
+                if (data.success) {
+                    phoneOtpToken = data.token;
+                    console.log('✅ New Phone Token stored:', phoneOtpToken);
+                    showToast('✅ New verification code sent!', 'success');
+                    if (phoneTimer) {
+                        clearInterval(phoneTimer);
+                    }
+                    phoneTimerCount = 120;
+                    document.getElementById('phoneTimerCount').textContent = phoneTimerCount;
+                    startPhoneTimer();
+                    
+                    if (data.otp) {
+                        const otpDigits = data.otp.split('');
+                        otpDigits.forEach((digit, index) => {
+                            const input = document.getElementById(`phoneOtp${index + 1}`);
+                            if (input) {
+                                input.value = digit;
+                                input.classList.add('filled');
+                            }
+                        });
+                        console.log('✅ Phone OTP auto-filled!');
+                    }
+                } else {
+                    showToast('❌ ' + data.message, 'error');
+                }
+            } catch (err) {
+                console.error('Resend Phone OTP error:', err);
+                showToast('❌ Connection error', 'error');
+            } finally {
+                resendBtn.disabled = false;
+                resendBtn.innerHTML = '<i class="fas fa-sync-alt"></i> Resend';
+            }
+        }
+
+        // ===== START PHONE TIMER =====
+        function startPhoneTimer() {
+            const timerDisplay = document.getElementById('phoneTimerCount');
+            const resendBtn = document.getElementById('resendPhoneOtpBtn');
+            
+            if (phoneTimer) {
+                clearInterval(phoneTimer);
+            }
+
+            phoneTimerCount = 120;
+            timerDisplay.textContent = phoneTimerCount;
+            resendBtn.disabled = true;
+
+            phoneTimer = setInterval(() => {
+                phoneTimerCount--;
+                timerDisplay.textContent = phoneTimerCount;
+
+                if (phoneTimerCount <= 0) {
+                    clearInterval(phoneTimer);
+                    resendBtn.disabled = false;
+                    timerDisplay.textContent = '0';
+                }
+            }, 1000);
+        }
+
+        // ============================================================
+        // 📝 REGISTER FORM SUBMIT
+        // ============================================================
+
         document.getElementById('registerForm').addEventListener('submit', async (e) => {
             e.preventDefault();
-            
-            const role = document.getElementById('regRole').value;
-            const name = document.getElementById('regName').value;
-            const email = document.getElementById('regEmail').value;
-            const password = document.getElementById('regPassword').value;
-            const confirm = document.getElementById('regConfirm').value;
-            
-            if (password !== confirm) {
-                alert('❌ Passwords do not match');
+
+            // ✅ Check if email is verified
+            if (!emailVerified) {
+                showToast('⚠️ Please verify your email first', 'warning');
+                document.getElementById('emailOtpSection').scrollIntoView({ behavior: 'smooth' });
                 return;
             }
+
+            // ✅ Check if phone is verified
+            if (!phoneVerified) {
+                showToast('⚠️ Please verify your phone number first', 'warning');
+                document.getElementById('phoneOtpSection').scrollIntoView({ behavior: 'smooth' });
+                return;
+            }
+
+            const name = document.getElementById('name').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const countryCode = document.getElementById('countryCode').value;
+            const phoneInput = document.getElementById('phone').value.trim();
+            const password = document.getElementById('password').value;
+            const confirmPassword = document.getElementById('confirmPassword').value;
+            const role = document.getElementById('role').value;
+
+            // Format phone number
+            let phone = phoneInput.replace(/\s/g, '');
+            if (!phone.startsWith('+')) {
+                phone = countryCode + phone;
+            }
+
+            // ===== VALIDATION =====
+            if (!name || !email || !phone || !password) {
+                showToast('Please fill all required fields', 'error');
+                return;
+            }
+
+            if (password !== confirmPassword) {
+                showToast('Passwords do not match', 'error');
+                return;
+            }
+
             if (password.length < 6) {
-                alert('❌ Password must be at least 6 characters');
+                showToast('Password must be at least 6 characters', 'error');
                 return;
             }
-            if (!name || !email) {
-                alert('❌ Please fill all required fields');
-                return;
-            }
-            
-            let endpoint = `${API_BASE_URL}/auth/register`;
-            let bodyData = { name, email, password };
-            
+
+            // Validate driver fields if role is driver
             if (role === 'driver') {
-                const phone = document.getElementById('regPhone').value;
-                const licenseNumber = document.getElementById('regLicense').value;
-                const vehicleType = document.getElementById('regVehicle').value;
-                
-                if (!phone || !licenseNumber || !vehicleType) {
-                    alert('❌ Please fill all Driver Information fields (Phone, License, Vehicle)');
+                const licenseNumber = document.getElementById('licenseNumber').value.trim();
+                const vehicleType = document.getElementById('vehicleType').value;
+
+                if (!licenseNumber || !vehicleType) {
+                    showToast('Please fill all Driver Information fields (License, Vehicle)', 'error');
                     return;
                 }
-                
-                endpoint = `${API_BASE_URL}/auth/register-driver`;
-                bodyData = { name, email, password, phone, licenseNumber, vehicleType };
             }
-            
-            const submitBtn = document.querySelector('button[type="submit"]');
+
+            // ===== SUBMIT =====
+            const submitBtn = document.getElementById('registerBtn');
             const originalText = submitBtn.innerHTML;
-            submitBtn.innerHTML = '<i class="fas fa-spinner fa-pulse"></i> Registering...';
+            submitBtn.innerHTML = '<i class="fas fa-spinner fa-pulse"></i> Creating account...';
             submitBtn.disabled = true;
-            
+
             try {
-                const res = await fetch(endpoint, {
+                const bodyData = { 
+                    name, 
+                    email, 
+                    phone, 
+                    password, 
+                    role,
+                    emailVerified: true,
+                    phoneVerified: true
+                };
+
+                if (role === 'driver') {
+                    bodyData.licenseNumber = document.getElementById('licenseNumber').value.trim();
+                    bodyData.vehicleType = document.getElementById('vehicleType').value;
+                }
+
+                const res = await fetch(`${API_BASE_URL}/auth/register`, {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify(bodyData)
                 });
-                
-                const result = await res.json();
-                
-                if (result.token) {
-                    localStorage.setItem('token', result.token);
-                    localStorage.setItem('user', JSON.stringify(result.user));
-                    showToast(`✅ Welcome ${name}! Registration successful.`, 'success');
+
+                const data = await res.json();
+
+                if (data.success || data.token) {
+                    if (data.token) {
+                        localStorage.setItem('token', data.token);
+                        localStorage.setItem('user', JSON.stringify(data.user));
+                    }
+
+                    showToast('✅ Account created successfully! Welcome to TAMYOKIY!', 'success');
+
                     setTimeout(() => {
-                        window.location.href = result.user.role === 'driver' ? 'driver-dashboard.html' : 'dashboard.html';
-                    }, 1000);
-                } else if (result.success) {
-                    showToast(`✅ Driver registered successfully! Please login.`, 'success');
-                    setTimeout(() => {
-                        window.location.href = 'login.html';
+                        if (role === 'driver') {
+                            window.location.href = 'driver-dashboard.html';
+                        } else {
+                            window.location.href = 'dashboard.html';
+                        }
                     }, 1500);
                 } else {
-                    alert('❌ ' + (result.message || 'Registration failed'));
+                    showToast('❌ Error: ' + (data.message || 'Registration failed'), 'error');
                 }
             } catch (err) {
                 console.error('Registration error:', err);
-                alert('❌ Connection error. Make sure backend is running.');
+                showToast('❌ Connection error. Please try again.', 'error');
             } finally {
                 submitBtn.innerHTML = originalText;
                 submitBtn.disabled = false;
             }
         });
+
+        // ============================================================
+        // 🔔 TOAST NOTIFICATION
+        // ============================================================
+        function showToast(message, type = 'success') {
+            const existing = document.querySelector('.custom-toast');
+            if (existing) existing.remove();
+
+            const toast = document.createElement('div');
+            toast.className = 'custom-toast';
+            
+            const colors = {
+                success: 'linear-gradient(135deg, #D4AF37, #FFD700)',
+                error: 'linear-gradient(135deg, #ff6b6b, #c0392b)',
+                warning: 'linear-gradient(135deg, #ffa500, #e67e22)',
+                info: 'linear-gradient(135deg, #2196F3, #1565C0)'
+            };
+            
+            const textColors = {
+                success: '#050505',
+                error: '#fff',
+                warning: '#fff',
+                info: '#fff'
+            };
+
+            toast.style.cssText = `
+                position: fixed;
+                bottom: 30px;
+                right: 30px;
+                background: ${colors[type] || colors.success};
+                color: ${textColors[type] || textColors.success};
+                padding: 16px 24px;
+                border-radius: 12px;
+                font-weight: 600;
+                z-index: 99999;
+                animation: slideIn 0.3s ease;
+                box-shadow: 0 5px 30px rgba(0,0,0,0.3);
+                max-width: 400px;
+                font-family: 'Inter', sans-serif;
+            `;
+            toast.textContent = message;
+            document.body.appendChild(toast);
+
+            setTimeout(() => {
+                toast.style.animation = 'slideOut 0.3s ease';
+                setTimeout(() => toast.remove(), 300);
+            }, 4000);
+        }
+
+        // ============================================================
+        // 🎯 AUTO-FOCUS FIRST OTP INPUT
+        // ============================================================
+        document.addEventListener('DOMContentLoaded', function() {
+            const emailOtp1 = document.getElementById('emailOtp1');
+            const phoneOtp1 = document.getElementById('phoneOtp1');
+            
+            if (emailOtp1) {
+                emailOtp1.addEventListener('focus', function() {
+                    this.select();
+                });
+            }
+            
+            if (phoneOtp1) {
+                phoneOtp1.addEventListener('focus', function() {
+                    this.select();
+                });
+            }
+        });
+
+        // ============================================================
+        // 🎨 ADD STYLES IF NOT EXISTS
+        // ============================================================
+        if (!document.getElementById('toastStyles')) {
+            const style = document.createElement('style');
+            style.id = 'toastStyles';
+            style.textContent = `
+                @keyframes slideIn {
+                    from { transform: translateX(100%); opacity: 0; }
+                    to { transform: translateX(0); opacity: 1; }
+                }
+                @keyframes slideOut {
+                    from { transform: translateX(0); opacity: 1; }
+                    to { transform: translateX(100%); opacity: 0; }
+                }
+            `;
+            document.head.appendChild(style);
+        }
+
+        console.log('📧📱 Registration page with Email & Phone OTP verification loaded');
     </script>
 </body>
 </html>

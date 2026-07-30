@@ -1,0 +1,1095 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sentiment Dashboard | TAMYOKIY</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Inter', sans-serif; background: #050505; color: #fff; }
+        
+        .sentiment-page {
+            min-height: 100vh;
+            padding-top: 120px;
+            background: radial-gradient(ellipse at top left, rgba(212,175,55,0.03), transparent 50%),
+                        radial-gradient(ellipse at bottom right, rgba(76,175,80,0.02), transparent 50%),
+                        #050505;
+        }
+        .sentiment-container { max-width: 1400px; margin: 0 auto; padding: 0 20px; }
+        
+        /* ===== HEADER ===== */
+        .sentiment-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        .sentiment-header h1 {
+            color: #4caf50;
+            font-size: 2rem;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        .sentiment-header .subtitle {
+            color: #888;
+            font-size: 0.9rem;
+        }
+        .header-actions {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        .btn-success-premium {
+            background: linear-gradient(135deg, #4caf50, #66bb6a);
+            border: none;
+            color: white;
+            padding: 10px 22px;
+            border-radius: 40px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 0.85rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .btn-success-premium:hover { transform: scale(1.05); box-shadow: 0 8px 25px rgba(76,175,80,0.4); }
+        .btn-outline-success {
+            background: transparent;
+            border: 1px solid rgba(76,175,80,0.4);
+            color: #4caf50;
+            padding: 10px 22px;
+            border-radius: 40px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 0.85rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .btn-outline-success:hover { background: rgba(76,175,80,0.1); border-color: #4caf50; }
+        
+        .btn-gold-premium {
+            background: linear-gradient(135deg, #D4AF37, #FFD700);
+            border: none;
+            color: #050505;
+            padding: 10px 22px;
+            border-radius: 40px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 0.85rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .btn-gold-premium:hover { transform: scale(1.05); box-shadow: 0 8px 25px rgba(212,175,55,0.4); }
+        .btn-outline-gold {
+            background: transparent;
+            border: 1px solid rgba(212,175,55,0.4);
+            color: #D4AF37;
+            padding: 10px 22px;
+            border-radius: 40px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 0.85rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .btn-outline-gold:hover { background: rgba(212,175,55,0.1); border-color: #D4AF37; }
+        
+        /* ===== STATS GRID ===== */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        .stat-card {
+            background: rgba(20,20,30,0.6);
+            backdrop-filter: blur(12px);
+            border-radius: 20px;
+            padding: 25px;
+            text-align: center;
+            border: 1px solid rgba(76,175,80,0.15);
+            transition: all 0.3s ease;
+        }
+        .stat-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(76,175,80,0.4);
+        }
+        .stat-card .stat-icon { font-size: 2rem; margin-bottom: 10px; }
+        .stat-card .stat-number {
+            font-size: 2.2rem;
+            font-weight: 800;
+            color: #fff;
+        }
+        .stat-card .stat-label {
+            color: #888;
+            font-size: 0.85rem;
+            margin-top: 5px;
+        }
+        .stat-card .stat-number.green { color: #4caf50; }
+        .stat-card .stat-number.red { color: #ff6b6b; }
+        .stat-card .stat-number.orange { color: #ff9800; }
+        .stat-card .stat-number.gold { color: #D4AF37; }
+        
+        /* ===== CHARTS ===== */
+        .chart-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+            margin-bottom: 30px;
+        }
+        .chart-card {
+            background: rgba(20,20,30,0.5);
+            backdrop-filter: blur(16px);
+            border-radius: 20px;
+            padding: 25px;
+            border: 1px solid rgba(76,175,80,0.1);
+        }
+        .chart-card h3 {
+            color: #4caf50;
+            font-size: 1rem;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .chart-wrapper {
+            height: 250px;
+            position: relative;
+        }
+        .chart-wrapper canvas {
+            width: 100% !important;
+            height: 100% !important;
+        }
+        
+        /* ===== SENTIMENT LIST ===== */
+        .sentiment-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .sentiment-item {
+            background: rgba(20,20,30,0.3);
+            backdrop-filter: blur(12px);
+            border-radius: 12px;
+            padding: 15px 20px;
+            border: 1px solid rgba(255,255,255,0.04);
+            transition: all 0.3s ease;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .sentiment-item:hover {
+            background: rgba(255,255,255,0.03);
+        }
+        .sentiment-badge {
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.7rem;
+            font-weight: 600;
+        }
+        .sentiment-badge.positive { background: rgba(76,175,80,0.2); color: #4caf50; }
+        .sentiment-badge.negative { background: rgba(255,107,107,0.2); color: #ff6b6b; }
+        .sentiment-badge.neutral { background: rgba(158,158,158,0.2); color: #9e9e9e; }
+        .sentiment-badge.urgent { background: rgba(255,152,0,0.2); color: #ff9800; }
+        .sentiment-badge.angry { background: rgba(255,0,0,0.2); color: #ff0000; }
+        
+        .sentiment-item .sentiment-text {
+            color: #b0b0b0;
+            font-size: 0.85rem;
+            flex: 1;
+        }
+        .sentiment-item .sentiment-meta {
+            color: #666;
+            font-size: 0.7rem;
+        }
+        
+        /* ===== TOAST ANIMATIONS ===== */
+        @keyframes slideInToast {
+            from { opacity: 0; transform: translateX(40px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+        @keyframes slideOutToast {
+            from { opacity: 1; transform: translateX(0); }
+            to { opacity: 0; transform: translateX(40px); }
+        }
+        @keyframes fadeInModal {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        /* ===== LOADING ===== */
+        .loading {
+            text-align: center;
+            padding: 60px 20px;
+            color: rgba(255,255,255,0.4);
+        }
+        .loading i { font-size: 2.5rem; color: #4caf50; animation: spin 1s linear infinite; }
+        @keyframes spin { to { transform: rotate(360deg); } }
+        
+        .empty-state {
+            text-align: center;
+            padding: 80px 20px;
+            color: rgba(255,255,255,0.4);
+        }
+        .empty-state i { font-size: 4rem; margin-bottom: 20px; opacity: 0.3; color: #4caf50; }
+        
+        @media (max-width: 1024px) {
+            .stats-grid { grid-template-columns: repeat(3, 1fr); }
+            .chart-grid { grid-template-columns: 1fr; }
+        }
+        @media (max-width: 768px) {
+            .stats-grid { grid-template-columns: repeat(2, 1fr); }
+            .sentiment-header { flex-direction: column; align-items: stretch; }
+            .header-actions { flex-direction: column; }
+            .sentiment-item { flex-direction: column; align-items: stretch; }
+        }
+        @media (max-width: 480px) {
+            .stats-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <div class="mouse-glow" id="mouseGlow"></div>
+    <div id="particles"></div>
+
+    <!-- Navigation -->
+    <nav class="clean-nav">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <img src="logo.png" alt="TAMYOKIY Logistics Logo" class="brand-logo-img">
+                <div class="brand-name">
+                    <span class="brand-main">TAMYOKIY</span>
+                    <span class="brand-sub">LOGISTICS INC.</span>
+                </div>
+            </div>
+            <div class="nav-links">
+                <a href="index.html" class="nav-link"><i class="fas fa-home"></i> Home</a>
+                <a href="dashboard.html" class="nav-link"><i class="fas fa-tachometer-alt"></i> Dashboard</a>
+                <a href="admin.html" class="nav-link"><i class="fas fa-crown"></i> Admin</a>
+                <a href="sentiment-dashboard.html" class="nav-link active"><i class="fas fa-smile"></i> Sentiment</a>
+                <a href="#" id="authNavLink" class="nav-link"><i class="fas fa-sign-in-alt"></i> Login</a>
+                <span id="userNameDisplay" style="display: none;"></span>
+            </div>
+        </div>
+    </nav>
+
+    <section class="sentiment-page">
+        <div class="sentiment-container">
+            <!-- Header -->
+            <div class="sentiment-header">
+                <div>
+                    <h1><i class="fas fa-smile"></i> Sentiment Dashboard</h1>
+                    <div class="subtitle">Real-time customer sentiment analysis from tickets and ratings</div>
+                </div>
+                <div class="header-actions">
+                    <button onclick="refreshData()" class="btn-success-premium">
+                        <i class="fas fa-redo"></i> Refresh
+                    </button>
+                </div>
+            </div>
+
+            <!-- Stats -->
+            <div class="stats-grid" id="statsGrid">
+                <div class="stat-card">
+                    <div class="stat-icon">📊</div>
+                    <div class="stat-number gold" id="totalEntries">0</div>
+                    <div class="stat-label">Total Entries</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">😊</div>
+                    <div class="stat-number green" id="positiveCount">0</div>
+                    <div class="stat-label">Positive</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">😠</div>
+                    <div class="stat-number red" id="negativeCount">0</div>
+                    <div class="stat-label">Negative</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">🚨</div>
+                    <div class="stat-number orange" id="urgentCount">0</div>
+                    <div class="stat-label">Urgent</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">💯</div>
+                    <div class="stat-number" id="avgConfidence">0%</div>
+                    <div class="stat-label">Avg Confidence</div>
+                </div>
+            </div>
+
+            <!-- CSV Export Buttons -->
+            <div style="display: flex; gap: 15px; flex-wrap: wrap; margin-bottom: 20px;">
+                <button onclick="downloadCSV()" class="btn-gold-premium">
+                    <i class="fas fa-file-export"></i> 📊 Download CSV Report
+                </button>
+                <button onclick="viewCSV()" class="btn-outline-gold">
+                    <i class="fas fa-eye"></i> 👁️ View CSV Data
+                </button>
+            </div>
+
+            <!-- Charts -->
+            <div class="chart-grid" id="chartGrid">
+                <div class="chart-card">
+                    <h3><i class="fas fa-chart-pie"></i> Sentiment Distribution</h3>
+                    <div class="chart-wrapper">
+                        <canvas id="sentimentChart"></canvas>
+                    </div>
+                </div>
+                <div class="chart-card">
+                    <h3><i class="fas fa-chart-bar"></i> Escalation Levels</h3>
+                    <div class="chart-wrapper">
+                        <canvas id="escalationChart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Trend Chart -->
+            <div class="chart-card" style="margin-top: 20px;">
+                <h3><i class="fas fa-chart-line" style="color: #D4AF37;"></i> 30-Day Sentiment Trend</h3>
+                <div class="chart-wrapper" style="height: 250px;">
+                    <canvas id="trendChart"></canvas>
+                </div>
+            </div>
+
+            <!-- Recent Sentiments -->
+            <div class="chart-card" style="margin-top: 30px;">
+                <h3><i class="fas fa-clock"></i> Recent Sentiments</h3>
+                <div id="recentSentiments" class="sentiment-list">
+                    <div class="loading"><i class="fas fa-spinner fa-pulse"></i> Loading...</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="gold-divider">━━━━━━━━━━━━ ✦ ━━━━━━━━━━━━</div>
+
+    <footer>
+        <div class="footer-slogan">WE MOVE FREIGHT. YOU MOVE FORWARD.</div>
+        <p>TAMYOKIY Logistics Inc. © 2026 | Built on Trust. Powered by Precision. Driven by Excellence.</p>
+        <div class="footer-social">
+            <a href="#" target="_blank"><i class="fab fa-telegram"></i></a>
+            <a href="#" target="_blank"><i class="fab fa-instagram"></i></a>
+            <a href="#" target="_blank"><i class="fab fa-tiktok"></i></a>
+            <a href="#" target="_blank"><i class="fab fa-whatsapp"></i></a>
+            <a href="#" target="_blank"><i class="fab fa-facebook"></i></a>
+        </div>
+    </footer>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init();
+
+        // ============================================================
+        // 😊 SENTIMENT DASHBOARD
+        // ============================================================
+
+        const token = localStorage.getItem('token');
+        if (!token) {
+            window.location.href = 'login.html';
+        }
+
+        const API_BASE = 'http://localhost:5000/api';
+        let sentimentChart = null;
+        let escalationChart = null;
+        let trendChart = null;
+
+        // ============================================================
+        // LOAD SENTIMENT DATA
+        // ============================================================
+
+        async function loadSentimentData() {
+            const container = document.getElementById('recentSentiments');
+            container.innerHTML = `<div class="loading"><i class="fas fa-spinner fa-pulse"></i> Loading...</div>`;
+
+            try {
+                // Load stats
+                const statsRes = await fetch(`${API_BASE}/sentiment/stats`, {
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+                const statsData = await statsRes.json();
+                
+                if (statsData.success) {
+                    updateStats(statsData.stats);
+                }
+
+                // Load recent sentiments
+                const recentRes = await fetch(`${API_BASE}/sentiment/recent?limit=20`, {
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+                const recentData = await recentRes.json();
+                
+                if (recentData.success) {
+                    renderRecentSentiments(recentData.sentiments);
+                }
+
+                // Load sentiment chart
+                loadSentimentChart(statsData.stats);
+                loadEscalationChart(statsData.stats);
+
+                // Load trend chart
+                await loadSentimentTrends();
+
+            } catch (err) {
+                console.error('Error loading sentiment data:', err);
+                container.innerHTML = `
+                    <div class="empty-state">
+                        <i class="fas fa-exclamation-triangle" style="color:#ff6b6b;"></i>
+                        <p style="color:#ff6b6b;">Error loading sentiment data</p>
+                        <button onclick="loadSentimentData()" class="btn-success-premium" style="margin-top:15px;">Retry</button>
+                    </div>
+                `;
+            }
+        }
+
+        // ============================================================
+        // UPDATE STATS
+        // ============================================================
+
+        function updateStats(stats) {
+            document.getElementById('totalEntries').textContent = stats.total || 0;
+            document.getElementById('positiveCount').textContent = stats.bySentiment?.find(s => s._id === 'positive')?.count || 0;
+            document.getElementById('negativeCount').textContent = stats.bySentiment?.find(s => s._id === 'negative')?.count || 0;
+            document.getElementById('urgentCount').textContent = stats.urgent || 0;
+            document.getElementById('avgConfidence').textContent = stats.avgConfidence + '%' || '0%';
+        }
+
+        // ============================================================
+        // LOAD SENTIMENT CHART
+        // ============================================================
+
+        function loadSentimentChart(stats) {
+            const ctx = document.getElementById('sentimentChart').getContext('2d');
+            
+            if (sentimentChart) {
+                sentimentChart.destroy();
+                sentimentChart = null;
+            }
+
+            const bySentiment = stats.bySentiment || [];
+            const labels = bySentiment.map(s => s._id);
+            const data = bySentiment.map(s => s.count);
+            const colors = {
+                'positive': '#4caf50',
+                'negative': '#ff6b6b',
+                'neutral': '#9e9e9e',
+                'urgent': '#ff9800',
+                'angry': '#ff0000'
+            };
+
+            sentimentChart = new Chart(ctx, {
+                type: 'doughnut',
+                data: {
+                    labels: labels.map(l => l.charAt(0).toUpperCase() + l.slice(1)),
+                    datasets: [{
+                        data: data,
+                        backgroundColor: labels.map(l => colors[l] || '#888'),
+                        borderColor: labels.map(l => colors[l] || '#888'),
+                        borderWidth: 2
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            position: 'bottom',
+                            labels: {
+                                color: '#e0e0e0',
+                                font: { size: 11 }
+                            }
+                        }
+                    }
+                }
+            });
+        }
+
+        // ============================================================
+        // LOAD ESCALATION CHART
+        // ============================================================
+
+        function loadEscalationChart(stats) {
+            const ctx = document.getElementById('escalationChart').getContext('2d');
+            
+            if (escalationChart) {
+                escalationChart.destroy();
+                escalationChart = null;
+            }
+
+            const byEscalation = stats.byEscalation || [];
+            const labels = byEscalation.map(s => s._id);
+            const data = byEscalation.map(s => s.count);
+            const colors = {
+                'normal': '#4caf50',
+                'medium': '#ffa500',
+                'high': '#ff6b6b',
+                'critical': '#ff0000'
+            };
+
+            escalationChart = new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: labels.map(l => l.charAt(0).toUpperCase() + l.slice(1)),
+                    datasets: [{
+                        label: 'Anomalies',
+                        data: data,
+                        backgroundColor: labels.map(l => colors[l] || '#888'),
+                        borderColor: labels.map(l => colors[l] || '#888'),
+                        borderWidth: 2,
+                        borderRadius: 4
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { display: false }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            ticks: {
+                                color: '#e0e0e0',
+                                stepSize: 1
+                            },
+                            grid: {
+                                color: 'rgba(255,255,255,0.05)'
+                            }
+                        },
+                        x: {
+                            ticks: {
+                                color: '#e0e0e0'
+                            },
+                            grid: {
+                                color: 'rgba(255,255,255,0.05)'
+                            }
+                        }
+                    }
+                }
+            });
+        }
+
+        // ============================================================
+        // LOAD SENTIMENT TRENDS
+        // ============================================================
+
+        async function loadSentimentTrends() {
+            try {
+                const res = await fetch(`${API_BASE}/sentiment/trends?days=30`, {
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+                const data = await res.json();
+                
+                if (!data.success || data.data.length === 0) {
+                    console.log('No trend data available');
+                    return;
+                }
+                
+                const chartData = data.data;
+                const dates = chartData.map(d => d.date);
+                
+                // Extract sentiment counts
+                const positive = chartData.map(d => d.positive || 0);
+                const negative = chartData.map(d => d.negative || 0);
+                const urgent = chartData.map(d => d.urgent || 0);
+                const neutral = chartData.map(d => d.neutral || 0);
+                const angry = chartData.map(d => d.angry || 0);
+                
+                const ctx = document.getElementById('trendChart').getContext('2d');
+                
+                if (trendChart) {
+                    trendChart.destroy();
+                    trendChart = null;
+                }
+                
+                trendChart = new Chart(ctx, {
+                    type: 'line',
+                    data: {
+                        labels: dates,
+                        datasets: [
+                            {
+                                label: '😊 Positive',
+                                data: positive,
+                                borderColor: '#4caf50',
+                                backgroundColor: 'rgba(76, 175, 80, 0.1)',
+                                fill: true,
+                                tension: 0.4,
+                                pointRadius: 3,
+                                pointBackgroundColor: '#4caf50'
+                            },
+                            {
+                                label: '😠 Negative',
+                                data: negative,
+                                borderColor: '#ff6b6b',
+                                backgroundColor: 'rgba(255, 107, 107, 0.1)',
+                                fill: true,
+                                tension: 0.4,
+                                pointRadius: 3,
+                                pointBackgroundColor: '#ff6b6b'
+                            },
+                            {
+                                label: '🚨 Urgent',
+                                data: urgent,
+                                borderColor: '#ff9800',
+                                backgroundColor: 'rgba(255, 152, 0, 0.1)',
+                                fill: true,
+                                tension: 0.4,
+                                pointRadius: 3,
+                                pointBackgroundColor: '#ff9800'
+                            },
+                            {
+                                label: '😐 Neutral',
+                                data: neutral,
+                                borderColor: '#9e9e9e',
+                                backgroundColor: 'rgba(158, 158, 158, 0.1)',
+                                fill: true,
+                                tension: 0.4,
+                                pointRadius: 3,
+                                pointBackgroundColor: '#9e9e9e',
+                                borderDash: [5, 5]
+                            }
+                        ]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: {
+                            legend: {
+                                labels: { color: '#e0e0e0', font: { size: 10 } }
+                            }
+                        },
+                        scales: {
+                            y: {
+                                beginAtZero: true,
+                                ticks: { color: '#e0e0e0', stepSize: 1 },
+                                grid: { color: 'rgba(255,255,255,0.05)' }
+                            },
+                            x: {
+                                ticks: { color: '#e0e0e0', font: { size: 8 }, maxTicksLimit: 15 },
+                                grid: { color: 'rgba(255,255,255,0.05)' }
+                            }
+                        }
+                    }
+                });
+            } catch (err) {
+                console.error('Trend chart error:', err);
+            }
+        }
+
+        // ============================================================
+        // RENDER RECENT SENTIMENTS
+        // ============================================================
+
+        function renderRecentSentiments(sentiments) {
+            const container = document.getElementById('recentSentiments');
+
+            if (!sentiments || sentiments.length === 0) {
+                container.innerHTML = `
+                    <div class="empty-state">
+                        <i class="fas fa-inbox"></i>
+                        <p>No sentiment data available</p>
+                    </div>
+                `;
+                return;
+            }
+
+            const sentimentLabels = {
+                'positive': '😊 Positive',
+                'negative': '😠 Negative',
+                'neutral': '😐 Neutral',
+                'urgent': '🚨 Urgent',
+                'angry': '😤 Angry'
+            };
+
+            container.innerHTML = sentiments.map(s => `
+                <div class="sentiment-item">
+                    <div>
+                        <span class="sentiment-badge ${s.sentiment}">${sentimentLabels[s.sentiment] || s.sentiment}</span>
+                        <span style="color:#666; font-size:0.7rem; margin-left:8px;">
+                            ${Math.round(s.confidence)}% confidence
+                        </span>
+                    </div>
+                    <div class="sentiment-text">${s.text || 'No text'}</div>
+                    <div class="sentiment-meta">
+                        ${s.entityType === 'ticket' ? '🎫 Ticket' : '⭐ Rating'}
+                        ${s.createdAt ? ` · ${new Date(s.createdAt).toLocaleString()}` : ''}
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // ============================================================
+        // 📊 DOWNLOAD CSV REPORT
+        // ============================================================
+
+        async function downloadCSV() {
+            const t = localStorage.getItem('token');
+            
+            if (!t) {
+                showToast('Please login first', 'error');
+                return;
+            }
+            
+            try {
+                showToast('⏳ Generating CSV...', 'info');
+                
+                const res = await fetch(`${API_BASE}/sentiment/export/csv`, {
+                    headers: { 'Authorization': `Bearer ${t}` }
+                });
+                
+                if (!res.ok) {
+                    throw new Error(`HTTP ${res.status}`);
+                }
+                
+                const csv = await res.text();
+                
+                // Create download link
+                const blob = new Blob([csv], { type: 'text/csv' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = `sentiment_report_${new Date().toISOString().split('T')[0]}.csv`;
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                URL.revokeObjectURL(url);
+                
+                showToast('✅ CSV downloaded successfully!', 'success');
+                console.log('📊 CSV downloaded with', csv.split('\n').length - 1, 'rows');
+                
+            } catch (err) {
+                console.error('❌ Download error:', err);
+                showToast('❌ Error downloading CSV: ' + err.message, 'error');
+            }
+        }
+
+        // ============================================================
+        // 👁️ VIEW CSV DATA IN MODAL
+        // ============================================================
+
+        async function viewCSV() {
+            const t = localStorage.getItem('token');
+            
+            if (!t) {
+                showToast('Please login first', 'error');
+                return;
+            }
+            
+            try {
+                showToast('⏳ Loading CSV data...', 'info');
+                
+                const res = await fetch(`${API_BASE}/sentiment/export/csv`, {
+                    headers: { 'Authorization': `Bearer ${t}` }
+                });
+                
+                if (!res.ok) {
+                    throw new Error(`HTTP ${res.status}`);
+                }
+                
+                const csv = await res.text();
+                const lines = csv.split('\n').filter(line => line.trim());
+                const headers = lines[0].split(',');
+                
+                // Parse data
+                const data = lines.slice(1).map(line => {
+                    const cols = line.split(',').map(c => c.trim());
+                    return {
+                        ticket: cols[0] || 'N/A',
+                        category: cols[1] || 'N/A',
+                        sentiment: cols[2] || 'neutral',
+                        confidence: parseInt(cols[3]) || 0,
+                        urgent: cols[4] === 'Yes',
+                        angry: cols[5] === 'Yes',
+                        escalation: cols[6] || 'normal',
+                        date: cols[7] || 'N/A'
+                    };
+                });
+                
+                // Create modal
+                showCSVModal(data, headers);
+                
+            } catch (err) {
+                console.error('❌ View error:', err);
+                showToast('❌ Error loading CSV data: ' + err.message, 'error');
+            }
+        }
+
+        // ============================================================
+        // 📋 SHOW CSV MODAL
+        // ============================================================
+
+        function showCSVModal(data, headers) {
+            // Remove existing modal if any
+            const existing = document.getElementById('csvModal');
+            if (existing) existing.remove();
+            
+            const modal = document.createElement('div');
+            modal.id = 'csvModal';
+            modal.style.cssText = `
+                position: fixed;
+                top: 0;
+                left: 0;
+                right: 0;
+                bottom: 0;
+                background: rgba(0, 0, 0, 0.95);
+                backdrop-filter: blur(20px);
+                z-index: 10001;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                padding: 20px;
+                animation: fadeInModal 0.3s ease;
+            `;
+            
+            // Count stats
+            const urgentCount = data.filter(d => d.urgent).length;
+            const angryCount = data.filter(d => d.angry).length;
+            const criticalCount = data.filter(d => d.escalation === 'critical').length;
+            
+            modal.innerHTML = `
+                <div style="
+                    background: linear-gradient(145deg, #1a1a2e, #16162a);
+                    border-radius: 28px;
+                    padding: 30px;
+                    max-width: 1000px;
+                    width: 100%;
+                    max-height: 90vh;
+                    border: 1px solid rgba(212,175,55,0.2);
+                    box-shadow: 0 30px 80px rgba(0,0,0,0.5);
+                    display: flex;
+                    flex-direction: column;
+                ">
+                    <!-- Header -->
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; flex-wrap: wrap; gap: 15px;">
+                        <div>
+                            <h3 style="color: #D4AF37; margin: 0;">
+                                <i class="fas fa-file-export"></i> Sentiment Report
+                            </h3>
+                            <p style="color: #888; font-size: 0.85rem; margin: 5px 0 0;">
+                                ${data.length} records | 🚨 ${urgentCount} urgent | 😠 ${angryCount} angry | ⚠️ ${criticalCount} critical
+                            </p>
+                        </div>
+                        <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+                            <button onclick="downloadCSV()" class="btn-gold-premium" style="padding: 8px 20px; font-size: 0.85rem;">
+                                <i class="fas fa-download"></i> Download
+                            </button>
+                            <button onclick="document.getElementById('csvModal').remove()" style="
+                                background: transparent;
+                                border: 1px solid rgba(255,255,255,0.1);
+                                color: #888;
+                                padding: 8px 20px;
+                                border-radius: 30px;
+                                cursor: pointer;
+                                font-size: 0.85rem;
+                                font-family: 'Inter', sans-serif;
+                            ">
+                                <i class="fas fa-times"></i> Close
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- Table -->
+                    <div style="overflow: auto; flex: 1; border-radius: 16px; border: 1px solid rgba(212,175,55,0.08);">
+                        <table style="
+                            width: 100%;
+                            border-collapse: collapse;
+                            font-size: 0.85rem;
+                            min-width: 600px;
+                        ">
+                            <thead style="position: sticky; top: 0; z-index: 10;">
+                                <tr style="background: rgba(212,175,55,0.1);">
+                                    <th style="padding: 12px 16px; text-align: left; color: #D4AF37; border-bottom: 2px solid rgba(212,175,55,0.2);">Ticket</th>
+                                    <th style="padding: 12px 16px; text-align: left; color: #D4AF37; border-bottom: 2px solid rgba(212,175,55,0.2);">Category</th>
+                                    <th style="padding: 12px 16px; text-align: left; color: #D4AF37; border-bottom: 2px solid rgba(212,175,55,0.2);">Sentiment</th>
+                                    <th style="padding: 12px 16px; text-align: left; color: #D4AF37; border-bottom: 2px solid rgba(212,175,55,0.2);">Confidence</th>
+                                    <th style="padding: 12px 16px; text-align: left; color: #D4AF37; border-bottom: 2px solid rgba(212,175,55,0.2);">Urgent</th>
+                                    <th style="padding: 12px 16px; text-align: left; color: #D4AF37; border-bottom: 2px solid rgba(212,175,55,0.2);">Angry</th>
+                                    <th style="padding: 12px 16px; text-align: left; color: #D4AF37; border-bottom: 2px solid rgba(212,175,55,0.2);">Escalation</th>
+                                    <th style="padding: 12px 16px; text-align: left; color: #D4AF37; border-bottom: 2px solid rgba(212,175,55,0.2);">Date</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                ${data.map(d => {
+                                    const sentimentColors = {
+                                        'positive': '#4caf50',
+                                        'negative': '#ff6b6b',
+                                        'neutral': '#888',
+                                        'urgent': '#ff9800',
+                                        'angry': '#ff0000'
+                                    };
+                                    const escalationColors = {
+                                        'critical': '#ff0000',
+                                        'high': '#ff6b6b',
+                                        'medium': '#ffa500',
+                                        'normal': '#888'
+                                    };
+                                    return `
+                                        <tr style="border-bottom: 1px solid rgba(255,255,255,0.03);">
+                                            <td style="padding: 10px 16px; color: #D4AF37; font-weight: 600;">${d.ticket}</td>
+                                            <td style="padding: 10px 16px; color: #b0b0b0;">${d.category}</td>
+                                            <td style="padding: 10px 16px; color: ${sentimentColors[d.sentiment] || '#888'}; font-weight: 600; text-transform: capitalize;">${d.sentiment}</td>
+                                            <td style="padding: 10px 16px; color: #e0e0e0;">${d.confidence}%</td>
+                                            <td style="padding: 10px 16px; color: ${d.urgent ? '#ff9800' : '#888'}; text-align: center;">${d.urgent ? '✅' : '❌'}</td>
+                                            <td style="padding: 10px 16px; color: ${d.angry ? '#ff6b6b' : '#888'}; text-align: center;">${d.angry ? '✅' : '❌'}</td>
+                                            <td style="padding: 10px 16px; color: ${escalationColors[d.escalation] || '#888'}; font-weight: 600; text-transform: capitalize;">${d.escalation}</td>
+                                            <td style="padding: 10px 16px; color: #666;">${d.date}</td>
+                                        </tr>
+                                    `;
+                                }).join('')}
+                            </tbody>
+                        </table>
+                    </div>
+                    
+                    <!-- Footer -->
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 15px; padding-top: 15px; border-top: 1px solid rgba(255,255,255,0.05); flex-wrap: wrap; gap: 10px;">
+                        <div style="color: #666; font-size: 0.75rem;">
+                            <i class="fas fa-info-circle"></i> ${data.length} records | Last updated: ${new Date().toLocaleString()}
+                        </div>
+                        <div style="display: flex; gap: 15px; flex-wrap: wrap;">
+                            <span style="color: #4caf50; font-size: 0.8rem;">✅ ${data.filter(d => d.sentiment === 'positive').length} Positive</span>
+                            <span style="color: #ff6b6b; font-size: 0.8rem;">😠 ${angryCount} Angry</span>
+                            <span style="color: #ff9800; font-size: 0.8rem;">🚨 ${urgentCount} Urgent</span>
+                            <span style="color: #ff0000; font-size: 0.8rem;">⚠️ ${criticalCount} Critical</span>
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            document.body.appendChild(modal);
+            
+            // Close on backdrop click
+            modal.addEventListener('click', function(e) {
+                if (e.target === this) {
+                    this.remove();
+                }
+            });
+        }
+
+        // ============================================================
+        // 🔔 SHOW TOAST
+        // ============================================================
+
+        function showToast(message, type = 'info') {
+            const toast = document.createElement('div');
+            const colors = {
+                success: '#4caf50',
+                error: '#ff6b6b',
+                info: '#D4AF37',
+                warning: '#ff9800'
+            };
+            
+            toast.style.cssText = `
+                position: fixed;
+                bottom: 30px;
+                right: 30px;
+                background: #1a1a2e;
+                color: #fff;
+                padding: 14px 24px;
+                border-radius: 12px;
+                border-left: 4px solid ${colors[type] || '#D4AF37'};
+                z-index: 99999;
+                box-shadow: 0 8px 32px rgba(0,0,0,0.4);
+                font-size: 0.95rem;
+                animation: slideInToast 0.3s ease;
+                max-width: 400px;
+            `;
+            
+            const icons = {
+                success: '✅',
+                error: '❌',
+                info: 'ℹ️',
+                warning: '⚠️'
+            };
+            
+            toast.textContent = `${icons[type] || 'ℹ️'} ${message}`;
+            document.body.appendChild(toast);
+            
+            setTimeout(() => {
+                toast.style.animation = 'slideOutToast 0.3s ease';
+                setTimeout(() => toast.remove(), 300);
+            }, 3000);
+        }
+
+        // ============================================================
+        // REFRESH
+        // ============================================================
+
+        function refreshData() {
+            loadSentimentData();
+            showToast('🔄 Data refreshed', 'info');
+        }
+
+        // ============================================================
+        // UPDATE NAVIGATION
+        // ============================================================
+
+        const user = JSON.parse(localStorage.getItem('user') || '{}');
+        if (user.name) {
+            const authLink = document.getElementById('authNavLink');
+            if (authLink) {
+                authLink.innerHTML = '<i class="fas fa-sign-out-alt"></i> Logout';
+                authLink.href = '#';
+                authLink.onclick = function(e) {
+                    e.preventDefault();
+                    localStorage.removeItem('token');
+                    localStorage.removeItem('user');
+                    window.location.href = 'index.html';
+                };
+            }
+            const userNameSpan = document.getElementById('userNameDisplay');
+            if (userNameSpan) {
+                userNameSpan.style.display = 'inline-flex';
+                userNameSpan.style.alignItems = 'center';
+                userNameSpan.style.gap = '8px';
+                userNameSpan.style.background = 'rgba(76,175,80,0.15)';
+                userNameSpan.style.padding = '5px 12px 5px 8px';
+                userNameSpan.style.borderRadius = '40px';
+                userNameSpan.innerHTML = `<i class="fas fa-user-circle" style="font-size: 1.2rem;"></i> ${user.name}`;
+            }
+        }
+
+        // ============================================================
+        // MOUSE GLOW EFFECT
+        // ============================================================
+
+        const mouseGlow = document.getElementById('mouseGlow');
+        if (mouseGlow) {
+            document.addEventListener('mousemove', (e) => {
+                mouseGlow.style.left = e.clientX + 'px';
+                mouseGlow.style.top = e.clientY + 'px';
+            });
+        }
+
+        // ============================================================
+        // INIT
+        // ============================================================
+
+        console.log('😊 Sentiment Dashboard loaded!');
+        console.log('   📊 Monitoring customer sentiment in real-time');
+        console.log('   📥 CSV export and view enabled');
+        console.log('   🧠 Powered by NLP Sentiment Analysis');
+        
+        loadSentimentData();
+
+        // Auto-refresh every 60 seconds
+        setInterval(() => {
+            loadSentimentData();
+        }, 60000);
+    </script>
+</body>
+</html>

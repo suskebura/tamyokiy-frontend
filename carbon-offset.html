@@ -1,0 +1,1660 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🌿 Carbon Offset | TAMYOKIY</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .offset-page {
+            min-height: 100vh;
+            padding-top: 120px;
+            background: #050505;
+        }
+        .offset-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        .offset-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        .offset-header h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+        }
+        .offset-header h1 i {
+            color: #2ecc71;
+        }
+        .offset-header p {
+            color: #888;
+            font-size: 1.1rem;
+            margin-top: 10px;
+        }
+
+        .stats-grid-offset {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+        .stat-card-offset {
+            background: rgba(20,20,30,0.6);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.05);
+            border-radius: 16px;
+            padding: 25px;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+        .stat-card-offset:hover {
+            transform: translateY(-5px);
+            border-color: rgba(46,204,113,0.2);
+        }
+        .stat-card-offset .number {
+            font-size: 2rem;
+            font-weight: 800;
+        }
+        .stat-card-offset .number.green { color: #2ecc71; }
+        .stat-card-offset .number.gold { color: #D4AF37; }
+        .stat-card-offset .number.blue { color: #2196F3; }
+        .stat-card-offset .number.orange { color: #ff9800; }
+        .stat-card-offset .label {
+            color: #888;
+            font-size: 0.85rem;
+            margin-top: 5px;
+        }
+
+        .offset-calculator {
+            background: rgba(20,20,30,0.6);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.05);
+            border-radius: 20px;
+            padding: 40px;
+            margin-bottom: 40px;
+        }
+        .offset-calculator h2 {
+            color: #D4AF37;
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .offset-calculator .sub {
+            color: #888;
+            font-size: 0.9rem;
+            margin-bottom: 25px;
+        }
+        .offset-input-group {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+        }
+        .offset-input-group .field {
+            flex: 1;
+            min-width: 200px;
+        }
+        .offset-input-group label {
+            color: #b0b0b0;
+            font-size: 0.85rem;
+            font-weight: 600;
+            display: block;
+            margin-bottom: 5px;
+        }
+        .offset-input-group input, .offset-input-group select {
+            width: 100%;
+            padding: 12px 16px;
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 10px;
+            color: #fff;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+        .offset-input-group input:focus, .offset-input-group select:focus {
+            outline: none;
+            border-color: #2ecc71;
+        }
+        .offset-input-group select option {
+            background: #1a1a2e;
+            color: #fff;
+        }
+
+        .offset-result {
+            background: rgba(46,204,113,0.05);
+            border: 1px solid rgba(46,204,113,0.2);
+            border-radius: 12px;
+            padding: 20px;
+            margin-top: 20px;
+        }
+        .offset-result .row {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+        }
+        .offset-result .row:last-child {
+            border-bottom: none;
+        }
+        .offset-result .label {
+            color: #888;
+        }
+        .offset-result .value {
+            color: #fff;
+            font-weight: 600;
+        }
+        .offset-result .value.green { color: #2ecc71; }
+        .offset-result .value.gold { color: #D4AF37; }
+
+        /* ============================================================
+           💳 PAYMENT FORMS
+           ============================================================ */
+        .payment-form {
+            background: rgba(255,255,255,0.03);
+            border-radius: 16px;
+            padding: 25px;
+            border: 1px solid rgba(255,255,255,0.08);
+            margin-top: 15px;
+            transition: all 0.3s ease;
+        }
+        .payment-form .form-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+            margin-bottom: 20px;
+        }
+        .payment-form .form-header i { font-size: 1.5rem; }
+        .payment-form .form-header span { color: #fff; font-weight: 600; font-size: 1.1rem; }
+        .secure-badge {
+            background: rgba(46, 204, 113, 0.15);
+            color: #2ecc71;
+            padding: 2px 10px;
+            border-radius: 12px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            margin-left: auto;
+        }
+
+        .form-row {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 15px;
+            flex-wrap: wrap;
+        }
+        .form-group { flex: 1; min-width: 140px; }
+        .form-group.full-width { flex: 0 0 100%; }
+        .form-group label {
+            color: #b0b0b0;
+            font-size: 0.8rem;
+            font-weight: 600;
+            display: block;
+            margin-bottom: 5px;
+        }
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 12px 16px;
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 10px;
+            color: #fff;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+        }
+        .form-group input:focus, .form-group select:focus {
+            outline: none;
+            border-color: #D4AF37;
+            box-shadow: 0 0 20px rgba(212,175,55,0.05);
+        }
+        .form-group input::placeholder { color: #555; }
+        .form-group select option { background: #1a1a2e; color: #fff; }
+
+        /* Card Preview */
+        .card-preview {
+            background: linear-gradient(135deg, #1a1a2e, #2d2d44);
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 20px;
+            border: 1px solid rgba(255,255,255,0.05);
+        }
+        .card-type { font-size: 2rem; margin-bottom: 10px; }
+        .card-number-display {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: #fff;
+            letter-spacing: 2px;
+            font-family: 'Courier New', monospace;
+        }
+        .card-details-display {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 10px;
+            color: #888;
+            font-size: 0.8rem;
+        }
+
+        /* Card Icons */
+        .card-icons {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 1px solid rgba(255,255,255,0.05);
+        }
+        .card-icons span { color: #888; font-size: 0.8rem; }
+        .card-icons i { font-size: 1.5rem; opacity: 0.6; }
+
+        /* Apple Pay */
+        .apple-pay-btn {
+            background: #000;
+            color: #fff;
+            border: none;
+            padding: 14px 40px;
+            border-radius: 40px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            width: 100%;
+            justify-content: center;
+        }
+        .apple-pay-btn:hover {
+            transform: scale(1.02);
+            box-shadow: 0 8px 30px rgba(0,0,0,0.3);
+        }
+
+        /* Google Pay */
+        .google-pay-btn {
+            background: #4285f4;
+            color: #fff;
+            border: none;
+            padding: 14px 40px;
+            border-radius: 40px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            width: 100%;
+            justify-content: center;
+        }
+        .google-pay-btn:hover {
+            transform: scale(1.02);
+            box-shadow: 0 8px 30px rgba(66,133,244,0.3);
+        }
+
+        /* PayPal */
+        .paypal-btn {
+            background: #003087;
+            color: #fff;
+            border: none;
+            padding: 14px 40px;
+            border-radius: 40px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            width: 100%;
+            justify-content: center;
+        }
+        .paypal-btn:hover {
+            transform: scale(1.02);
+            box-shadow: 0 8px 30px rgba(0,48,135,0.3);
+        }
+
+        .paypal-login {
+            background: rgba(0,48,135,0.05);
+            border-radius: 12px;
+            padding: 20px;
+            margin-top: 15px;
+            border: 1px solid rgba(0,48,135,0.1);
+        }
+
+        /* Apple/Google Device Options */
+        .apple-device-option:hover,
+        .google-device-option:hover,
+        .paypal-option:hover {
+            transform: translateY(-3px);
+            border-color: rgba(212,175,55,0.3);
+        }
+        .apple-device-option.selected,
+        .google-device-option.selected,
+        .paypal-option.selected {
+            border-color: #D4AF37 !important;
+            background: rgba(212,175,55,0.05);
+        }
+
+        .info-row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 8px 0;
+            color: #b0b0b0;
+            font-size: 0.9rem;
+        }
+        .info-row i { font-size: 1rem; }
+
+        .btn-offset {
+            background: linear-gradient(135deg, #2ecc71, #27ae60);
+            border: none;
+            color: #fff;
+            padding: 14px 32px;
+            border-radius: 40px;
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            width: 100%;
+            justify-content: center;
+            margin-top: 20px;
+        }
+        .btn-offset:hover {
+            transform: scale(1.02);
+            box-shadow: 0 8px 30px rgba(46,204,113,0.3);
+        }
+        .btn-offset:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .offset-projects {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin-top: 30px;
+        }
+        .project-card {
+            background: rgba(20,20,30,0.4);
+            border: 1px solid rgba(255,255,255,0.05);
+            border-radius: 16px;
+            padding: 25px;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+        .project-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(46,204,113,0.2);
+        }
+        .project-card .icon {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+        .project-card h4 {
+            color: #fff;
+            font-size: 1.1rem;
+            margin-bottom: 5px;
+        }
+        .project-card p {
+            color: #888;
+            font-size: 0.85rem;
+            margin-bottom: 10px;
+        }
+        .project-card .price {
+            color: #2ecc71;
+            font-weight: 700;
+            font-size: 1.2rem;
+        }
+        .project-card .btn-select {
+            background: transparent;
+            border: 1px solid #2ecc71;
+            color: #2ecc71;
+            padding: 8px 20px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            margin-top: 10px;
+        }
+        .project-card .btn-select:hover {
+            background: #2ecc71;
+            color: #050505;
+        }
+        .project-card.selected {
+            border-color: #2ecc71;
+            background: rgba(46,204,113,0.05);
+        }
+
+        /* Payment History */
+        .payment-history-list {
+            max-height: 400px;
+            overflow-y: auto;
+            padding-right: 10px;
+        }
+        .payment-history-list::-webkit-scrollbar {
+            width: 4px;
+        }
+        .payment-history-list::-webkit-scrollbar-track {
+            background: rgba(255,255,255,0.05);
+        }
+        .payment-history-list::-webkit-scrollbar-thumb {
+            background: #D4AF37;
+            border-radius: 10px;
+        }
+
+        /* Invoice Buttons */
+        .invoice-actions {
+            display: flex;
+            gap: 8px;
+            margin-top: 8px;
+            flex-wrap: wrap;
+        }
+        .invoice-actions button {
+            background: transparent;
+            border: 1px solid #D4AF37;
+            color: #D4AF37;
+            padding: 4px 12px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 0.7rem;
+            transition: all 0.3s ease;
+        }
+        .invoice-actions button:hover {
+            background: #D4AF37;
+            color: #050505;
+        }
+        .invoice-actions .btn-download {
+            border-color: #2196F3;
+            color: #2196F3;
+        }
+        .invoice-actions .btn-download:hover {
+            background: #2196F3;
+            color: #050505;
+        }
+
+        @media (max-width: 768px) {
+            .stats-grid-offset {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .offset-projects {
+                grid-template-columns: 1fr;
+            }
+            .offset-header h1 {
+                font-size: 1.8rem;
+            }
+            .offset-calculator {
+                padding: 20px;
+            }
+            .offset-input-group {
+                flex-direction: column;
+            }
+            .offset-input-group .field {
+                min-width: auto;
+            }
+            .payment-option { padding: 10px; }
+            .payment-option i { font-size: 1.5rem; }
+            .payment-option p { font-size: 0.7rem; }
+            .card-number-display { font-size: 1rem; }
+            .form-row { flex-direction: column; }
+            .form-group { min-width: auto; }
+            .apple-device-option, .google-device-option, .paypal-option { padding: 10px; }
+            .apple-pay-btn, .google-pay-btn, .paypal-btn { width: 100%; justify-content: center; }
+        }
+        @media (max-width: 480px) {
+            .stats-grid-offset {
+                grid-template-columns: 1fr;
+            }
+            .payment-option { padding: 8px; }
+            .payment-option i { font-size: 1.2rem; }
+            .payment-option p { font-size: 0.6rem; }
+        }
+    </style>
+</head>
+<body>
+    <nav class="clean-nav">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <img src="logo.png" alt="TAMYOKIY Logistics" class="brand-logo-img">
+                <div class="brand-name">
+                    <span class="brand-main">TAMYOKIY</span>
+                    <span class="brand-sub">LOGISTICS INC.</span>
+                </div>
+            </div>
+            <div class="nav-links">
+                <a href="index.html" class="nav-link"><i class="fas fa-home"></i> Home</a>
+                <a href="dashboard.html" class="nav-link"><i class="fas fa-tachometer-alt"></i> Dashboard</a>
+                <a href="carbon-dashboard.html" class="nav-link carbon-link"><i class="fas fa-leaf"></i> Carbon</a>
+                <a href="carbon-offset.html" class="nav-link active"><i class="fas fa-tree"></i> Offset</a>
+                <a href="#" id="authNavLink" class="nav-link"><i class="fas fa-sign-out-alt"></i> Logout</a>
+                <span id="userNameDisplay" style="display: none;"></span>
+            </div>
+        </div>
+    </nav>
+
+    <section class="offset-page">
+        <div class="offset-container">
+            <div class="offset-header" data-aos="fade-up">
+                <h1><i class="fas fa-tree"></i> Carbon Offset</h1>
+                <p>🌍 Offset your carbon emissions by supporting verified environmental projects</p>
+            </div>
+
+            <!-- Stats -->
+            <div class="stats-grid-offset" data-aos="fade-up" id="offsetStats">
+                <div class="stat-card-offset">
+                    <div class="number green" id="totalCO2">0</div>
+                    <div class="label">🌿 Total CO₂ (kg)</div>
+                </div>
+                <div class="stat-card-offset">
+                    <div class="number gold" id="offsetCost">$0</div>
+                    <div class="label">💰 Offset Cost</div>
+                </div>
+                <div class="stat-card-offset">
+                    <div class="number blue" id="treesPlanted">0</div>
+                    <div class="label">🌳 Trees Planted</div>
+                </div>
+                <div class="stat-card-offset">
+                    <div class="number orange" id="offsetPercentage">0%</div>
+                    <div class="label">📊 Offset Progress</div>
+                </div>
+            </div>
+
+            <!-- Offset Calculator -->
+            <div class="offset-calculator" data-aos="fade-up">
+                <h2><i class="fas fa-calculator"></i> Offset Calculator</h2>
+                <p class="sub">Calculate how much it costs to offset your carbon emissions</p>
+
+                <div class="offset-input-group">
+                    <div class="field">
+                        <label>🌿 CO₂ to Offset (kg)</label>
+                        <input type="number" id="co2Amount" value="12.7" min="0" step="0.1">
+                    </div>
+                    <div class="field">
+                        <label>🌳 Offset Project</label>
+                        <select id="offsetProject">
+                            <option value="tree_planting">🌳 Tree Planting - $0.02/kg</option>
+                            <option value="renewable_energy">☀️ Renewable Energy - $0.015/kg</option>
+                            <option value="forest_conservation">🌲 Forest Conservation - $0.025/kg</option>
+                            <option value="community_project">👥 Community Project - $0.03/kg</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="offset-result" id="offsetResult">
+                    <div class="row">
+                        <span class="label">🌿 CO₂ to Offset</span>
+                        <span class="value" id="resultCO2">12.7 kg</span>
+                    </div>
+                    <div class="row">
+                        <span class="label">💰 Cost per kg</span>
+                        <span class="value" id="resultCostPerKg">$0.02</span>
+                    </div>
+                    <div class="row">
+                        <span class="label">🌳 Trees Planted</span>
+                        <span class="value green" id="resultTrees">0.57</span>
+                    </div>
+                    <div class="row" style="border-bottom: 2px solid rgba(255,255,255,0.1); padding-bottom: 12px;">
+                        <span class="label" style="font-weight: 700; color: #D4AF37;">💳 Total Cost</span>
+                        <span class="value gold" id="resultTotal" style="font-size: 1.3rem;">$0.25</span>
+                    </div>
+                </div>
+
+                <!-- 💳 PAYMENT SECTION -->
+                <div class="payment-section" style="margin-top: 30px; padding: 30px; background: rgba(255,255,255,0.03); border-radius: 16px; border: 1px solid rgba(255,255,255,0.05);">
+                    <h3 style="color: #D4AF37; margin-bottom: 20px; display: flex; align-items: center; gap: 12px;">
+                        <i class="fas fa-credit-card"></i> Payment Method
+                    </h3>
+
+                    <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 25px;">
+                        <div class="payment-option selected" onclick="selectPayment('credit_card')" id="payment-credit_card" style="background: rgba(20,20,30,0.6); border: 2px solid #D4AF37; border-radius: 12px; padding: 15px; text-align: center; cursor: pointer; transition: all 0.3s ease;">
+                            <i class="fas fa-credit-card" style="font-size: 2rem; color: #D4AF37;"></i>
+                            <p style="color: #fff; margin-top: 5px; font-size: 0.8rem;">Credit Card</p>
+                        </div>
+                        <div class="payment-option" onclick="selectPayment('apple_pay')" id="payment-apple_pay" style="background: rgba(20,20,30,0.6); border: 2px solid rgba(255,255,255,0.1); border-radius: 12px; padding: 15px; text-align: center; cursor: pointer; transition: all 0.3s ease;">
+                            <i class="fab fa-apple" style="font-size: 2rem; color: #fff;"></i>
+                            <p style="color: #fff; margin-top: 5px; font-size: 0.8rem;">Apple Pay</p>
+                        </div>
+                        <div class="payment-option" onclick="selectPayment('google_pay')" id="payment-google_pay" style="background: rgba(20,20,30,0.6); border: 2px solid rgba(255,255,255,0.1); border-radius: 12px; padding: 15px; text-align: center; cursor: pointer; transition: all 0.3s ease;">
+                            <i class="fab fa-google" style="font-size: 2rem; color: #4285f4;"></i>
+                            <p style="color: #fff; margin-top: 5px; font-size: 0.8rem;">Google Pay</p>
+                        </div>
+                        <div class="payment-option" onclick="selectPayment('paypal')" id="payment-paypal" style="background: rgba(20,20,30,0.6); border: 2px solid rgba(255,255,255,0.1); border-radius: 12px; padding: 15px; text-align: center; cursor: pointer; transition: all 0.3s ease;">
+                            <i class="fab fa-paypal" style="font-size: 2rem; color: #003087;"></i>
+                            <p style="color: #fff; margin-top: 5px; font-size: 0.8rem;">PayPal</p>
+                        </div>
+                    </div>
+
+                    <input type="hidden" id="selectedPaymentMethod" value="credit_card">
+
+                    <!-- ============================================================
+                    💳 CREDIT CARD FORM
+                    ============================================================ -->
+                    <div id="creditCardForm" class="payment-form">
+                        <div class="form-header">
+                            <i class="fas fa-credit-card" style="color: #D4AF37;"></i>
+                            <span>Credit Card Payment</span>
+                            <span class="secure-badge">🔒 Secure</span>
+                        </div>
+                        <div class="card-preview">
+                            <div class="card-type" id="cardTypeDisplay">💳</div>
+                            <div class="card-number-display" id="cardNumberDisplay">•••• •••• •••• ••••</div>
+                            <div class="card-details-display">
+                                <span id="cardExpiryDisplay">MM/YY</span>
+                                <span id="cardNameDisplay">Cardholder Name</span>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group full-width">
+                                <label>Card Number</label>
+                                <input type="text" id="cardNumber" placeholder="1234 5678 9012 3456" maxlength="19" oninput="formatCardNumber(this)">
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Expiry Date</label>
+                                <input type="text" id="cardExpiry" placeholder="MM/YY" maxlength="5" oninput="formatExpiry(this)">
+                            </div>
+                            <div class="form-group">
+                                <label>CVV</label>
+                                <input type="password" id="cardCvv" placeholder="•••" maxlength="4">
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group full-width">
+                                <label>Cardholder Name</label>
+                                <input type="text" id="cardName" placeholder="John Doe">
+                            </div>
+                        </div>
+                        <div class="card-icons">
+                            <span>Accepted cards:</span>
+                            <i class="fab fa-cc-visa"></i>
+                            <i class="fab fa-cc-mastercard"></i>
+                            <i class="fab fa-cc-amex"></i>
+                            <i class="fab fa-cc-discover"></i>
+                        </div>
+                    </div>
+
+                    <!-- ============================================================
+                    🍎 APPLE PAY FORM
+                    ============================================================ -->
+                    <div id="applePayForm" class="payment-form" style="display: none;">
+                        <div class="form-header">
+                            <i class="fab fa-apple" style="color: #fff;"></i>
+                            <span>Apple Pay</span>
+                            <span class="secure-badge">🔒 Secure</span>
+                        </div>
+                        
+                        <div style="text-align: center; padding: 15px;">
+                            <i class="fab fa-apple" style="font-size: 3.5rem; color: #fff; opacity: 0.9;"></i>
+                            <h4 style="color: #fff; margin: 10px 0 5px;">Pay with Apple Pay</h4>
+                            <p style="color: #888; font-size: 0.9rem;">Secure payment using your Apple device</p>
+                        </div>
+
+                        <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 15px 0;">
+                            <div class="apple-device-option selected" onclick="selectAppleDevice('iphone')" id="apple-iphone" style="background: rgba(255,255,255,0.03); border: 2px solid #D4AF37; border-radius: 12px; padding: 15px; text-align: center; cursor: pointer; transition: all 0.3s ease;">
+                                <i class="fas fa-mobile-alt" style="font-size: 2rem; color: #fff;"></i>
+                                <p style="color: #fff; margin-top: 5px; font-size: 0.8rem;">iPhone</p>
+                            </div>
+                            <div class="apple-device-option" onclick="selectAppleDevice('ipad')" id="apple-ipad" style="background: rgba(255,255,255,0.03); border: 2px solid rgba(255,255,255,0.1); border-radius: 12px; padding: 15px; text-align: center; cursor: pointer; transition: all 0.3s ease;">
+                                <i class="fas fa-tablet-alt" style="font-size: 2rem; color: #fff;"></i>
+                                <p style="color: #fff; margin-top: 5px; font-size: 0.8rem;">iPad</p>
+                            </div>
+                            <div class="apple-device-option" onclick="selectAppleDevice('mac')" id="apple-mac" style="background: rgba(255,255,255,0.03); border: 2px solid rgba(255,255,255,0.1); border-radius: 12px; padding: 15px; text-align: center; cursor: pointer; transition: all 0.3s ease;">
+                                <i class="fas fa-laptop" style="font-size: 2rem; color: #fff;"></i>
+                                <p style="color: #fff; margin-top: 5px; font-size: 0.8rem;">Mac</p>
+                            </div>
+                        </div>
+
+                        <div class="apple-pay-details" style="background: rgba(255,255,255,0.03); border-radius: 12px; padding: 15px; margin-top: 10px;">
+                            <div class="info-row">
+                                <i class="fas fa-check-circle" style="color: #2ecc71;"></i>
+                                <span>Secure payment using Face ID / Touch ID</span>
+                            </div>
+                            <div class="info-row">
+                                <i class="fas fa-check-circle" style="color: #2ecc71;"></i>
+                                <span>No card details shared with merchant</span>
+                            </div>
+                            <div class="info-row">
+                                <i class="fas fa-check-circle" style="color: #2ecc71;"></i>
+                                <span>Available on iPhone, iPad, Mac, Apple Watch</span>
+                            </div>
+                        </div>
+
+                        <div style="margin: 15px 0;">
+                            <label style="color: #b0b0b0; font-size: 0.8rem; font-weight: 600; display: block; margin-bottom: 5px;">Select Card</label>
+                            <select id="applePayCard" style="width: 100%; padding: 12px 16px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 10px; color: #fff; font-size: 0.95rem;">
+                                <option value="default">💳 Apple Card (•••• 1234)</option>
+                                <option value="visa">💳 Visa (•••• 5678)</option>
+                                <option value="mastercard">💳 MasterCard (•••• 9012)</option>
+                            </select>
+                        </div>
+
+                        <div style="text-align: center; margin-top: 15px;">
+                            <button class="apple-pay-btn" onclick="processApplePay()">
+                                <i class="fab fa-apple"></i> Pay with Apple Pay
+                            </button>
+                            <p style="color: #666; font-size: 0.7rem; margin-top: 8px;">🔒 Your payment is secure and encrypted</p>
+                        </div>
+                    </div>
+
+                    <!-- ============================================================
+                    📱 GOOGLE PAY FORM
+                    ============================================================ -->
+                    <div id="googlePayForm" class="payment-form" style="display: none;">
+                        <div class="form-header">
+                            <i class="fab fa-google" style="color: #4285f4;"></i>
+                            <span>Google Pay</span>
+                            <span class="secure-badge">🔒 Secure</span>
+                        </div>
+
+                        <div style="text-align: center; padding: 15px;">
+                            <i class="fab fa-google" style="font-size: 3.5rem; color: #4285f4; opacity: 0.9;"></i>
+                            <h4 style="color: #fff; margin: 10px 0 5px;">Pay with Google Pay</h4>
+                            <p style="color: #888; font-size: 0.9rem;">Secure payment using your Google account</p>
+                        </div>
+
+                        <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin: 15px 0;">
+                            <div class="google-device-option selected" onclick="selectGoogleDevice('android')" id="google-android" style="background: rgba(255,255,255,0.03); border: 2px solid #D4AF37; border-radius: 12px; padding: 15px; text-align: center; cursor: pointer; transition: all 0.3s ease;">
+                                <i class="fab fa-android" style="font-size: 2rem; color: #3DDC84;"></i>
+                                <p style="color: #fff; margin-top: 5px; font-size: 0.8rem;">Android</p>
+                            </div>
+                            <div class="google-device-option" onclick="selectGoogleDevice('chrome')" id="google-chrome" style="background: rgba(255,255,255,0.03); border: 2px solid rgba(255,255,255,0.1); border-radius: 12px; padding: 15px; text-align: center; cursor: pointer; transition: all 0.3s ease;">
+                                <i class="fab fa-chrome" style="font-size: 2rem; color: #4285f4;"></i>
+                                <p style="color: #fff; margin-top: 5px; font-size: 0.8rem;">Chrome Browser</p>
+                            </div>
+                        </div>
+
+                        <div class="google-pay-details" style="background: rgba(255,255,255,0.03); border-radius: 12px; padding: 15px; margin-top: 10px;">
+                            <div class="info-row">
+                                <i class="fas fa-check-circle" style="color: #2ecc71;"></i>
+                                <span>Secure payment using your Google account</span>
+                            </div>
+                            <div class="info-row">
+                                <i class="fas fa-check-circle" style="color: #2ecc71;"></i>
+                                <span>No card details shared with merchant</span>
+                            </div>
+                            <div class="info-row">
+                                <i class="fas fa-check-circle" style="color: #2ecc71;"></i>
+                                <span>Available on Android devices and Chrome</span>
+                            </div>
+                        </div>
+
+                        <div style="margin: 15px 0;">
+                            <label style="color: #b0b0b0; font-size: 0.8rem; font-weight: 600; display: block; margin-bottom: 5px;">Select Card</label>
+                            <select id="googlePayCard" style="width: 100%; padding: 12px 16px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 10px; color: #fff; font-size: 0.95rem;">
+                                <option value="default">💳 Google Card (•••• 1234)</option>
+                                <option value="visa">💳 Visa (•••• 5678)</option>
+                                <option value="mastercard">💳 MasterCard (•••• 9012)</option>
+                            </select>
+                        </div>
+
+                        <div style="margin: 15px 0;">
+                            <label style="color: #b0b0b0; font-size: 0.8rem; font-weight: 600; display: block; margin-bottom: 5px;">Billing Address</label>
+                            <select id="googlePayAddress" style="width: 100%; padding: 12px 16px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 10px; color: #fff; font-size: 0.95rem;">
+                                <option value="home">🏠 Home Address</option>
+                                <option value="work">💼 Work Address</option>
+                                <option value="other">📍 Other Address</option>
+                            </select>
+                        </div>
+
+                        <div style="text-align: center; margin-top: 15px;">
+                            <button class="google-pay-btn" onclick="processGooglePay()">
+                                <i class="fab fa-google"></i> Pay with Google Pay
+                            </button>
+                            <p style="color: #666; font-size: 0.7rem; margin-top: 8px;">🔒 Your payment is secure and encrypted</p>
+                        </div>
+                    </div>
+
+                    <!-- ============================================================
+                    💰 PAYPAL FORM
+                    ============================================================ -->
+                    <div id="paypalForm" class="payment-form" style="display: none;">
+                        <div class="form-header">
+                            <i class="fab fa-paypal" style="color: #003087;"></i>
+                            <span>PayPal</span>
+                            <span class="secure-badge">🔒 Secure</span>
+                        </div>
+
+                        <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin: 15px 0;">
+                            <div class="paypal-option selected" onclick="selectPayPalOption('login')" id="paypal-login" style="background: rgba(255,255,255,0.03); border: 2px solid #003087; border-radius: 12px; padding: 15px; text-align: center; cursor: pointer; transition: all 0.3s ease;">
+                                <i class="fas fa-sign-in-alt" style="font-size: 2rem; color: #003087;"></i>
+                                <p style="color: #fff; margin-top: 5px; font-size: 0.8rem;">Login to PayPal</p>
+                            </div>
+                            <div class="paypal-option" onclick="selectPayPalOption('guest')" id="paypal-guest" style="background: rgba(255,255,255,0.03); border: 2px solid rgba(255,255,255,0.1); border-radius: 12px; padding: 15px; text-align: center; cursor: pointer; transition: all 0.3s ease;">
+                                <i class="fas fa-user" style="font-size: 2rem; color: #888;"></i>
+                                <p style="color: #fff; margin-top: 5px; font-size: 0.8rem;">Pay as Guest</p>
+                            </div>
+                        </div>
+
+                        <input type="hidden" id="selectedPayPalOption" value="login">
+
+                        <div id="paypalLoginForm" class="paypal-login">
+                            <div class="form-row">
+                                <div class="form-group full-width">
+                                    <label>PayPal Email</label>
+                                    <input type="email" id="paypalEmail" placeholder="you@example.com">
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group full-width">
+                                    <label>PayPal Password</label>
+                                    <input type="password" id="paypalPassword" placeholder="••••••••">
+                                </div>
+                            </div>
+                            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-top: 5px;">
+                                <label style="color: #888; font-size: 0.8rem; display: flex; align-items: center; gap: 5px;">
+                                    <input type="checkbox"> Remember me
+                                </label>
+                                <a href="#" style="color: #003087; font-size: 0.8rem;">Forgot password?</a>
+                            </div>
+                        </div>
+
+                        <div id="paypalGuestForm" style="display: none; margin-top: 15px;">
+                            <div class="form-row">
+                                <div class="form-group full-width">
+                                    <label>Email Address</label>
+                                    <input type="email" id="guestEmail" placeholder="you@example.com">
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group full-width">
+                                    <label>Card Number</label>
+                                    <input type="text" id="guestCardNumber" placeholder="1234 5678 9012 3456" maxlength="19" oninput="formatCardNumber(this)">
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label>Expiry Date</label>
+                                    <input type="text" id="guestCardExpiry" placeholder="MM/YY" maxlength="5">
+                                </div>
+                                <div class="form-group">
+                                    <label>CVV</label>
+                                    <input type="password" id="guestCardCvv" placeholder="•••" maxlength="4">
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group full-width">
+                                    <label>Cardholder Name</label>
+                                    <input type="text" id="guestCardName" placeholder="John Doe">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="paypal-info" style="margin-top: 15px;">
+                            <div class="info-row">
+                                <i class="fas fa-check-circle" style="color: #2ecc71;"></i>
+                                <span>Secure payment using your PayPal account</span>
+                            </div>
+                            <div class="info-row">
+                                <i class="fas fa-check-circle" style="color: #2ecc71;"></i>
+                                <span>No card details shared with merchant</span>
+                            </div>
+                            <div class="info-row">
+                                <i class="fas fa-check-circle" style="color: #2ecc71;"></i>
+                                <span>Buyer protection included</span>
+                            </div>
+                        </div>
+
+                        <div style="text-align: center; margin-top: 15px;">
+                            <button class="paypal-btn" onclick="processPayPal()">
+                                <i class="fab fa-paypal"></i> Pay with PayPal
+                            </button>
+                            <p style="color: #666; font-size: 0.7rem; margin-top: 8px;">🔒 Your payment is secure and encrypted</p>
+                        </div>
+                    </div>
+                </div>
+
+                <button class="btn-offset" id="offsetBtn" onclick="processOffset()">
+                    <i class="fas fa-check-circle"></i> Pay & Offset Now
+                </button>
+            </div>
+
+            <!-- 📄 Payment History -->
+            <div class="payment-history" style="margin-top: 40px;">
+                <h2 style="color: #D4AF37; margin-bottom: 20px; display: flex; align-items: center; gap: 12px;">
+                    <i class="fas fa-history"></i> Payment & Offset History
+                    <span style="font-size: 0.7rem; background: rgba(212,175,55,0.15); color: #D4AF37; padding: 2px 12px; border-radius: 20px;" id="paymentCount">0</span>
+                </h2>
+                <div id="paymentHistoryList" class="payment-history-list">
+                    <p style="text-align:center; color:#888; padding: 40px;">
+                        <i class="fas fa-spinner fa-pulse"></i> Loading payment history...
+                    </p>
+                </div>
+            </div>
+
+            <!-- Offset Projects -->
+            <h2 style="color: #D4AF37; margin-bottom: 20px; text-align: center;" data-aos="fade-up">
+                <i class="fas fa-leaf"></i> Verified Offset Projects
+            </h2>
+            <div class="offset-projects" data-aos="fade-up">
+                <div class="project-card selected" onclick="selectProject('tree_planting')">
+                    <div class="icon">🌳</div>
+                    <h4>Tree Planting</h4>
+                    <p>Plant trees in deforested areas</p>
+                    <div class="price">$0.02 / kg CO₂</div>
+                    <button class="btn-select" id="select-tree_planting">Selected</button>
+                </div>
+                <div class="project-card" onclick="selectProject('renewable_energy')">
+                    <div class="icon">☀️</div>
+                    <h4>Renewable Energy</h4>
+                    <p>Support solar and wind projects</p>
+                    <div class="price">$0.015 / kg CO₂</div>
+                    <button class="btn-select" id="select-renewable_energy">Select</button>
+                </div>
+                <div class="project-card" onclick="selectProject('forest_conservation')">
+                    <div class="icon">🌲</div>
+                    <h4>Forest Conservation</h4>
+                    <p>Protect existing forests</p>
+                    <div class="price">$0.025 / kg CO₂</div>
+                    <button class="btn-select" id="select-forest_conservation">Select</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="js/script.js"></script>
+    <script>
+        // ============================================================
+        // 🔐 CONFIG
+        // ============================================================
+        const token = localStorage.getItem('token');
+        if (!token) window.location.href = 'login.html';
+
+        // ============================================================
+        // 💳 CARD FORMATTING
+        // ============================================================
+        function formatCardNumber(input) {
+            let value = input.value.replace(/\D/g, '');
+            let formatted = '';
+            for (let i = 0; i < value.length; i++) {
+                if (i > 0 && i % 4 === 0) formatted += ' ';
+                formatted += value[i];
+            }
+            input.value = formatted;
+            
+            document.getElementById('cardNumberDisplay').textContent = formatted || '•••• •••• •••• ••••';
+            
+            const firstDigit = value.charAt(0);
+            const cardTypeDisplay = document.getElementById('cardTypeDisplay');
+            if (firstDigit === '4') cardTypeDisplay.textContent = '💳 VISA';
+            else if (firstDigit === '5') cardTypeDisplay.textContent = '💳 MasterCard';
+            else if (firstDigit === '3') cardTypeDisplay.textContent = '💳 Amex';
+            else if (firstDigit === '6') cardTypeDisplay.textContent = '💳 Discover';
+            else cardTypeDisplay.textContent = '💳';
+        }
+
+        function formatExpiry(input) {
+            let value = input.value.replace(/\D/g, '');
+            if (value.length >= 2) {
+                input.value = value.substring(0, 2) + '/' + value.substring(2, 4);
+            }
+            document.getElementById('cardExpiryDisplay').textContent = input.value || 'MM/YY';
+        }
+
+        // ============================================================
+        // 💳 PAYMENT METHOD SELECTION
+        // ============================================================
+        let selectedPaymentMethod = 'credit_card';
+        let selectedAppleDevice = 'iphone';
+        let selectedGoogleDevice = 'android';
+        let selectedPayPalOption = 'login';
+
+        function selectPayment(method) {
+            selectedPaymentMethod = method;
+            document.querySelectorAll('.payment-option').forEach(el => {
+                el.style.border = '2px solid rgba(255,255,255,0.1)';
+            });
+            document.getElementById(`payment-${method}`).style.border = '2px solid #D4AF37';
+            document.getElementById('selectedPaymentMethod').value = method;
+
+            const forms = {
+                'credit_card': 'creditCardForm',
+                'apple_pay': 'applePayForm',
+                'google_pay': 'googlePayForm',
+                'paypal': 'paypalForm'
+            };
+            
+            Object.keys(forms).forEach(key => {
+                const form = document.getElementById(forms[key]);
+                if (form) {
+                    form.style.display = key === method ? 'block' : 'none';
+                }
+            });
+        }
+
+        // ============================================================
+        // 🍎 APPLE PAY DEVICE SELECTION
+        // ============================================================
+        function selectAppleDevice(device) {
+            selectedAppleDevice = device;
+            document.querySelectorAll('.apple-device-option').forEach(el => {
+                el.style.border = '2px solid rgba(255,255,255,0.1)';
+            });
+            document.getElementById(`apple-${device}`).style.border = '2px solid #D4AF37';
+        }
+
+        // ============================================================
+        // 📱 GOOGLE PAY DEVICE SELECTION
+        // ============================================================
+        function selectGoogleDevice(device) {
+            selectedGoogleDevice = device;
+            document.querySelectorAll('.google-device-option').forEach(el => {
+                el.style.border = '2px solid rgba(255,255,255,0.1)';
+            });
+            document.getElementById(`google-${device}`).style.border = '2px solid #D4AF37';
+        }
+
+        // ============================================================
+        // 💰 PAYPAL OPTION SELECTION
+        // ============================================================
+        function selectPayPalOption(option) {
+            selectedPayPalOption = option;
+            document.querySelectorAll('.paypal-option').forEach(el => {
+                el.style.border = '2px solid rgba(255,255,255,0.1)';
+            });
+            document.getElementById(`paypal-${option}`).style.border = '2px solid #003087';
+            document.getElementById('selectedPayPalOption').value = option;
+
+            document.getElementById('paypalLoginForm').style.display = option === 'login' ? 'block' : 'none';
+            document.getElementById('paypalGuestForm').style.display = option === 'guest' ? 'block' : 'none';
+        }
+
+        // ============================================================
+        // 🍎 APPLE PAY PROCESS
+        // ============================================================
+        function processApplePay() {
+            const co2 = parseFloat(document.getElementById('co2Amount').value) || 0;
+            const card = document.getElementById('applePayCard').value;
+            
+            if (co2 <= 0) {
+                alert('Please enter a valid CO₂ amount');
+                return;
+            }
+            
+            const costs = {
+                'tree_planting': 0.02,
+                'renewable_energy': 0.015,
+                'forest_conservation': 0.025,
+                'community_project': 0.03
+            };
+            const project = document.getElementById('offsetProject').value;
+            const costPerKg = costs[project] || 0.02;
+            
+            alert(`🍎 Apple Pay\n\n` +
+                  `Device: ${selectedAppleDevice.toUpperCase()}\n` +
+                  `Card: ${card}\n` +
+                  `CO₂ Amount: ${co2} kg\n` +
+                  `Total: $${(co2 * costPerKg).toFixed(2)}\n\n` +
+                  `🔒 You will be redirected to Apple Pay to complete your payment.`);
+            
+            showToast('🍎 Redirecting to Apple Pay...', 'info');
+        }
+
+        // ============================================================
+        // 📱 GOOGLE PAY PROCESS
+        // ============================================================
+        function processGooglePay() {
+            const co2 = parseFloat(document.getElementById('co2Amount').value) || 0;
+            const card = document.getElementById('googlePayCard').value;
+            const address = document.getElementById('googlePayAddress').value;
+            
+            if (co2 <= 0) {
+                alert('Please enter a valid CO₂ amount');
+                return;
+            }
+            
+            const costs = {
+                'tree_planting': 0.02,
+                'renewable_energy': 0.015,
+                'forest_conservation': 0.025,
+                'community_project': 0.03
+            };
+            const project = document.getElementById('offsetProject').value;
+            const costPerKg = costs[project] || 0.02;
+            
+            alert(`📱 Google Pay\n\n` +
+                  `Device: ${selectedGoogleDevice.toUpperCase()}\n` +
+                  `Card: ${card}\n` +
+                  `Address: ${address}\n` +
+                  `CO₂ Amount: ${co2} kg\n` +
+                  `Total: $${(co2 * costPerKg).toFixed(2)}\n\n` +
+                  `🔒 You will be redirected to Google Pay to complete your payment.`);
+            
+            showToast('📱 Redirecting to Google Pay...', 'info');
+        }
+
+        // ============================================================
+        // 💰 PAYPAL PROCESS
+        // ============================================================
+        function processPayPal() {
+            const co2 = parseFloat(document.getElementById('co2Amount').value) || 0;
+            
+            if (co2 <= 0) {
+                alert('Please enter a valid CO₂ amount');
+                return;
+            }
+            
+            const costs = {
+                'tree_planting': 0.02,
+                'renewable_energy': 0.015,
+                'forest_conservation': 0.025,
+                'community_project': 0.03
+            };
+            const project = document.getElementById('offsetProject').value;
+            const costPerKg = costs[project] || 0.02;
+            
+            if (selectedPayPalOption === 'login') {
+                const email = document.getElementById('paypalEmail').value.trim();
+                const password = document.getElementById('paypalPassword').value.trim();
+                
+                if (!email) {
+                    alert('Please enter your PayPal email');
+                    return;
+                }
+                if (!password) {
+                    alert('Please enter your PayPal password');
+                    return;
+                }
+                
+                alert(`💰 PayPal Login\n\n` +
+                      `Email: ${email}\n` +
+                      `CO₂ Amount: ${co2} kg\n` +
+                      `Total: $${(co2 * costPerKg).toFixed(2)}\n\n` +
+                      `🔒 You will be redirected to PayPal to complete your payment.`);
+            } else {
+                const email = document.getElementById('guestEmail').value.trim();
+                const cardNumber = document.getElementById('guestCardNumber').value.replace(/\s/g, '');
+                const expiry = document.getElementById('guestCardExpiry').value;
+                const cvv = document.getElementById('guestCardCvv').value;
+                const name = document.getElementById('guestCardName').value.trim();
+                
+                if (!email) {
+                    alert('Please enter your email');
+                    return;
+                }
+                if (!cardNumber || cardNumber.length < 16) {
+                    alert('Please enter a valid card number');
+                    return;
+                }
+                if (!expiry || expiry.length < 5) {
+                    alert('Please enter a valid expiry date');
+                    return;
+                }
+                if (!cvv || cvv.length < 3) {
+                    alert('Please enter a valid CVV');
+                    return;
+                }
+                if (!name) {
+                    alert('Please enter the cardholder name');
+                    return;
+                }
+                
+                alert(`💰 PayPal Guest Checkout\n\n` +
+                      `Email: ${email}\n` +
+                      `Card: ${cardNumber.slice(-4)}\n` +
+                      `CO₂ Amount: ${co2} kg\n` +
+                      `Total: $${(co2 * costPerKg).toFixed(2)}\n\n` +
+                      `🔒 You will be redirected to PayPal to complete your payment.`);
+            }
+            
+            showToast('💰 Redirecting to PayPal...', 'info');
+        }
+
+        // ============================================================
+        // 📊 LOAD OFFSET STATS
+        // ============================================================
+        async function loadOffsetStats() {
+            try {
+                const res = await fetch('http://localhost:5000/api/carbon/stats', {
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+                const data = await res.json();
+                
+                if (data.success && data.data) {
+                    const s = data.data;
+                    document.getElementById('totalCO2').textContent = (s.totalCO2 || 0).toFixed(1);
+                    const cost = ((s.totalCO2 || 0) * 0.02);
+                    document.getElementById('offsetCost').textContent = '$' + cost.toFixed(2);
+                    document.getElementById('treesPlanted').textContent = (s.equivalence?.treesPlanted || 0).toFixed(1);
+                    
+                    document.getElementById('co2Amount').value = (s.totalCO2 || 0).toFixed(1);
+                    calculateOffset();
+                }
+            } catch (err) {
+                console.error('Error loading offset stats:', err);
+            }
+        }
+
+        // ============================================================
+        // 💰 CALCULATE OFFSET
+        // ============================================================
+        function calculateOffset() {
+            const co2 = parseFloat(document.getElementById('co2Amount').value) || 0;
+            const project = document.getElementById('offsetProject').value;
+            
+            const costs = {
+                'tree_planting': 0.02,
+                'renewable_energy': 0.015,
+                'forest_conservation': 0.025,
+                'community_project': 0.03
+            };
+            
+            const costPerKg = costs[project] || 0.02;
+            const totalCost = co2 * costPerKg;
+            const trees = co2 * 0.045;
+            
+            document.getElementById('resultCO2').textContent = co2.toFixed(1) + ' kg';
+            document.getElementById('resultCostPerKg').textContent = '$' + costPerKg.toFixed(3);
+            document.getElementById('resultTrees').textContent = trees.toFixed(2);
+            document.getElementById('resultTotal').textContent = '$' + totalCost.toFixed(2);
+        }
+
+        // ============================================================
+        // 💳 PROCESS OFFSET WITH PAYMENT
+        // ============================================================
+        async function processOffset() {
+            const btn = document.getElementById('offsetBtn');
+            const co2 = parseFloat(document.getElementById('co2Amount').value) || 0;
+            const project = document.getElementById('offsetProject').value;
+            const paymentMethod = document.getElementById('selectedPaymentMethod').value;
+            
+            if (co2 <= 0) {
+                alert('Please enter a valid CO₂ amount');
+                return;
+            }
+            
+            if (paymentMethod === 'credit_card') {
+                const cardNumber = document.getElementById('cardNumber').value.replace(/\s/g, '');
+                const cardExpiry = document.getElementById('cardExpiry').value;
+                const cardCvv = document.getElementById('cardCvv').value;
+                const cardName = document.getElementById('cardName').value.trim();
+                
+                if (!cardNumber || cardNumber.length < 16) {
+                    alert('Please enter a valid card number');
+                    return;
+                }
+                if (!cardExpiry || cardExpiry.length < 5) {
+                    alert('Please enter a valid expiry date (MM/YY)');
+                    return;
+                }
+                if (!cardCvv || cardCvv.length < 3) {
+                    alert('Please enter a valid CVV');
+                    return;
+                }
+                if (!cardName) {
+                    alert('Please enter the cardholder name');
+                    return;
+                }
+            }
+            
+            btn.disabled = true;
+            btn.innerHTML = '<i class="fas fa-spinner fa-pulse"></i> Processing payment...';
+            
+            try {
+                const paymentRes = await fetch('http://localhost:5000/api/carbon/offset-payment', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${token}`
+                    },
+                    body: JSON.stringify({
+                        amount: co2,
+                        provider: project,
+                        paymentMethod: paymentMethod
+                    })
+                });
+                
+                const paymentData = await paymentRes.json();
+                
+                if (!paymentData.success) {
+                    alert('❌ Error: ' + paymentData.message);
+                    btn.disabled = false;
+                    btn.innerHTML = '<i class="fas fa-check-circle"></i> Pay & Offset Now';
+                    return;
+                }
+                
+                const confirmPayment = confirm(
+                    `💳 Carbon Offset Payment\n\n` +
+                    `Invoice: ${paymentData.data.invoiceNumber}\n` +
+                    `CO₂ Amount: ${co2} kg\n` +
+                    `Project: ${paymentData.data.providerName}\n` +
+                    `Payment Method: ${paymentMethod.replace('_', ' ').toUpperCase()}\n` +
+                    `Cost: $${paymentData.data.amount}\n` +
+                    `Trees Planted: ${paymentData.data.treesPlanted}\n\n` +
+                    `✅ Confirm payment to offset your carbon?`
+                );
+                
+                if (!confirmPayment) {
+                    btn.disabled = false;
+                    btn.innerHTML = '<i class="fas fa-check-circle"></i> Pay & Offset Now';
+                    return;
+                }
+                
+                const confirmRes = await fetch('http://localhost:5000/api/carbon/offset-confirm', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${token}`
+                    },
+                    body: JSON.stringify({
+                        paymentId: paymentData.data.paymentId,
+                        amount: co2,
+                        provider: project
+                    })
+                });
+                
+                const confirmData = await confirmRes.json();
+                
+                if (confirmData.success) {
+                    alert(`✅ Carbon offset successful! 🌳\n\n` +
+                          `Invoice: ${confirmData.data.invoiceNumber}\n` +
+                          `CO₂ Offset: ${co2} kg\n` +
+                          `Payment Method: ${paymentMethod.replace('_', ' ').toUpperCase()}\n` +
+                          `Cost: $${paymentData.data.amount}\n` +
+                          `Trees Planted: ${paymentData.data.treesPlanted}\n\n` +
+                          `💚 Thank you for helping the planet!`);
+                    
+                    document.getElementById('co2Amount').value = 0;
+                    calculateOffset();
+                    loadOffsetStats();
+                    loadPaymentHistory();
+                } else {
+                    alert('❌ Error: ' + confirmData.message);
+                }
+                
+            } catch (err) {
+                alert('❌ Connection error: ' + err.message);
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = '<i class="fas fa-check-circle"></i> Pay & Offset Now';
+            }
+        }
+
+        // ============================================================
+        // 📄 LOAD PAYMENT HISTORY
+        // ============================================================
+        async function loadPaymentHistory() {
+            try {
+                const res = await fetch('http://localhost:5000/api/carbon/payments', {
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+                const data = await res.json();
+                
+                const container = document.getElementById('paymentHistoryList');
+                const count = document.getElementById('paymentCount');
+                
+                if (!container) return;
+                
+                if (!data.success || data.data.length === 0) {
+                    container.innerHTML = `
+                        <div style="text-align:center; padding:40px; color:#666;">
+                            <i class="fas fa-receipt" style="font-size:2rem; opacity:0.3; display:block; margin-bottom:10px;"></i>
+                            <p>No payment history yet</p>
+                            <p style="font-size:0.85rem; color:#555;">Start offsetting your carbon to see history here</p>
+                        </div>
+                    `;
+                    if (count) count.textContent = '0';
+                    return;
+                }
+                
+                if (count) count.textContent = data.data.length;
+                
+                container.innerHTML = data.data.map(p => {
+                    const statusColors = {
+                        'completed': '#4caf50',
+                        'paid': '#4caf50',
+                        'pending': '#ff9800',
+                        'failed': '#e74c3c',
+                        'refunded': '#9e9e9e'
+                    };
+                    const statusIcons = {
+                        'completed': '✅',
+                        'paid': '✅',
+                        'pending': '⏳',
+                        'failed': '❌',
+                        'refunded': '↩️'
+                    };
+                    
+                    const paymentIcons = {
+                        'credit_card': '💳',
+                        'apple_pay': '🍎',
+                        'google_pay': '📱',
+                        'paypal': '💰'
+                    };
+                    
+                    return `
+                        <div style="background: rgba(20,20,30,0.5); border-radius: 12px; padding: 18px; margin-bottom: 12px; border-left: 4px solid ${statusColors[p.status] || '#666'}; transition: all 0.3s ease;">
+                            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
+                                <div>
+                                    <div style="display: flex; align-items: center; gap: 8px;">
+                                        <span style="font-size: 1.2rem;">${paymentIcons[p.paymentMethod] || '💳'}</span>
+                                        <strong style="color: #D4AF37;">${p.invoiceNumber}</strong>
+                                        <span style="font-size: 0.7rem; background: rgba(212,175,55,0.1); padding: 2px 10px; border-radius: 12px; color: #D4AF37;">${p.paymentMethod.replace('_', ' ').toUpperCase()}</span>
+                                    </div>
+                                    <div style="margin-top: 5px; display: flex; gap: 15px; flex-wrap: wrap; font-size: 0.85rem; color: #888;">
+                                        <span>🌿 ${p.co2Amount} kg CO₂</span>
+                                        <span>🌳 ${p.treesPlanted.toFixed(2)} trees</span>
+                                        <span>📅 ${new Date(p.paidAt || p.createdAt).toLocaleDateString()}</span>
+                                    </div>
+                                </div>
+                                <div style="text-align: right;">
+                                    <div style="font-size: 1.2rem; font-weight: 700; color: #D4AF37;">$${p.amount.toFixed(2)}</div>
+                                    <div style="font-size: 0.8rem;">
+                                        <span style="color: ${statusColors[p.status] || '#666'};">${statusIcons[p.status] || ''} ${p.status.toUpperCase()}</span>
+                                    </div>
+                                    <div class="invoice-actions">
+                                        <button onclick="viewCarbonInvoice('${p.invoiceNumber}')">
+                                            <i class="fas fa-eye"></i> View
+                                        </button>
+                                        <button onclick="downloadCarbonInvoice('${p.invoiceNumber}')" class="btn-download">
+                                            <i class="fas fa-download"></i> Download
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+                
+            } catch (err) {
+                console.error('Error loading payment history:', err);
+                document.getElementById('paymentHistoryList').innerHTML = '<p style="text-align:center; color:#ff6b6b;">Error loading payment history</p>';
+            }
+        }
+
+       // ============================================================
+// 📄 VIEW INVOICE - FIXED (opens in new window with token)
+// ============================================================
+async function viewCarbonInvoice(invoiceId) {
+    const token = localStorage.getItem('token');
+    if (!token) {
+        alert('❌ Please login first');
+        return;
+    }
+    
+    try {
+        // Fetch the invoice HTML with token in header
+        const res = await fetch(`http://localhost:5000/api/carbon/invoice-pdf/${invoiceId}`, {
+            headers: {
+                'Authorization': `Bearer ${token}`
+            }
+        });
+        
+        if (res.ok) {
+            const html = await res.text();
+            // Open in new window
+            const win = window.open('', '_blank');
+            if (win) {
+                win.document.write(html);
+                win.document.close();
+                console.log('✅ Invoice opened!');
+            } else {
+                alert('⚠️ Please allow popups to view invoice');
+            }
+        } else {
+            const error = await res.json();
+            alert('❌ Error: ' + (error.message || 'Failed to load invoice'));
+        }
+    } catch (err) {
+        console.error('Error viewing invoice:', err);
+        alert('❌ Error loading invoice: ' + err.message);
+    }
+}
+
+// ============================================================
+// 📄 DOWNLOAD INVOICE - FIXED
+// ============================================================
+async function downloadCarbonInvoice(invoiceId) {
+    const token = localStorage.getItem('token');
+    if (!token) {
+        alert('❌ Please login first');
+        return;
+    }
+    
+    try {
+        const res = await fetch(`http://localhost:5000/api/carbon/invoice-pdf/${invoiceId}/download`, {
+            headers: {
+                'Authorization': `Bearer ${token}`
+            }
+        });
+        
+        if (res.ok) {
+            const html = await res.text();
+            const blob = new Blob([html], { type: 'text/html' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `invoice-${invoiceId}.html`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+            console.log('✅ Invoice downloaded!');
+        } else {
+            const error = await res.json();
+            alert('❌ Error: ' + (error.message || 'Failed to download invoice'));
+        }
+    } catch (err) {
+        console.error('Error downloading invoice:', err);
+        alert('❌ Error downloading invoice: ' + err.message);
+    }
+}
+        // ============================================================
+        // 🎯 SELECT PROJECT
+        // ============================================================
+        function selectProject(project) {
+            document.getElementById('offsetProject').value = project;
+            document.querySelectorAll('.project-card').forEach(c => c.classList.remove('selected'));
+            document.querySelector(`.project-card:has(#select-${project})`)?.classList.add('selected');
+            
+            document.querySelectorAll('.project-card .btn-select').forEach(btn => {
+                btn.textContent = 'Select';
+            });
+            const selectedBtn = document.getElementById(`select-${project}`);
+            if (selectedBtn) {
+                selectedBtn.textContent = 'Selected';
+            }
+            
+            calculateOffset();
+        }
+
+        // ============================================================
+        // 🎯 EVENT LISTENERS
+        // ============================================================
+        document.getElementById('co2Amount').addEventListener('input', calculateOffset);
+        document.getElementById('offsetProject').addEventListener('change', calculateOffset);
+
+        // ============================================================
+        // 🚀 INIT
+        // ============================================================
+        document.addEventListener('DOMContentLoaded', function() {
+            AOS.init({ duration: 800, once: true });
+            loadOffsetStats();
+            calculateOffset();
+            loadPaymentHistory();
+            
+            document.querySelector('.project-card')?.classList.add('selected');
+            selectPayment('credit_card');
+        });
+
+        // ============================================================
+        // 🔔 TOAST
+        // ============================================================
+        function showToast(message, type = 'info') {
+            const toast = document.createElement('div');
+            toast.style.cssText = `
+                position: fixed;
+                bottom: 30px;
+                right: 30px;
+                background: #1a1a2e;
+                color: #fff;
+                padding: 14px 24px;
+                border-radius: 12px;
+                border-left: 4px solid ${type === 'success' ? '#4caf50' : type === 'error' ? '#ff6b6b' : '#D4AF37'};
+                z-index: 99999;
+                box-shadow: 0 8px 32px rgba(0,0,0,0.4);
+                font-size: 0.95rem;
+                max-width: 400px;
+                animation: slideInToast 0.3s ease;
+            `;
+            toast.textMessage = message;
+            document.body.appendChild(toast);
+            setTimeout(() => {
+                toast.style.animation = 'slideOutToast 0.3s ease';
+                setTimeout(() => toast.remove(), 300);
+            }, 3000);
+        }
+
+        // ============================================================
+        // 👤 NAVIGATION
+        // ============================================================
+        (function updateAuthNav() {
+            const user = JSON.parse(localStorage.getItem('user') || '{}');
+            const authLink = document.getElementById('authNavLink');
+            const userNameSpan = document.getElementById('userNameDisplay');
+
+            if (user && user.name) {
+                if (authLink) {
+                    authLink.innerHTML = '<i class="fas fa-sign-out-alt"></i> Logout';
+                    authLink.href = '#';
+                    authLink.onclick = function(e) {
+                        e.preventDefault();
+                        localStorage.removeItem('token');
+                        localStorage.removeItem('user');
+                        localStorage.removeItem('apiKey');
+                        window.location.href = 'index.html';
+                    };
+                }
+                if (userNameSpan) {
+                    userNameSpan.style.display = 'inline-flex';
+                    userNameSpan.style.alignItems = 'center';
+                    userNameSpan.style.gap = '8px';
+                    userNameSpan.style.background = 'rgba(212, 175, 55, 0.15)';
+                    userNameSpan.style.padding = '5px 12px 5px 8px';
+                    userNameSpan.style.borderRadius = '40px';
+                    userNameSpan.innerHTML = `<i class="fas fa-user-circle" style="font-size: 1.2rem;"></i> ${user.name}`;
+                }
+            } else {
+                if (authLink) {
+                    authLink.innerHTML = '<i class="fas fa-sign-in-alt"></i> Login';
+                    authLink.href = 'login.html';
+                }
+            }
+        })();
+    </script>
+</body>
+</html>
