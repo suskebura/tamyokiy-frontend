@@ -263,6 +263,7 @@
             .stats-grid { grid-template-columns: 1fr; }
         }
     </style>
+    <script src="js/config.js"></script>
 </head>
 <body>
     <div class="mouse-glow" id="mouseGlow"></div>
@@ -404,7 +405,7 @@
             window.location.href = 'login.html';
         }
 
-        const API_BASE = 'http://localhost:5000/api';
+        const API_BASE = API_BASE_URL; // from js/config.js
         let sentimentChart = null;
         let escalationChart = null;
         let trendChart = null;

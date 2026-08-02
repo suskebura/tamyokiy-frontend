@@ -230,6 +230,7 @@
             .inventory-table th, .inventory-table td { padding: 10px 8px; }
         }
     </style>
+    <script src="js/config.js"></script>
 </head>
 <body>
     <div class="mouse-glow" id="mouseGlow"></div>
@@ -360,7 +361,7 @@
         // ===== LOAD WAREHOUSE FILTER =====
         async function loadWarehouseFilter() {
             try {
-                const res = await fetch('http://localhost:5000/api/warehouse/warehouses', {
+                const res = await fetch('https://tamyokiy-backend.onrender.com/api/warehouse/warehouses', {
                     headers: { 'Authorization': `Bearer ${token}` }
                 });
                 const data = await res.json();
@@ -379,7 +380,7 @@
             const status = document.getElementById('invStatusFilter')?.value || '';
             const search = document.getElementById('invSearch')?.value || '';
 
-            let url = `http://localhost:5000/api/warehouse/inventory/${warehouseId || 'all'}?page=${page}&limit=50`;
+            let url = `https://tamyokiy-backend.onrender.com/api/warehouse/inventory/${warehouseId || 'all'}?page=${page}&limit=50`;
             if (status) url += `&status=${status}`;
             if (search) url += `&search=${encodeURIComponent(search)}`;
 
@@ -522,7 +523,7 @@
             if (!status) return;
             if (!confirm(`Update this item to "${status}"?`)) return;
             try {
-                const res = await fetch(`http://localhost:5000/api/warehouse/inventory/${inventoryId}/status`, {
+                const res = await fetch(`https://tamyokiy-backend.onrender.com/api/warehouse/inventory/${inventoryId}/status`, {
                     method: 'PUT',
                     headers: {
                         'Content-Type': 'application/json',
@@ -552,7 +553,7 @@
             let success = 0, failed = 0;
             for (const id of selectedItems) {
                 try {
-                    const res = await fetch(`http://localhost:5000/api/warehouse/inventory/${id}/status`, {
+                    const res = await fetch(`https://tamyokiy-backend.onrender.com/api/warehouse/inventory/${id}/status`, {
                         method: 'PUT',
                         headers: {
                             'Content-Type': 'application/json',

@@ -147,6 +147,7 @@
             }
         }
     </style>
+    <script src="js/config.js"></script>
 </head>
 <body>
     <div class="mouse-glow" id="mouseGlow"></div>
@@ -250,7 +251,7 @@
 
         async function loadVehicle() {
             try {
-                const res = await fetch(`http://localhost:5000/api/fleet/vehicles/${vehicleId}`, {
+                const res = await fetch(`https://tamyokiy-backend.onrender.com/api/fleet/vehicles/${vehicleId}`, {
                     headers: { 'Authorization': `Bearer ${token}` }
                 });
                 const data = await res.json();
@@ -420,7 +421,7 @@
             submitBtn.innerHTML = '<i class="fas fa-spinner fa-pulse"></i> Updating...';
 
             try {
-                const res = await fetch(`http://localhost:5000/api/fleet/vehicles/${vehicleId}`, {
+                const res = await fetch(`https://tamyokiy-backend.onrender.com/api/fleet/vehicles/${vehicleId}`, {
                     method: 'PUT',
                     headers: {
                         'Content-Type': 'application/json',

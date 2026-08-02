@@ -153,6 +153,7 @@
             .btn-gold, .btn-outline { width: 100%; }
         }
     </style>
+    <script src="js/config.js"></script>
 </head>
 <body>
 
@@ -262,7 +263,7 @@
                 console.log('🔵 Fetching shipment:', trackingNumber);
                 
                 // ✅ FIX: Use the correct endpoint
-                const res = await fetch(`http://localhost:5000/api/tracking/${trackingNumber}`, {
+                const res = await fetch(`https://tamyokiy-backend.onrender.com/api/tracking/${trackingNumber}`, {
                     headers: {
                         'Authorization': `Bearer ${token}`
                     }
@@ -273,7 +274,7 @@
                 if (res.status === 404) {
                     console.log('⚠️ Shipment not found, trying alternative endpoint...');
                     // Try alternative endpoint
-                    const altRes = await fetch(`http://localhost:5000/api/client/shipments/${trackingNumber}`, {
+                    const altRes = await fetch(`https://tamyokiy-backend.onrender.com/api/client/shipments/${trackingNumber}`, {
                         headers: {
                             'Authorization': `Bearer ${token}`
                         }

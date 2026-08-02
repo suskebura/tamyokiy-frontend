@@ -376,6 +376,7 @@
             .modal-content { max-width: 95%; }
         }
     </style>
+    <script src="js/config.js"></script>
 </head>
 <body>
     <!-- ===== 🔐 ADMIN ONLY ACCESS CHECK ===== -->
@@ -495,7 +496,7 @@
 
             try {
                 // ✅ TRY 1: Search by _id first
-                let res = await fetch(`http://localhost:5000/api/routes/${routeId}`, {
+                let res = await fetch(`https://tamyokiy-backend.onrender.com/api/routes/${routeId}`, {
                     headers: { 'Authorization': `Bearer ${token}` }
                 });
                 let data = await res.json();
@@ -504,7 +505,7 @@
                 if (!data.success) {
                     console.log('🔍 Route not found by _id, trying routeNumber...');
                     
-                    const allRoutesRes = await fetch('http://localhost:5000/api/routes?limit=100', {
+                    const allRoutesRes = await fetch('https://tamyokiy-backend.onrender.com/api/routes?limit=100', {
                         headers: { 'Authorization': `Bearer ${token}` }
                     });
                     const allRoutesData = await allRoutesRes.json();
@@ -515,7 +516,7 @@
                         if (foundRoute) {
                             console.log(`✅ Found route by routeNumber: ${foundRoute.routeNumber}`);
                             // Get full details using the real _id
-                            const foundRes = await fetch(`http://localhost:5000/api/routes/${foundRoute._id}`, {
+                            const foundRes = await fetch(`https://tamyokiy-backend.onrender.com/api/routes/${foundRoute._id}`, {
                                 headers: { 'Authorization': `Bearer ${token}` }
                             });
                             data = await foundRes.json();
@@ -756,7 +757,7 @@
             if (!status) return;
 
             try {
-                const res = await fetch(`http://localhost:5000/api/routes/${routeId}/stops/${stopId}/status`, {
+                const res = await fetch(`https://tamyokiy-backend.onrender.com/api/routes/${routeId}/stops/${stopId}/status`, {
                     method: 'PUT',
                     headers: {
                         'Content-Type': 'application/json',
@@ -780,7 +781,7 @@
             if (!confirm('Start this route?')) return;
 
             try {
-                const res = await fetch(`http://localhost:5000/api/routes/${currentRouteId}/status`, {
+                const res = await fetch(`https://tamyokiy-backend.onrender.com/api/routes/${currentRouteId}/status`, {
                     method: 'PUT',
                     headers: {
                         'Content-Type': 'application/json',
@@ -804,7 +805,7 @@
             if (!confirm('Mark this route as completed?')) return;
 
             try {
-                const res = await fetch(`http://localhost:5000/api/routes/${currentRouteId}/status`, {
+                const res = await fetch(`https://tamyokiy-backend.onrender.com/api/routes/${currentRouteId}/status`, {
                     method: 'PUT',
                     headers: {
                         'Content-Type': 'application/json',
@@ -828,7 +829,7 @@
             if (!confirm('Cancel this route?')) return;
 
             try {
-                const res = await fetch(`http://localhost:5000/api/routes/${currentRouteId}/status`, {
+                const res = await fetch(`https://tamyokiy-backend.onrender.com/api/routes/${currentRouteId}/status`, {
                     method: 'PUT',
                     headers: {
                         'Content-Type': 'application/json',
@@ -852,7 +853,7 @@
         async function assignDriver() {
             try {
                 // Fetch available drivers
-                const res = await fetch('http://localhost:5000/api/admin/drivers', {
+                const res = await fetch('https://tamyokiy-backend.onrender.com/api/admin/drivers', {
                     headers: { 'Authorization': `Bearer ${token}` }
                 });
                 const data = await res.json();
@@ -917,7 +918,7 @@
             if (!confirm(`Assign ${driverName} to this route?`)) return;
             
             try {
-                const res = await fetch(`http://localhost:5000/api/routes/${currentRouteId}/assign-driver`, {
+                const res = await fetch(`https://tamyokiy-backend.onrender.com/api/routes/${currentRouteId}/assign-driver`, {
                     method: 'PUT',
                     headers: {
                         'Content-Type': 'application/json',

@@ -140,6 +140,7 @@
             .manual-input { flex-direction: column; }
         }
     </style>
+    <script src="js/config.js"></script>
 </head>
 <body>
     <div class="scan-container">
@@ -230,7 +231,7 @@
 
         async function lookupTrackingNumber(trackingNumber) {
             try {
-                const res = await fetch(`http://localhost:5000/api/public/track/${trackingNumber}`);
+                const res = await fetch(`https://tamyokiy-backend.onrender.com/api/public/track/${trackingNumber}`);
                 const data = await res.json();
                 
                 if (!data.success) {
@@ -290,7 +291,7 @@
             if (!confirm(`Update to ${statusLabels[status] || status}?`)) return;
             
             try {
-                const res = await fetch(`http://localhost:5000/api/driver/shipments/${currentTrackingNumber}/status`, {
+                const res = await fetch(`https://tamyokiy-backend.onrender.com/api/driver/shipments/${currentTrackingNumber}/status`, {
                     method: 'PUT',
                     headers: {
                         'Content-Type': 'application/json',

@@ -832,6 +832,7 @@
             #notificationBanner .banner-message { font-size: 0.75rem; }
         }
     </style>
+    <script src="js/config.js"></script>
 </head>
 <body>
 
@@ -1058,7 +1059,7 @@
         // 🚗 LIVE CUSTOMER TRACKING - WITH SHARE MODAL & ROUTE HISTORY & RATING & PHOTO UPLOAD
         // ============================================================
 
-        const API_BASE = 'http://localhost:5000/api';
+        const API_BASE = API_BASE_URL; // from js/config.js
 
         // ===== GET TRACKING NUMBER FROM URL =====
         function getTrackingFromURL() {
@@ -1669,7 +1670,7 @@
         async function checkIfRated(trackingNumber) {
             try {
                 const token = localStorage.getItem('token');
-                const res = await fetch(`http://localhost:5000/api/rating/shipment/${trackingNumber}`, {
+                const res = await fetch(`https://tamyokiy-backend.onrender.com/api/rating/shipment/${trackingNumber}`, {
                     headers: { 'Authorization': `Bearer ${token}` }
                 });
                 const data = await res.json();
@@ -1706,7 +1707,7 @@
             btn.style.opacity = '0.6';
             
             try {
-                const res = await fetch('http://localhost:5000/api/rating/submit', {
+                const res = await fetch('https://tamyokiy-backend.onrender.com/api/rating/submit', {
                     method: 'POST',
                     headers: {
                         'Content-Type': 'application/json',
@@ -1787,7 +1788,7 @@
             showToast('📸 Uploading photo...', 'info');
 
             try {
-                const res = await fetch(`http://localhost:5000/api/tracking/upload-photo/${trackingNum}`, {
+                const res = await fetch(`https://tamyokiy-backend.onrender.com/api/tracking/upload-photo/${trackingNum}`, {
                     method: 'POST',
                     headers: {
                         'Authorization': `Bearer ${token}`
@@ -1802,7 +1803,7 @@
                     // Show preview
                     const preview = document.getElementById('photoPreview');
                     const img = document.getElementById('photoPreviewImg');
-                    img.src = `http://localhost:5000${data.photoUrl}`;
+                    img.src = `https://tamyokiy-backend.onrender.com${data.photoUrl}`;
                     preview.style.display = 'block';
                     document.getElementById('photoUploadSection').style.display = 'none';
                 } else {
@@ -1829,7 +1830,7 @@
                     const preview = document.getElementById('photoPreview');
                     const img = document.getElementById('photoPreviewImg');
                     if (preview && img) {
-                        img.src = `http://localhost:5000${data.shipment.deliveryPhoto}`;
+                        img.src = `https://tamyokiy-backend.onrender.com${data.shipment.deliveryPhoto}`;
                         preview.style.display = 'block';
                     }
                 } else {

@@ -523,6 +523,7 @@
             .payment-option p { font-size: 0.6rem; }
         }
     </style>
+    <script src="js/config.js"></script>
 </head>
 <body>
     <nav class="clean-nav">
@@ -1219,7 +1220,7 @@
         // ============================================================
         async function loadOffsetStats() {
             try {
-                const res = await fetch('http://localhost:5000/api/carbon/stats', {
+                const res = await fetch('https://tamyokiy-backend.onrender.com/api/carbon/stats', {
                     headers: { 'Authorization': `Bearer ${token}` }
                 });
                 const data = await res.json();
@@ -1305,7 +1306,7 @@
             btn.innerHTML = '<i class="fas fa-spinner fa-pulse"></i> Processing payment...';
             
             try {
-                const paymentRes = await fetch('http://localhost:5000/api/carbon/offset-payment', {
+                const paymentRes = await fetch('https://tamyokiy-backend.onrender.com/api/carbon/offset-payment', {
                     method: 'POST',
                     headers: {
                         'Content-Type': 'application/json',
@@ -1344,7 +1345,7 @@
                     return;
                 }
                 
-                const confirmRes = await fetch('http://localhost:5000/api/carbon/offset-confirm', {
+                const confirmRes = await fetch('https://tamyokiy-backend.onrender.com/api/carbon/offset-confirm', {
                     method: 'POST',
                     headers: {
                         'Content-Type': 'application/json',
@@ -1389,7 +1390,7 @@
         // ============================================================
         async function loadPaymentHistory() {
             try {
-                const res = await fetch('http://localhost:5000/api/carbon/payments', {
+                const res = await fetch('https://tamyokiy-backend.onrender.com/api/carbon/payments', {
                     headers: { 'Authorization': `Bearer ${token}` }
                 });
                 const data = await res.json();
@@ -1488,7 +1489,7 @@ async function viewCarbonInvoice(invoiceId) {
     
     try {
         // Fetch the invoice HTML with token in header
-        const res = await fetch(`http://localhost:5000/api/carbon/invoice-pdf/${invoiceId}`, {
+        const res = await fetch(`https://tamyokiy-backend.onrender.com/api/carbon/invoice-pdf/${invoiceId}`, {
             headers: {
                 'Authorization': `Bearer ${token}`
             }
@@ -1526,7 +1527,7 @@ async function downloadCarbonInvoice(invoiceId) {
     }
     
     try {
-        const res = await fetch(`http://localhost:5000/api/carbon/invoice-pdf/${invoiceId}/download`, {
+        const res = await fetch(`https://tamyokiy-backend.onrender.com/api/carbon/invoice-pdf/${invoiceId}/download`, {
             headers: {
                 'Authorization': `Bearer ${token}`
             }

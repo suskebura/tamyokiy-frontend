@@ -134,6 +134,7 @@
             }
         }
     </style>
+    <script src="js/config.js"></script>
 </head>
 <body>
     <div class="mouse-glow" id="mouseGlow"></div>
@@ -358,7 +359,7 @@
             submitBtn.innerHTML = '<i class="fas fa-spinner fa-pulse"></i> Adding...';
 
             try {
-                const res = await fetch('http://localhost:5000/api/fleet/vehicles', {
+                const res = await fetch('https://tamyokiy-backend.onrender.com/api/fleet/vehicles', {
                     method: 'POST',
                     headers: {
                         'Content-Type': 'application/json',

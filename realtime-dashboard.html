@@ -459,6 +459,7 @@
             }
         }
     </style>
+    <script src="js/config.js"></script>
 </head>
 <body>
     <div class="mouse-glow" id="mouseGlow"></div>
@@ -695,10 +696,10 @@
                 const headers = { 'Authorization': `Bearer ${token}` };
 
                 const [shipmentsRes, driversRes, routesRes, statsRes] = await Promise.all([
-                    fetch('http://localhost:5000/api/admin/shipments', { headers }),
-                    fetch('http://localhost:5000/api/admin/drivers', { headers }),
-                    fetch('http://localhost:5000/api/routes?limit=100', { headers }),
-                    fetch('http://localhost:5000/api/admin/stats', { headers })
+                    fetch('https://tamyokiy-backend.onrender.com/api/admin/shipments', { headers }),
+                    fetch('https://tamyokiy-backend.onrender.com/api/admin/drivers', { headers }),
+                    fetch('https://tamyokiy-backend.onrender.com/api/routes?limit=100', { headers }),
+                    fetch('https://tamyokiy-backend.onrender.com/api/admin/stats', { headers })
                 ]);
 
                 const shipments = await shipmentsRes.json();

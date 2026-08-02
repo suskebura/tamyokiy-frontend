@@ -215,6 +215,7 @@
             .info-label { width: 100%; margin-bottom: 5px; }
         }
     </style>
+    <script src="js/config.js"></script>
 </head>
 <body>
     <div class="mouse-glow" id="mouseGlow"></div>
@@ -321,7 +322,7 @@
 
         async function loadProfile() {
             try {
-                const res = await fetch('http://localhost:5000/api/user/profile', {
+                const res = await fetch('https://tamyokiy-backend.onrender.com/api/user/profile', {
                     headers: { 'Authorization': `Bearer ${token}` }
                 });
                 const user = await res.json();
@@ -333,7 +334,7 @@
                     profilePicHtml = `
                         <div class="profile-picture-section">
                             <div class="profile-picture-container">
-                                <img src="http://localhost:5000${user.profilePicture}" class="profile-preview" id="profilePreview" alt="Profile Picture">
+                                <img src="https://tamyokiy-backend.onrender.com${user.profilePicture}" class="profile-preview" id="profilePreview" alt="Profile Picture">
                                 <button class="upload-btn" onclick="document.getElementById('fileInput').click()">
                                     <i class="fas fa-camera"></i>
                                 </button>
@@ -448,7 +449,7 @@
             showToast('Uploading...', 'info');
 
             try {
-                const res = await fetch('http://localhost:5000/api/user/upload-profile-pic', {
+                const res = await fetch('https://tamyokiy-backend.onrender.com/api/user/upload-profile-pic', {
                     method: 'POST',
                     headers: { 'Authorization': `Bearer ${token}` },
                     body: formData
@@ -475,7 +476,7 @@
             if (!confirm('Remove your profile picture?')) return;
 
             try {
-                const res = await fetch('http://localhost:5000/api/user/remove-profile-pic', {
+                const res = await fetch('https://tamyokiy-backend.onrender.com/api/user/remove-profile-pic', {
                     method: 'DELETE',
                     headers: { 'Authorization': `Bearer ${token}` }
                 });
@@ -507,7 +508,7 @@
             }
             
             try {
-                const res = await fetch('http://localhost:5000/api/user/profile', {
+                const res = await fetch('https://tamyokiy-backend.onrender.com/api/user/profile', {
                     method: 'PUT',
                     headers: {
                         'Content-Type': 'application/json',
@@ -551,7 +552,7 @@
             }
 
             try {
-                const res = await fetch('http://localhost:5000/api/user/change-password', {
+                const res = await fetch('https://tamyokiy-backend.onrender.com/api/user/change-password', {
                     method: 'PUT',
                     headers: {
                         'Content-Type': 'application/json',
@@ -578,7 +579,7 @@
                 const confirmation = prompt('Type "DELETE" to confirm account deletion');
                 if (confirmation === 'DELETE') {
                     try {
-                        const res = await fetch('http://localhost:5000/api/user/account', {
+                        const res = await fetch('https://tamyokiy-backend.onrender.com/api/user/account', {
                             method: 'DELETE',
                             headers: { 'Authorization': `Bearer ${token}` }
                         });

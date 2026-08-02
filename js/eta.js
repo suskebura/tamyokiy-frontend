@@ -1,7 +1,10 @@
 // js/eta.js
 // Shared ETA functions for all frontend pages
 
-const ETA_API_URL = 'http://localhost:5000/api/eta';
+// ETA_API_URL is defined in js/config.js (loaded in the <head>).
+// The fallback below keeps this file functional if config.js is
+// not loaded on a particular page.
+const ETA_API_URL = window.ETA_API_URL || 'https://tamyokiy-backend.onrender.com/api/eta';
 
 /**
  * Get ETA prediction for coordinates

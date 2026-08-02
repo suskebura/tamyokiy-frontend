@@ -123,6 +123,7 @@
             to { transform: rotate(360deg); }
         }
     </style>
+    <script src="js/config.js"></script>
 </head>
 <body>
     <div class="mouse-glow" id="mouseGlow"></div>
@@ -226,7 +227,7 @@
 
         async function loadMaintenance() {
             try {
-                const res = await fetch('http://localhost:5000/api/fleet/maintenance', {
+                const res = await fetch('https://tamyokiy-backend.onrender.com/api/fleet/maintenance', {
                     headers: { 'Authorization': `Bearer ${token}` }
                 });
                 const data = await res.json();
@@ -344,7 +345,7 @@
         async function showAddMaintenance() {
             // Load vehicles for dropdown
             try {
-                const res = await fetch('http://localhost:5000/api/fleet/vehicles', {
+                const res = await fetch('https://tamyokiy-backend.onrender.com/api/fleet/vehicles', {
                     headers: { 'Authorization': `Bearer ${token}` }
                 });
                 const data = await res.json();
@@ -474,7 +475,7 @@
             }
 
             try {
-                const res = await fetch('http://localhost:5000/api/fleet/maintenance', {
+                const res = await fetch('https://tamyokiy-backend.onrender.com/api/fleet/maintenance', {
                     method: 'POST',
                     headers: {
                         'Content-Type': 'application/json',
@@ -505,7 +506,7 @@
             if (!confirm(`Update maintenance status to ${status}?`)) return;
 
             try {
-                const res = await fetch(`http://localhost:5000/api/fleet/maintenance/${id}/status`, {
+                const res = await fetch(`https://tamyokiy-backend.onrender.com/api/fleet/maintenance/${id}/status`, {
                     method: 'PUT',
                     headers: {
                         'Content-Type': 'application/json',

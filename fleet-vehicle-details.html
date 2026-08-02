@@ -157,6 +157,7 @@
             }
         }
     </style>
+    <script src="js/config.js"></script>
 </head>
 <body>
     <div class="mouse-glow" id="mouseGlow"></div>
@@ -255,7 +256,7 @@
 
         async function loadVehicleDetails() {
             try {
-                const res = await fetch(`http://localhost:5000/api/fleet/vehicles/${vehicleId}`, {
+                const res = await fetch(`https://tamyokiy-backend.onrender.com/api/fleet/vehicles/${vehicleId}`, {
                     headers: { 'Authorization': `Bearer ${token}` }
                 });
                 const data = await res.json();
@@ -405,7 +406,7 @@
         async function assignDriver(vehicleId) {
             // Fetch available drivers
             try {
-                const res = await fetch('http://localhost:5000/api/admin/drivers', {
+                const res = await fetch('https://tamyokiy-backend.onrender.com/api/admin/drivers', {
                     headers: { 'Authorization': `Bearer ${token}` }
                 });
                 const data = await res.json();
@@ -474,7 +475,7 @@
             }
 
             try {
-                const res = await fetch(`http://localhost:5000/api/fleet/vehicles/${vehicleId}/assign-driver`, {
+                const res = await fetch(`https://tamyokiy-backend.onrender.com/api/fleet/vehicles/${vehicleId}/assign-driver`, {
                     method: 'PUT',
                     headers: {
                         'Content-Type': 'application/json',

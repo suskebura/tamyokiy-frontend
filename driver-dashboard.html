@@ -2284,6 +2284,7 @@
             .btn-live-track { padding: 6px 12px; font-size: 0.7rem; }
         }
     </style>
+    <script src="js/config.js"></script>
 </head>
 <body>
     <!-- ===== NAVIGATION ===== -->
@@ -3205,7 +3206,7 @@
         async function updateDriverStatus(status) {
             console.log('🔄 [STATUS] Updating driver status to:', status);
             try {
-                const res = await fetch('http://localhost:5000/api/driver/status', {
+                const res = await fetch('https://tamyokiy-backend.onrender.com/api/driver/status', {
                     method: 'PUT',
                     headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` },
                     body: JSON.stringify({ driverStatus: status })
@@ -3235,7 +3236,7 @@
         // ===== NOTIFICATIONS =====
         async function loadNotifications() {
             try {
-                const res = await fetch('http://localhost:5000/api/notifications', {
+                const res = await fetch('https://tamyokiy-backend.onrender.com/api/notifications', {
                     headers: { 'Authorization': `Bearer ${token}` }
                 });
                 const data = await res.json();
@@ -3285,7 +3286,7 @@
         
         async function markAsRead(id) {
             try {
-                await fetch(`http://localhost:5000/api/notifications/${id}/read`, {
+                await fetch(`https://tamyokiy-backend.onrender.com/api/notifications/${id}/read`, {
                     method: 'PUT',
                     headers: { 'Authorization': `Bearer ${token}` }
                 });
@@ -3297,7 +3298,7 @@
         
         async function markAllRead() {
             try {
-                await fetch('http://localhost:5000/api/notifications/read-all', {
+                await fetch('https://tamyokiy-backend.onrender.com/api/notifications/read-all', {
                     method: 'PUT',
                     headers: { 'Authorization': `Bearer ${token}` }
                 });
@@ -3329,7 +3330,7 @@
             
             try {
                 const token = localStorage.getItem('token');
-                const res = await fetch(`http://localhost:5000/api/assignment/accept/${trackingNumber}`, {
+                const res = await fetch(`https://tamyokiy-backend.onrender.com/api/assignment/accept/${trackingNumber}`, {
                     method: 'POST',
                     headers: {
                         'Authorization': `Bearer ${token}`,
@@ -3431,7 +3432,7 @@
             
             try {
                 const token = localStorage.getItem('token');
-                const res = await fetch(`http://localhost:5000/api/assignment/reject/${trackingNumber}`, {
+                const res = await fetch(`https://tamyokiy-backend.onrender.com/api/assignment/reject/${trackingNumber}`, {
                     method: 'POST',
                     headers: {
                         'Authorization': `Bearer ${token}`,
@@ -3608,7 +3609,7 @@
 
             try {
                 const token = localStorage.getItem('token');
-                const res = await fetch('http://localhost:5000/api/driver/start-gps', {
+                const res = await fetch('https://tamyokiy-backend.onrender.com/api/driver/start-gps', {
                     method: 'POST',
                     headers: {
                         'Content-Type': 'application/json',
@@ -3695,7 +3696,7 @@
             try {
                 const token = localStorage.getItem('token');
                 
-                await fetch('http://localhost:5000/api/driver-location/update', {
+                await fetch('https://tamyokiy-backend.onrender.com/api/driver-location/update', {
                     method: 'POST',
                     headers: {
                         'Content-Type': 'application/json',
@@ -3733,7 +3734,7 @@
                 isGpsActive = false;
                 
                 const token = localStorage.getItem('token');
-                const res = await fetch('http://localhost:5000/api/driver/stop-gps', {
+                const res = await fetch('https://tamyokiy-backend.onrender.com/api/driver/stop-gps', {
                     method: 'POST',
                     headers: {
                         'Content-Type': 'application/json',
@@ -3897,7 +3898,7 @@
         
         async function loadRouteHistory() {
             try {
-                const res = await fetch(`http://localhost:5000/api/driver/my-routes/completed?limit=20`, {
+                const res = await fetch(`https://tamyokiy-backend.onrender.com/api/driver/my-routes/completed?limit=20`, {
                     headers: { 'Authorization': `Bearer ${token}` }
                 });
                 const data = await res.json();
@@ -3957,7 +3958,7 @@
         
         async function getOptimizedRouteSuggestion() {
             try {
-                const res = await fetch(`http://localhost:5000/api/driver/shipments`, {
+                const res = await fetch(`https://tamyokiy-backend.onrender.com/api/driver/shipments`, {
                     headers: { 'Authorization': `Bearer ${token}` }
                 });
                 const data = await res.json();
@@ -3985,7 +3986,7 @@
                 
                 showToast('🧠 Optimizing route...', 'info');
                 
-                const optRes = await fetch('http://localhost:5001/optimize', {
+                const optRes = await fetch(`${OPTIMIZATION_SERVICE_URL}/optimize`, {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify({
@@ -4259,7 +4260,7 @@
         async function loadDriverPerformance() {
             try {
                 const token = localStorage.getItem('token');
-                const res = await fetch('http://localhost:5000/api/driver/performance', {
+                const res = await fetch('https://tamyokiy-backend.onrender.com/api/driver/performance', {
                     headers: { 'Authorization': `Bearer ${token}` }
                 });
                 const data = await res.json();
@@ -4341,7 +4342,7 @@
         
         async function loadWeeklyPerformance() {
             try {
-                const res = await fetch(`http://localhost:5000/api/driver/weekly-stats`, {
+                const res = await fetch(`https://tamyokiy-backend.onrender.com/api/driver/weekly-stats`, {
                     headers: { 'Authorization': `Bearer ${token}` }
                 });
                 const data = await res.json();
@@ -4428,7 +4429,7 @@
             
             for (const item of queue) {
                 try {
-                    const res = await fetch(`http://localhost:5000/api${item.action}`, {
+                    const res = await fetch(`https://tamyokiy-backend.onrender.com/api${item.action}`, {
                         method: 'POST',
                         headers: {
                             'Content-Type': 'application/json',
@@ -4457,7 +4458,7 @@
         // ================================================================
         async function loadAssignedRoutes() {
             try {
-                const res = await fetch(`http://localhost:5000/api/routes?driverId=${user.id}&status=planned,in_progress`, {
+                const res = await fetch(`https://tamyokiy-backend.onrender.com/api/routes?driverId=${user.id}&status=planned,in_progress`, {
                     headers: { 'Authorization': `Bearer ${token}` }
                 });
                 const data = await res.json();
@@ -4530,7 +4531,7 @@
         // ===== VIEW ROUTE ON MAP =====
         async function viewRouteOnMap(routeId) {
             try {
-                const res = await fetch(`http://localhost:5000/api/routes/${routeId}`, {
+                const res = await fetch(`https://tamyokiy-backend.onrender.com/api/routes/${routeId}`, {
                     headers: { 'Authorization': `Bearer ${token}` }
                 });
                 const data = await res.json();
@@ -4562,7 +4563,7 @@
         // ================================================================
         async function loadMyRoute() {
             try {
-                const res = await fetch('http://localhost:5000/api/driver/my-route', {
+                const res = await fetch('https://tamyokiy-backend.onrender.com/api/driver/my-route', {
                     headers: { 'Authorization': `Bearer ${token}` }
                 });
                 const data = await res.json();
@@ -4658,7 +4659,7 @@
             if (!confirm('Mark this stop as completed?')) return;
             
             try {
-                const res = await fetch(`http://localhost:5000/api/driver/my-route/stop/${stopId}`, {
+                const res = await fetch(`https://tamyokiy-backend.onrender.com/api/driver/my-route/stop/${stopId}`, {
                     method: 'PUT',
                     headers: {
                         'Content-Type': 'application/json',
@@ -4685,7 +4686,7 @@
         // ================================================================
         async function loadAIETAStats() {
             try {
-                const res = await fetch('http://localhost:5000/api/eta/accuracy-stats', {
+                const res = await fetch('https://tamyokiy-backend.onrender.com/api/eta/accuracy-stats', {
                     headers: { 'Authorization': `Bearer ${token}` }
                 });
                 const data = await res.json();
@@ -4709,7 +4710,7 @@
         
         async function countAtRiskShipments() {
             try {
-                const res = await fetch('http://localhost:5000/api/driver/shipments', {
+                const res = await fetch('https://tamyokiy-backend.onrender.com/api/driver/shipments', {
                     headers: { 'Authorization': `Bearer ${token}` }
                 });
                 const data = await res.json();
@@ -4734,7 +4735,7 @@
         // ================================================================
         async function loadDriverData() {
             try {
-                const profileRes = await fetch('http://localhost:5000/api/user/profile', {
+                const profileRes = await fetch('https://tamyokiy-backend.onrender.com/api/user/profile', {
                     headers: { 'Authorization': `Bearer ${token}` }
                 });
                 const driver = await profileRes.json();
@@ -4774,7 +4775,7 @@
                 statusBadge.className = `driver-status-badge ${statusMap[driverStatus] ? statusMap[driverStatus][1] : 'status-offline'}`;
                 
                 // ===== LOAD SHIPMENTS =====
-                const shipmentsRes = await fetch('http://localhost:5000/api/driver/shipments', {
+                const shipmentsRes = await fetch('https://tamyokiy-backend.onrender.com/api/driver/shipments', {
                     headers: { 'Authorization': `Bearer ${token}` }
                 });
                 const shipmentsData = await shipmentsRes.json();
@@ -4873,7 +4874,7 @@
         // ===== LOAD DRIVER RATINGS =====
         async function loadDriverRatings() {
             try {
-                const res = await fetch('http://localhost:5000/api/rating/my-ratings', {
+                const res = await fetch('https://tamyokiy-backend.onrender.com/api/rating/my-ratings', {
                     headers: { 'Authorization': `Bearer ${token}` }
                 });
                 const data = await res.json();
@@ -5107,8 +5108,8 @@
                             ${s.barcode ? `<button onclick="event.stopPropagation(); viewQRCodeDriver('${s.trackingNumber}')" class="barcode-btn-small"><i class="fas fa-barcode"></i> Bar</button>` : ''}
                         </div>
                     ` : ''}
-                    ${s.deliveryProof?.deliveryPhoto ? `<p><strong>📸 Photo:</strong> <a href="http://localhost:5000${s.deliveryProof.deliveryPhoto}" target="_blank" onclick="event.stopPropagation();">View Photo</a></p>` : ''}
-                    ${s.deliveryProof?.recipientSignature ? `<p><strong>✍️ Signature:</strong> <a href="http://localhost:5000${s.deliveryProof.recipientSignature}" target="_blank" onclick="event.stopPropagation();">View Signature</a></p>` : ''}
+                    ${s.deliveryProof?.deliveryPhoto ? `<p><strong>📸 Photo:</strong> <a href="https://tamyokiy-backend.onrender.com${s.deliveryProof.deliveryPhoto}" target="_blank" onclick="event.stopPropagation();">View Photo</a></p>` : ''}
+                    ${s.deliveryProof?.recipientSignature ? `<p><strong>✍️ Signature:</strong> <a href="https://tamyokiy-backend.onrender.com${s.deliveryProof.recipientSignature}" target="_blank" onclick="event.stopPropagation();">View Signature</a></p>` : ''}
                 </div>
             `).join('');
         }
@@ -5160,7 +5161,7 @@
         // ===== SHOW DELIVERY DETAILS =====
         async function showDeliveryDetails(trackingNumber) {
             try {
-                const res = await fetch(`http://localhost:5000/api/tracking/${trackingNumber}`, {
+                const res = await fetch(`https://tamyokiy-backend.onrender.com/api/tracking/${trackingNumber}`, {
                     headers: { 'Authorization': `Bearer ${token}` }
                 });
                 const s = await res.json();
@@ -5191,7 +5192,7 @@
             const select = document.getElementById(`statusSelect_${trackingNumber}`);
             const newStatus = select.value;
             try {
-                const res = await fetch(`http://localhost:5000/api/driver/shipments/${trackingNumber}/status`, {
+                const res = await fetch(`https://tamyokiy-backend.onrender.com/api/driver/shipments/${trackingNumber}/status`, {
                     method: 'PUT',
                     headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` },
                     body: JSON.stringify({ status: newStatus })
@@ -5253,7 +5254,7 @@
             formData.append('signature', signatureBlob, 'signature.png');
             showToast('Completing delivery...', 'info');
             try {
-                const res = await fetch(`http://localhost:5000/api/driver/complete/${currentDeliveryTracking}`, {
+                const res = await fetch(`https://tamyokiy-backend.onrender.com/api/driver/complete/${currentDeliveryTracking}`, {
                     method: 'POST',
                     headers: { 'Authorization': `Bearer ${token}` },
                     body: formData
@@ -5274,7 +5275,7 @@
         
         // ===== VIEW QR CODE (DRIVER) =====
         function viewQRCodeDriver(trackingNumber) {
-            fetch(`http://localhost:5000/api/public/track/${trackingNumber}`)
+            fetch(`https://tamyokiy-backend.onrender.com/api/public/track/${trackingNumber}`)
                 .then(res => res.json())
                 .then(data => {
                     if (!data.success) {
@@ -5282,8 +5283,8 @@
                         return;
                     }
                     const shipment = data.shipment;
-                    const qrUrl = shipment.qrCode ? `http://localhost:5000${shipment.qrCode}` : null;
-                    const barcodeUrl = shipment.barcode ? `http://localhost:5000${shipment.barcode}` : null;
+                    const qrUrl = shipment.qrCode ? `https://tamyokiy-backend.onrender.com${shipment.qrCode}` : null;
+                    const barcodeUrl = shipment.barcode ? `https://tamyokiy-backend.onrender.com${shipment.barcode}` : null;
                     if (!qrUrl && !barcodeUrl) {
                         showToast('No QR or Barcode found', 'error');
                         return;
@@ -5371,7 +5372,7 @@
                 <div class="loading"><i class="fas fa-spinner fa-pulse"></i> Loading conversations...</div>
             `;
             try {
-                const convRes = await fetch('http://localhost:5000/api/messages/conversations', {
+                const convRes = await fetch('https://tamyokiy-backend.onrender.com/api/messages/conversations', {
                     headers: { 'Authorization': `Bearer ${token}` }
                 });
                 const convData = await convRes.json();
@@ -5379,7 +5380,7 @@
                     container.innerHTML = `<p style="color:#ff6b6b;">Error loading conversations</p>`;
                     return;
                 }
-                const adminsRes = await fetch('http://localhost:5000/api/messages/admin/list', {
+                const adminsRes = await fetch('https://tamyokiy-backend.onrender.com/api/messages/admin/list', {
                     headers: { 'Authorization': `Bearer ${token}` }
                 });
                 const adminsData = await adminsRes.json();
@@ -5498,7 +5499,7 @@
                 body.innerHTML = '<div style="text-align:center; padding:40px; color:#888;"><i class="fas fa-spinner fa-pulse"></i> Loading...</div>';
             }
             try {
-                const res = await fetch(`http://localhost:5000/api/messages/conversation/${conversationId}?limit=50`, {
+                const res = await fetch(`https://tamyokiy-backend.onrender.com/api/messages/conversation/${conversationId}?limit=50`, {
                     headers: { 'Authorization': `Bearer ${token}` }
                 });
                 const data = await res.json();
@@ -5595,7 +5596,7 @@
                 sendBtn.disabled = true;
             }
             try {
-                const convRes = await fetch(`http://localhost:5000/api/messages/conversation/${currentConversationId}?limit=1`, {
+                const convRes = await fetch(`https://tamyokiy-backend.onrender.com/api/messages/conversation/${currentConversationId}?limit=1`, {
                     headers: { 'Authorization': `Bearer ${token}` }
                 });
                 const convData = await convRes.json();
@@ -5612,7 +5613,7 @@
                     if (sendBtn) { sendBtn.innerHTML = originalText; sendBtn.disabled = false; }
                     return;
                 }
-                const res = await fetch('http://localhost:5000/api/messages/send', {
+                const res = await fetch('https://tamyokiy-backend.onrender.com/api/messages/send', {
                     method: 'POST',
                     headers: {
                         'Content-Type': 'application/json',
@@ -5691,7 +5692,7 @@
                 btn.disabled = true;
             }
             try {
-                const res = await fetch('http://localhost:5000/api/messages/send', {
+                const res = await fetch('https://tamyokiy-backend.onrender.com/api/messages/send', {
                     method: 'POST',
                     headers: {
                         'Content-Type': 'application/json',
@@ -5725,7 +5726,7 @@
         
         async function updateUnreadMessageCountDriver() {
             try {
-                const res = await fetch('http://localhost:5000/api/messages/unread/count', {
+                const res = await fetch('https://tamyokiy-backend.onrender.com/api/messages/unread/count', {
                     headers: { 'Authorization': `Bearer ${token}` }
                 });
                 const data = await res.json();

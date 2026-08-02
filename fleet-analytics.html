@@ -209,6 +209,7 @@
             }
         }
     </style>
+    <script src="js/config.js"></script>
 </head>
 <body>
     <div class="mouse-glow" id="mouseGlow"></div>
@@ -333,7 +334,7 @@
             `;
 
             try {
-                const res = await fetch(`http://localhost:5000/api/fleet/analytics/dashboard?period=${period}`, {
+                const res = await fetch(`https://tamyokiy-backend.onrender.com/api/fleet/analytics/dashboard?period=${period}`, {
                     headers: { 'Authorization': `Bearer ${token}` }
                 });
                 const data = await res.json();

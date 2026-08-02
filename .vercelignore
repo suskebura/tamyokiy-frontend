@@ -1,0 +1,12 @@
+# Large video files excluded to stay within Vercel's deployment size limit.
+# The remaining smaller videos (home, login, contact, dashboard, zazo) are kept.
+about.mp4
+register.mp4
+careers.mp4
+track.mp4
+services.mp4
+
+# Local environment files
+.env.local
+.env*.local
+

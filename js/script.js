@@ -21,7 +21,10 @@ try {
 // ============================================================
 // ✅ BACKEND API URL
 // ============================================================
-const API_BASE_URL = 'http://localhost:5000/api';
+// API_BASE_URL is defined in js/config.js (loaded in the <head>).
+// The fallback below keeps this file functional even if config.js
+// has not been loaded on a particular page.
+const API_BASE_URL = window.API_BASE_URL || 'https://tamyokiy-backend.onrender.com/api';
 
 // ============================================================
 // 🌐 AUTO-ADD data-i18n ATTRIBUTES TO ALL PAGES
@@ -2095,7 +2098,7 @@ async function sendModalMessage() {
     sendBtn.innerHTML = '<i class="fas fa-spinner fa-pulse"></i>';
     
     try {
-        const usersRes = await fetch('http://localhost:5000/api/chat/users', {
+        const usersRes = await fetch('https://tamyokiy-backend.onrender.com/api/chat/users', {
             headers: { 'Authorization': `Bearer ${token}` }
         });
         const usersData = await usersRes.json();
@@ -2114,7 +2117,7 @@ async function sendModalMessage() {
             console.log('⚠️ No users found via /chat/users, trying to find any user...');
             
             try {
-                const allUsersRes = await fetch('http://localhost:5000/api/admin/users', {
+                const allUsersRes = await fetch('https://tamyokiy-backend.onrender.com/api/admin/users', {
                     headers: { 'Authorization': `Bearer ${token}` }
                 });
                 const allUsersData = await allUsersRes.json();
@@ -2138,7 +2141,7 @@ async function sendModalMessage() {
             }
         }
         
-        const res = await fetch('http://localhost:5000/api/chat/send', {
+        const res = await fetch('https://tamyokiy-backend.onrender.com/api/chat/send', {
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json',

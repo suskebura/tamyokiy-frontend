@@ -624,6 +624,7 @@
             .brand-sub { font-size: 7px; }
         }
     </style>
+    <script src="js/config.js"></script>
 </head>
 
 <body>
@@ -831,7 +832,7 @@
         // ============================================================
         // 🔐 CONFIGURATION
         // ============================================================
-        const API_BASE = 'http://localhost:5000/api';
+        const API_BASE = API_BASE_URL; // from js/config.js
         const token = localStorage.getItem('token');
 
         let trendChart = null;

@@ -223,6 +223,7 @@
             }
         }
     </style>
+    <script src="js/config.js"></script>
 </head>
 <body>
     <div class="mouse-glow" id="mouseGlow"></div>
@@ -448,7 +449,7 @@
 
         async function loadAllVehicles() {
             try {
-                var res = await fetch('http://localhost:5000/api/fleet/vehicles/locations/all', {
+                var res = await fetch('https://tamyokiy-backend.onrender.com/api/fleet/vehicles/locations/all', {
                     headers: { 'Authorization': 'Bearer ' + token }
                 });
                 var data = await res.json();
@@ -517,7 +518,7 @@
             }
 
             try {
-                var res = await fetch('http://localhost:5000/api/fleet/vehicles/location/' + plate, {
+                var res = await fetch('https://tamyokiy-backend.onrender.com/api/fleet/vehicles/location/' + plate, {
                     headers: { 'Authorization': 'Bearer ' + token }
                 });
                 var data = await res.json();

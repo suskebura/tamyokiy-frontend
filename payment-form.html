@@ -402,6 +402,7 @@
             .shipping-options { grid-template-columns: 1fr; }
         }
     </style>
+    <script src="js/config.js"></script>
 </head>
 <body>
 
@@ -900,7 +901,7 @@
                 // ✅ FIRST: Try the checkout session endpoint
                 console.log('🔵 Trying checkout session endpoint...');
                 
-                const checkoutRes = await fetch('http://localhost:5000/api/payment/create-checkout-session', {
+                const checkoutRes = await fetch('https://tamyokiy-backend.onrender.com/api/payment/create-checkout-session', {
                     method: 'POST',
                     headers: {
                         'Content-Type': 'application/json',
@@ -922,7 +923,7 @@
                     showStatus('✅ Payment successful! Redirecting...', 'success');
                     
                     // ✅ SECOND: Confirm payment to activate shipment
-                    const confirmRes = await fetch('http://localhost:5000/api/tracking/confirm-payment', {
+                    const confirmRes = await fetch('https://tamyokiy-backend.onrender.com/api/tracking/confirm-payment', {
                         method: 'PUT',
                         headers: {
                             'Content-Type': 'application/json',
@@ -956,7 +957,7 @@
                 // FALLBACK: Try confirm-payment directly
                 try {
                     console.log('🔄 Trying direct confirm-payment fallback...');
-                    const confirmRes = await fetch('http://localhost:5000/api/tracking/confirm-payment', {
+                    const confirmRes = await fetch('https://tamyokiy-backend.onrender.com/api/tracking/confirm-payment', {
                         method: 'PUT',
                         headers: {
                             'Content-Type': 'application/json',

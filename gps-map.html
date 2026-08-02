@@ -700,6 +700,7 @@
             }
         }
     </style>
+    <script src="js/config.js"></script>
 </head>
 <body>
     <div class="mouse-glow" id="mouseGlow"></div>
@@ -1438,7 +1439,7 @@
             showToast('🔍 Looking up shipment...', 'info');
 
             try {
-                const res = await fetch(`http://localhost:5000/api/public/track/${trackingNumber}`);
+                const res = await fetch(`https://tamyokiy-backend.onrender.com/api/public/track/${trackingNumber}`);
                 const data = await res.json();
                 
                 if (!data.success) {
@@ -1590,7 +1591,7 @@
                 showToast('💾 Saving warehouse to database...', 'info');
                 
                 const token = localStorage.getItem('token');
-                const response = await fetch('http://localhost:5000/api/warehouse/warehouses', {
+                const response = await fetch('https://tamyokiy-backend.onrender.com/api/warehouse/warehouses', {
                     method: 'POST',
                     headers: {
                         'Content-Type': 'application/json',
@@ -1623,7 +1624,7 @@
             
             try {
                 const token = localStorage.getItem('token');
-                const response = await fetch('http://localhost:5000/api/warehouse/warehouses', {
+                const response = await fetch('https://tamyokiy-backend.onrender.com/api/warehouse/warehouses', {
                     headers: {
                         'Authorization': `Bearer ${token}`
                     }
@@ -1858,7 +1859,7 @@
 
             try {
                 const token = localStorage.getItem('token');
-                const response = await fetch('http://localhost:5000/api/routes', {
+                const response = await fetch('https://tamyokiy-backend.onrender.com/api/routes', {
                     method: 'POST',
                     headers: {
                         'Content-Type': 'application/json',
@@ -2141,7 +2142,7 @@
                     return;
                 }
                 
-                const response = await fetch('http://localhost:5000/api/driver-location/update', {
+                const response = await fetch('https://tamyokiy-backend.onrender.com/api/driver-location/update', {
                     method: 'POST',
                     headers: {
                         'Content-Type': 'application/json',

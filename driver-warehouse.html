@@ -123,6 +123,7 @@
             }
         }
     </style>
+    <script src="js/config.js"></script>
 </head>
 <body>
     <div class="mouse-glow" id="mouseGlow"></div>
@@ -234,7 +235,7 @@
         
         async function loadPickups() {
             try {
-                const res = await fetch('http://localhost:5000/api/warehouse-driver/pickups', {
+                const res = await fetch('https://tamyokiy-backend.onrender.com/api/warehouse-driver/pickups', {
                     headers: { 'Authorization': `Bearer ${token}` }
                 });
                 const data = await res.json();
@@ -298,7 +299,7 @@
             if (!confirm(`Mark shipment ${trackingNumber} as picked up?`)) return;
             
             try {
-                const res = await fetch(`http://localhost:5000/api/warehouse-driver/pickup/${trackingNumber}`, {
+                const res = await fetch(`https://tamyokiy-backend.onrender.com/api/warehouse-driver/pickup/${trackingNumber}`, {
                     method: 'PUT',
                     headers: {
                         'Authorization': `Bearer ${token}`

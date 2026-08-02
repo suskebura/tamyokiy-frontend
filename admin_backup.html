@@ -396,6 +396,7 @@
             .filter-bar-inv .filter-input { min-width: unset; }
         }
     </style>
+    <script src="js/config.js"></script>
 </head>
 <body>
     <div class="glow-orb glow-orb-1"></div>
@@ -1105,7 +1106,7 @@ async function loadInsuranceClaimsFallback() {
     
     try {
         const token = localStorage.getItem('token');
-        const res = await fetch('http://localhost:5000/api/insurance/admin/claims', {
+        const res = await fetch('https://tamyokiy-backend.onrender.com/api/insurance/admin/claims', {
             headers: { 'Authorization': `Bearer ${token}` }
         });
         const data = await res.json();
@@ -1281,7 +1282,7 @@ window.confirmApproveClaim = async function() {
     }
     try {
         const token = localStorage.getItem('token');
-        const res = await fetch(`http://localhost:5000/api/insurance/admin/${window.currentClaimId}/approve`, {
+        const res = await fetch(`https://tamyokiy-backend.onrender.com/api/insurance/admin/${window.currentClaimId}/approve`, {
             method: 'PUT',
             headers: {
                 'Content-Type': 'application/json',
@@ -1326,7 +1327,7 @@ window.confirmRejectClaim = async function() {
     }
     try {
         const token = localStorage.getItem('token');
-        const res = await fetch(`http://localhost:5000/api/insurance/admin/${window.currentClaimId}/reject`, {
+        const res = await fetch(`https://tamyokiy-backend.onrender.com/api/insurance/admin/${window.currentClaimId}/reject`, {
             method: 'PUT',
             headers: {
                 'Content-Type': 'application/json',
@@ -1370,7 +1371,7 @@ window.confirmDeleteClaim = async function() {
     }
     try {
         const token = localStorage.getItem('token');
-        const res = await fetch(`http://localhost:5000/api/insurance/admin/${window.currentClaimId}`, {
+        const res = await fetch(`https://tamyokiy-backend.onrender.com/api/insurance/admin/${window.currentClaimId}`, {
             method: 'DELETE',
             headers: { 'Authorization': `Bearer ${token}` }
         });
@@ -1391,7 +1392,7 @@ window.markClaimPaid = async function(id) {
     if (!confirm('Mark this claim as paid?')) return;
     try {
         const token = localStorage.getItem('token');
-        const res = await fetch(`http://localhost:5000/api/insurance/admin/${id}/paid`, {
+        const res = await fetch(`https://tamyokiy-backend.onrender.com/api/insurance/admin/${id}/paid`, {
             method: 'PUT',
             headers: {
                 'Content-Type': 'application/json',
@@ -1419,7 +1420,7 @@ window.filterInsuranceClaims = async function() {
     
     try {
         const token = localStorage.getItem('token');
-        const res = await fetch('http://localhost:5000/api/insurance/admin/claims', {
+        const res = await fetch('https://tamyokiy-backend.onrender.com/api/insurance/admin/claims', {
             headers: { 'Authorization': `Bearer ${token}` }
         });
         const data = await res.json();
@@ -1545,14 +1546,14 @@ console.log('âœ… showTab and insurance functions fixed!');
         // ===== FETCH STATS WITH AT-RISK COUNTER =====
         async function fetchStats() {
             try {
-                const res = await fetch('http://localhost:5000/api/admin/stats', {
+                const res = await fetch('https://tamyokiy-backend.onrender.com/api/admin/stats', {
                     headers: { 'Authorization': `Bearer ${token}` }
                 });
                 const stats = await res.json();
                 
                 let atRiskCount = 0;
                 try {
-                    const riskRes = await fetch('http://localhost:5000/api/eta/stats', {
+                    const riskRes = await fetch('https://tamyokiy-backend.onrender.com/api/eta/stats', {
                         headers: { 'Authorization': `Bearer ${token}` }
                     });
                     const riskData = await riskRes.json();
@@ -1595,7 +1596,7 @@ console.log('âœ… showTab and insurance functions fixed!');
         // CONTACTS
         // ================================================================
         async function fetchContacts() {
-            const res = await fetch('http://localhost:5000/api/admin/contacts', { 
+            const res = await fetch('https://tamyokiy-backend.onrender.com/api/admin/contacts', { 
                 headers: { 'Authorization': `Bearer ${token}` } 
             });
             const data = await res.json();
@@ -1663,7 +1664,7 @@ console.log('âœ… showTab and insurance functions fixed!');
             const status = document.getElementById('filterContactStatus')?.value || '';
             const search = document.getElementById('searchContact')?.value.toLowerCase() || '';
             
-            fetch('http://localhost:5000/api/admin/contacts', { 
+            fetch('https://tamyokiy-backend.onrender.com/api/admin/contacts', { 
                 headers: { 'Authorization': `Bearer ${token}` } 
             })
             .then(res => res.json())
@@ -1743,7 +1744,7 @@ console.log('âœ… showTab and insurance functions fixed!');
 
         async function deleteContact(id) { 
             if (confirm('Delete this contact message?')) { 
-                await fetch(`http://localhost:5000/api/admin/contacts/${id}`, { 
+                await fetch(`https://tamyokiy-backend.onrender.com/api/admin/contacts/${id}`, { 
                     method: 'DELETE', 
                     headers: { 'Authorization': `Bearer ${token}` } 
                 }); 
@@ -1767,7 +1768,7 @@ console.log('âœ… showTab and insurance functions fixed!');
             const replyText = document.getElementById('replyMessage').value.trim();
             if (!replyText) { showToast('Please enter a reply message', 'error'); return; }
             try {
-                const res = await fetch(`http://localhost:5000/api/contact/${currentContactId}/reply`, {
+                const res = await fetch(`https://tamyokiy-backend.onrender.com/api/contact/${currentContactId}/reply`, {
                     method: 'PUT',
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify({ adminResponse: replyText })
@@ -1794,7 +1795,7 @@ console.log('âœ… showTab and insurance functions fixed!');
         async function sendApprove() {
             const approveText = document.getElementById('approveMessage').value.trim();
             try {
-                const res = await fetch(`http://localhost:5000/api/contact/${currentContactId}/approve`, {
+                const res = await fetch(`https://tamyokiy-backend.onrender.com/api/contact/${currentContactId}/approve`, {
                     method: 'PUT',
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify({ adminResponse: approveText })
@@ -1821,7 +1822,7 @@ console.log('âœ… showTab and insurance functions fixed!');
         async function sendReject() {
             const rejectText = document.getElementById('rejectMessage').value.trim();
             try {
-                const res = await fetch(`http://localhost:5000/api/contact/${currentContactId}/reject`, {
+                const res = await fetch(`https://tamyokiy-backend.onrender.com/api/contact/${currentContactId}/reject`, {
                     method: 'PUT',
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify({ adminResponse: rejectText })
@@ -1837,7 +1838,7 @@ console.log('âœ… showTab and insurance functions fixed!');
 
         // ===== APPLICATIONS =====
         async function fetchApplications() {
-            const res = await fetch('http://localhost:5000/api/admin/applications', { 
+            const res = await fetch('https://tamyokiy-backend.onrender.com/api/admin/applications', { 
                 headers: { 'Authorization': `Bearer ${token}` } 
             });
             const data = await res.json();
@@ -1862,17 +1863,17 @@ console.log('âœ… showTab and insurance functions fixed!');
             document.getElementById('applications').innerHTML = html;
         }
 
-        async function deleteApplication(id) { if (confirm('Delete this application?')) { await fetch(`http://localhost:5000/api/admin/applications/${id}`, { method: 'DELETE', headers: { 'Authorization': `Bearer ${token}` } }); fetchApplications(); fetchStats(); } }
-        function downloadCV(applicationId) { window.open(`http://localhost:5000/api/admin/applications/${applicationId}/download-cv?token=${token}`, '_blank'); }
-        async function approveApplication(applicationId) { const note = prompt('Add approval message:'); await fetch(`http://localhost:5000/api/admin/applications/${applicationId}/approve`, { method: 'PUT', headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` }, body: JSON.stringify({ reviewNote: note }) }); fetchApplications(); }
-        async function rejectApplication(applicationId) { const note = prompt('Add rejection message:'); await fetch(`http://localhost:5000/api/admin/applications/${applicationId}/reject`, { method: 'PUT', headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` }, body: JSON.stringify({ reviewNote: note }) }); fetchApplications(); }
+        async function deleteApplication(id) { if (confirm('Delete this application?')) { await fetch(`https://tamyokiy-backend.onrender.com/api/admin/applications/${id}`, { method: 'DELETE', headers: { 'Authorization': `Bearer ${token}` } }); fetchApplications(); fetchStats(); } }
+        function downloadCV(applicationId) { window.open(`https://tamyokiy-backend.onrender.com/api/admin/applications/${applicationId}/download-cv?token=${token}`, '_blank'); }
+        async function approveApplication(applicationId) { const note = prompt('Add approval message:'); await fetch(`https://tamyokiy-backend.onrender.com/api/admin/applications/${applicationId}/approve`, { method: 'PUT', headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` }, body: JSON.stringify({ reviewNote: note }) }); fetchApplications(); }
+        async function rejectApplication(applicationId) { const note = prompt('Add rejection message:'); await fetch(`https://tamyokiy-backend.onrender.com/api/admin/applications/${applicationId}/reject`, { method: 'PUT', headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` }, body: JSON.stringify({ reviewNote: note }) }); fetchApplications(); }
 
         // ================================================================
         // SHIPMENTS WITH AI ETA COLUMN & ASSIGNMENT STATUS
         // ================================================================
         async function fetchShipments() {
             try {
-                const res = await fetch('http://localhost:5000/api/admin/shipments', { headers: { 'Authorization': `Bearer ${token}` } });
+                const res = await fetch('https://tamyokiy-backend.onrender.com/api/admin/shipments', { headers: { 'Authorization': `Bearer ${token}` } });
                 allShipmentsData = await res.json();
                 displayShipmentsTable(allShipmentsData);
             } catch (err) { document.getElementById('shipments').innerHTML = '<div class="empty-state"><i class="fas fa-exclamation-triangle"></i><p>Error loading shipments</p></div>'; }
@@ -2117,7 +2118,7 @@ console.log('âœ… showTab and insurance functions fixed!');
             if (!confirm(`Reset assignment for ${trackingNumber}? This will allow re-assignment.`)) return;
             
             try {
-                const res = await fetch(`http://localhost:5000/api/admin/shipments/${trackingNumber}/reset-assignment`, {
+                const res = await fetch(`https://tamyokiy-backend.onrender.com/api/admin/shipments/${trackingNumber}/reset-assignment`, {
                     method: 'PUT',
                     headers: {
                         'Content-Type': 'application/json',
@@ -2164,7 +2165,7 @@ console.log('âœ… showTab and insurance functions fixed!');
             displayShipmentsTable(allShipmentsData);
         }
 
-        async function deleteShipment(tn) { if (confirm('Delete this shipment?')) { await fetch(`http://localhost:5000/api/admin/shipments/${tn}`, { method: 'DELETE', headers: { 'Authorization': `Bearer ${token}` } }); fetchShipments(); fetchStats(); } }
+        async function deleteShipment(tn) { if (confirm('Delete this shipment?')) { await fetch(`https://tamyokiy-backend.onrender.com/api/admin/shipments/${tn}`, { method: 'DELETE', headers: { 'Authorization': `Bearer ${token}` } }); fetchShipments(); fetchStats(); } }
         
         async function updateStatus(tn, status) { 
             let bodyData = { status };
@@ -2175,7 +2176,7 @@ console.log('âœ… showTab and insurance functions fixed!');
                     bodyData.failureNote = prompt('Enter additional note (optional):') || '';
                 }
             }
-            await fetch(`http://localhost:5000/api/admin/shipments/${tn}/status`, { 
+            await fetch(`https://tamyokiy-backend.onrender.com/api/admin/shipments/${tn}/status`, { 
                 method: 'PUT', 
                 headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` }, 
                 body: JSON.stringify(bodyData) 
@@ -2188,7 +2189,7 @@ console.log('âœ… showTab and insurance functions fixed!');
             const modal = document.getElementById('notesModal');
             modal.style.display = 'flex';
             try {
-                const res = await fetch(`http://localhost:5000/api/admin/shipments/${trackingNumber}/notes`, { headers: { 'Authorization': `Bearer ${token}` } });
+                const res = await fetch(`https://tamyokiy-backend.onrender.com/api/admin/shipments/${trackingNumber}/notes`, { headers: { 'Authorization': `Bearer ${token}` } });
                 const notes = await res.json();
                 const notesList = document.getElementById('notesList');
                 if (notes.length === 0) notesList.innerHTML = '<p style="color:rgba(255,255,255,0.3);">No notes yet</p>';
@@ -2203,7 +2204,7 @@ console.log('âœ… showTab and insurance functions fixed!');
             const noteText = document.getElementById('newNote').value.trim();
             if (!noteText) { alert('Please enter a note'); return; }
             try {
-                await fetch(`http://localhost:5000/api/admin/shipments/${currentTrackingNumber}/notes`, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` }, body: JSON.stringify({ text: noteText }) });
+                await fetch(`https://tamyokiy-backend.onrender.com/api/admin/shipments/${currentTrackingNumber}/notes`, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` }, body: JSON.stringify({ text: noteText }) });
                 await viewNotes(currentTrackingNumber);
                 fetchShipments();
             } catch (err) { alert('Error adding note'); }
@@ -2222,7 +2223,7 @@ console.log('âœ… showTab and insurance functions fixed!');
                 formData.append('photoSlot', slot);
                 showToast(`Uploading photo ${slot}...`, 'info');
                 try {
-                    const res = await fetch(`http://localhost:5000/api/admin/shipments/${trackingNumber}/upload-photo`, { method: 'POST', headers: { 'Authorization': `Bearer ${token}` }, body: formData });
+                    const res = await fetch(`https://tamyokiy-backend.onrender.com/api/admin/shipments/${trackingNumber}/upload-photo`, { method: 'POST', headers: { 'Authorization': `Bearer ${token}` }, body: formData });
                     const data = await res.json();
                     if (data.success) { showToast(`âœ… Photo ${slot} uploaded!`, 'success'); fetchShipments(); }
                     else { showToast('âŒ Error: ' + data.message, 'error'); }
@@ -2233,7 +2234,7 @@ console.log('âœ… showTab and insurance functions fixed!');
 
         async function viewAllPhotos(trackingNumber) {
             try {
-                const res = await fetch(`http://localhost:5000/api/admin/shipments/${trackingNumber}/delivery-photos`, { headers: { 'Authorization': `Bearer ${token}` } });
+                const res = await fetch(`https://tamyokiy-backend.onrender.com/api/admin/shipments/${trackingNumber}/delivery-photos`, { headers: { 'Authorization': `Bearer ${token}` } });
                 const data = await res.json();
                 if (data.success && data.photos && data.photos.length > 0) {
                     const modal = document.createElement('div');
@@ -2249,8 +2250,8 @@ console.log('âœ… showTab and insurance functions fixed!');
                     gallery.className = 'photo-gallery-grid';
                     data.photos.forEach((photo) => {
                         const img = document.createElement('img');
-                        img.src = `http://localhost:5000${photo.url}`;
-                        img.onclick = () => window.open(`http://localhost:5000${photo.url}`, '_blank');
+                        img.src = `https://tamyokiy-backend.onrender.com${photo.url}`;
+                        img.onclick = () => window.open(`https://tamyokiy-backend.onrender.com${photo.url}`, '_blank');
                         gallery.appendChild(img);
                     });
                     const info = document.createElement('p');
@@ -2295,9 +2296,9 @@ console.log('âœ… showTab and insurance functions fixed!');
                 signatureHtml = `
                     <div style="text-align:center; margin-top:10px;">
                         <p style="color:#888; font-size:0.8rem; margin-bottom:10px;">âœï¸ Customer Signature</p>
-                        <img src="http://localhost:5000${proof.recipientSignature}" 
+                        <img src="https://tamyokiy-backend.onrender.com${proof.recipientSignature}" 
                              style="max-width:100%; max-height:100px; border-radius:8px; border:1px solid #D4AF37; cursor:pointer;"
-                             onclick="window.open('http://localhost:5000${proof.recipientSignature}', '_blank')">
+                             onclick="window.open('https://tamyokiy-backend.onrender.com${proof.recipientSignature}', '_blank')">
                     </div>
                 `;
             } else {
@@ -2329,9 +2330,9 @@ console.log('âœ… showTab and insurance functions fixed!');
                         ${proof.deliveryPhoto ? `
                             <div style="text-align:center; margin-top:15px;">
                                 <p style="color:#888; font-size:0.8rem; margin-bottom:10px;">ðŸ“¸ Delivery Photo</p>
-                                <img src="http://localhost:5000${proof.deliveryPhoto}" 
+                                <img src="https://tamyokiy-backend.onrender.com${proof.deliveryPhoto}" 
                                      style="max-width:100%; max-height:250px; border-radius:12px; border:2px solid #4caf50; cursor:pointer;"
-                                     onclick="window.open('http://localhost:5000${proof.deliveryPhoto}', '_blank')">
+                                     onclick="window.open('https://tamyokiy-backend.onrender.com${proof.deliveryPhoto}', '_blank')">
                             </div>
                         ` : `
                             <div style="text-align:center; padding:20px; background:rgba(255,255,255,0.02); border-radius:12px; margin-top:10px;">
@@ -2359,7 +2360,7 @@ console.log('âœ… showTab and insurance functions fixed!');
                 return;
             }
             
-            const qrUrl = `http://localhost:5000${shipment.qrCode}`;
+            const qrUrl = `https://tamyokiy-backend.onrender.com${shipment.qrCode}`;
             currentQRCode = qrUrl;
             
             document.getElementById('qrModalTitle').innerHTML = '<i class="fas fa-qrcode"></i> Shipment QR Code';
@@ -2377,7 +2378,7 @@ console.log('âœ… showTab and insurance functions fixed!');
                 return;
             }
             
-            const barcodeUrl = `http://localhost:5000${shipment.barcode}`;
+            const barcodeUrl = `https://tamyokiy-backend.onrender.com${shipment.barcode}`;
             currentQRCode = barcodeUrl;
             
             document.getElementById('qrModalTitle').innerHTML = '<i class="fas fa-barcode"></i> Shipment Barcode';
@@ -2415,7 +2416,7 @@ console.log('âœ… showTab and insurance functions fixed!');
             currentAssignTracking = trackingNumber;
             document.getElementById('assignShipmentTracking').innerText = trackingNumber;
             try {
-                const res = await fetch('http://localhost:5000/api/admin/drivers/available/list', {
+                const res = await fetch('https://tamyokiy-backend.onrender.com/api/admin/drivers/available/list', {
                     headers: { 'Authorization': `Bearer ${token}` }
                 });
                 const data = await res.json();
@@ -2444,7 +2445,7 @@ console.log('âœ… showTab and insurance functions fixed!');
                 return;
             }
             try {
-                const res = await fetch(`http://localhost:5000/api/admin/shipments/${currentAssignTracking}/assign-driver`, {
+                const res = await fetch(`https://tamyokiy-backend.onrender.com/api/admin/shipments/${currentAssignTracking}/assign-driver`, {
                     method: 'PUT',
                     headers: {
                         'Content-Type': 'application/json',
@@ -2471,7 +2472,7 @@ console.log('âœ… showTab and insurance functions fixed!');
             }
             
             try {
-                const res = await fetch(`http://localhost:5000/api/admin/shipments/${trackingNumber}/unassign-driver`, {
+                const res = await fetch(`https://tamyokiy-backend.onrender.com/api/admin/shipments/${trackingNumber}/unassign-driver`, {
                     method: 'PUT',
                     headers: {
                         'Content-Type': 'application/json',
@@ -2493,7 +2494,7 @@ console.log('âœ… showTab and insurance functions fixed!');
 
         async function editDriver(driverId) {
             try {
-                const res = await fetch(`http://localhost:5000/api/admin/drivers/${driverId}`, {
+                const res = await fetch(`https://tamyokiy-backend.onrender.com/api/admin/drivers/${driverId}`, {
                     headers: { 'Authorization': `Bearer ${token}` }
                 });
                 const data = await res.json();
@@ -2559,7 +2560,7 @@ console.log('âœ… showTab and insurance functions fixed!');
             }
             
             try {
-                const res = await fetch(`http://localhost:5000/api/admin/drivers/${driverId}`, {
+                const res = await fetch(`https://tamyokiy-backend.onrender.com/api/admin/drivers/${driverId}`, {
                     method: 'PUT',
                     headers: {
                         'Content-Type': 'application/json',
@@ -2583,7 +2584,7 @@ console.log('âœ… showTab and insurance functions fixed!');
 
         async function fetchDrivers() {
             try {
-                const res = await fetch('http://localhost:5000/api/admin/drivers', {
+                const res = await fetch('https://tamyokiy-backend.onrender.com/api/admin/drivers', {
                     headers: { 'Authorization': `Bearer ${token}` }
                 });
                 const data = await res.json();
@@ -2676,7 +2677,7 @@ console.log('âœ… showTab and insurance functions fixed!');
             }
             
             try {
-                const res = await fetch('http://localhost:5000/api/admin/drivers', {
+                const res = await fetch('https://tamyokiy-backend.onrender.com/api/admin/drivers', {
                     method: 'POST',
                     headers: {
                         'Content-Type': 'application/json',
@@ -2706,7 +2707,7 @@ console.log('âœ… showTab and insurance functions fixed!');
         async function deleteDriver(id, name) {
             if (confirm(`Delete driver "${name}"? This will unassign their shipments.`)) {
                 try {
-                    await fetch(`http://localhost:5000/api/admin/drivers/${id}`, {
+                    await fetch(`https://tamyokiy-backend.onrender.com/api/admin/drivers/${id}`, {
                         method: 'DELETE',
                         headers: { 'Authorization': `Bearer ${token}` }
                     });
@@ -2722,7 +2723,7 @@ console.log('âœ… showTab and insurance functions fixed!');
         // ===== USERS =====
         async function fetchUsers() {
             try {
-                const res = await fetch('http://localhost:5000/api/admin/users', { headers: { 'Authorization': `Bearer ${token}` } });
+                const res = await fetch('https://tamyokiy-backend.onrender.com/api/admin/users', { headers: { 'Authorization': `Bearer ${token}` } });
                 const users = await res.json();
                 const container = document.getElementById('users');
                 if (!container) return;
@@ -2754,15 +2755,15 @@ console.log('âœ… showTab and insurance functions fixed!');
             } catch (err) { console.error('Error fetching users:', err); document.getElementById('users').innerHTML = '<div class="empty-state"><i class="fas fa-exclamation-triangle"></i><p>Error loading users</p></div>'; }
         }
 
-        async function deleteUser(id, userName) { if (confirm(`Delete user "${userName}"?`)) { await fetch(`http://localhost:5000/api/admin/users/${id}`, { method: 'DELETE', headers: { 'Authorization': `Bearer ${token}` } }); fetchUsers(); fetchStats(); } }
-        async function makeAdmin(id) { if (confirm('Make this user an admin?')) { await fetch(`http://localhost:5000/api/admin/users/${id}/make-admin`, { method: 'PUT', headers: { 'Authorization': `Bearer ${token}` } }); fetchUsers(); } }
-        async function unlockUser(userId) { if (confirm('Unlock this user account?')) { await fetch(`http://localhost:5000/api/admin/users/${userId}/unlock`, { method: 'PUT', headers: { 'Authorization': `Bearer ${token}` } }); fetchUsers(); } }
+        async function deleteUser(id, userName) { if (confirm(`Delete user "${userName}"?`)) { await fetch(`https://tamyokiy-backend.onrender.com/api/admin/users/${id}`, { method: 'DELETE', headers: { 'Authorization': `Bearer ${token}` } }); fetchUsers(); fetchStats(); } }
+        async function makeAdmin(id) { if (confirm('Make this user an admin?')) { await fetch(`https://tamyokiy-backend.onrender.com/api/admin/users/${id}/make-admin`, { method: 'PUT', headers: { 'Authorization': `Bearer ${token}` } }); fetchUsers(); } }
+        async function unlockUser(userId) { if (confirm('Unlock this user account?')) { await fetch(`https://tamyokiy-backend.onrender.com/api/admin/users/${userId}/unlock`, { method: 'PUT', headers: { 'Authorization': `Bearer ${token}` } }); fetchUsers(); } }
 
         // ===== AUDIT LOGS =====
         async function fetchAuditLogs() {
             const action = document.getElementById('auditActionFilter')?.value || '';
             const entityType = document.getElementById('auditEntityFilter')?.value || '';
-            let url = 'http://localhost:5000/api/audit?';
+            let url = 'https://tamyokiy-backend.onrender.com/api/audit?';
             if (action) url += `action=${action}&`;
             if (entityType) url += `entityType=${entityType}&`;
             try {
@@ -2785,12 +2786,12 @@ console.log('âœ… showTab and insurance functions fixed!');
         // ================================================================
         async function loadAnalytics() {
             try {
-                const statsRes = await fetch('http://localhost:5000/api/admin/stats', { 
+                const statsRes = await fetch('https://tamyokiy-backend.onrender.com/api/admin/stats', { 
                     headers: { 'Authorization': `Bearer ${token}` } 
                 });
                 const stats = await statsRes.json();
                 
-                const shipmentsRes = await fetch('http://localhost:5000/api/admin/shipments', { 
+                const shipmentsRes = await fetch('https://tamyokiy-backend.onrender.com/api/admin/shipments', { 
                     headers: { 'Authorization': `Bearer ${token}` } 
                 });
                 const shipments = await shipmentsRes.json();
@@ -2827,7 +2828,7 @@ console.log('âœ… showTab and insurance functions fixed!');
                 let etaAccuracy = '--';
                 let etaAccuracyColor = '#888';
                 try {
-                    const accRes = await fetch('http://localhost:5000/api/eta/accuracy-stats', {
+                    const accRes = await fetch('https://tamyokiy-backend.onrender.com/api/eta/accuracy-stats', {
                         headers: { 'Authorization': `Bearer ${token}` }
                     });
                     const accData = await accRes.json();
@@ -3075,7 +3076,7 @@ console.log('âœ… showTab and insurance functions fixed!');
             
             try {
                 const token = localStorage.getItem('token');
-                const res = await fetch(`http://localhost:5000/api/admin/reports/revenue-growth?months=${months}`, {
+                const res = await fetch(`https://tamyokiy-backend.onrender.com/api/admin/reports/revenue-growth?months=${months}`, {
                     headers: { 'Authorization': `Bearer ${token}` }
                 });
                 const data = await res.json();
@@ -3222,7 +3223,7 @@ console.log('âœ… showTab and insurance functions fixed!');
             
             try {
                 const token = localStorage.getItem('token');
-                const res = await fetch(`http://localhost:5000/api/admin/reports/driver-performance?period=${period}`, {
+                const res = await fetch(`https://tamyokiy-backend.onrender.com/api/admin/reports/driver-performance?period=${period}`, {
                     headers: { 'Authorization': `Bearer ${token}` }
                 });
                 const data = await res.json();
@@ -3336,7 +3337,7 @@ console.log('âœ… showTab and insurance functions fixed!');
             
             try {
                 const token = localStorage.getItem('token');
-                const res = await fetch('http://localhost:5000/api/admin/reports/sla-performance?period=month', {
+                const res = await fetch('https://tamyokiy-backend.onrender.com/api/admin/reports/sla-performance?period=month', {
                     headers: { 'Authorization': `Bearer ${token}` }
                 });
                 const data = await res.json();
@@ -3472,7 +3473,7 @@ console.log('âœ… showTab and insurance functions fixed!');
             
             try {
                 const token = localStorage.getItem('token');
-                const res = await fetch('http://localhost:5000/api/admin/reports/customer-analytics?period=month', {
+                const res = await fetch('https://tamyokiy-backend.onrender.com/api/admin/reports/customer-analytics?period=month', {
                     headers: { 'Authorization': `Bearer ${token}` }
                 });
                 const data = await res.json();
@@ -3640,7 +3641,7 @@ console.log('âœ… showTab and insurance functions fixed!');
             
             try {
                 const token = localStorage.getItem('token');
-                const res = await fetch('http://localhost:5000/api/admin/reports/failed-delivery-analysis?period=month', {
+                const res = await fetch('https://tamyokiy-backend.onrender.com/api/admin/reports/failed-delivery-analysis?period=month', {
                     headers: { 'Authorization': `Bearer ${token}` }
                 });
                 const data = await res.json();
@@ -3915,7 +3916,7 @@ console.log('âœ… showTab and insurance functions fixed!');
             try {
                 const token = localStorage.getItem('token');
                 const period = 'all';
-                const res = await fetch(`http://localhost:5000/api/admin/reports/geographic-analytics?period=${period}`, {
+                const res = await fetch(`https://tamyokiy-backend.onrender.com/api/admin/reports/geographic-analytics?period=${period}`, {
                     headers: { 'Authorization': `Bearer ${token}` }
                 });
                 const data = await res.json();
@@ -4077,7 +4078,7 @@ console.log('âœ… showTab and insurance functions fixed!');
             
             try {
                 const token = localStorage.getItem('token');
-                const res = await fetch(`http://localhost:5000/api/admin/reports/geographic-analytics?period=${period}`, {
+                const res = await fetch(`https://tamyokiy-backend.onrender.com/api/admin/reports/geographic-analytics?period=${period}`, {
                     headers: { 'Authorization': `Bearer ${token}` }
                 });
                 const data = await res.json();
@@ -4232,7 +4233,7 @@ console.log('âœ… showTab and insurance functions fixed!');
             
             try {
                 const token = localStorage.getItem('token');
-                const res = await fetch('http://localhost:5000/api/admin/reports/profit-analysis', {
+                const res = await fetch('https://tamyokiy-backend.onrender.com/api/admin/reports/profit-analysis', {
                     headers: { 'Authorization': `Bearer ${token}` }
                 });
                 const data = await res.json();
@@ -4515,7 +4516,7 @@ console.log('âœ… showTab and insurance functions fixed!');
                 const user = JSON.parse(localStorage.getItem('user') || '{}');
                 const isAdmin = user.role === 'admin';
                 
-                const convRes = await fetch('http://localhost:5000/api/messages/conversations', {
+                const convRes = await fetch('https://tamyokiy-backend.onrender.com/api/messages/conversations', {
                     headers: { 'Authorization': `Bearer ${token}` }
                 });
                 const convData = await convRes.json();
@@ -4527,13 +4528,13 @@ console.log('âœ… showTab and insurance functions fixed!');
                 
                 let userList = [];
                 if (isAdmin) {
-                    const driversRes = await fetch('http://localhost:5000/api/messages/admin/drivers', {
+                    const driversRes = await fetch('https://tamyokiy-backend.onrender.com/api/messages/admin/drivers', {
                         headers: { 'Authorization': `Bearer ${token}` }
                     });
                     const driversData = await driversRes.json();
                     userList = driversData.drivers || [];
                 } else {
-                    const adminsRes = await fetch('http://localhost:5000/api/messages/admin/list', {
+                    const adminsRes = await fetch('https://tamyokiy-backend.onrender.com/api/messages/admin/list', {
                         headers: { 'Authorization': `Bearer ${token}` }
                     });
                     const adminsData = await adminsRes.json();
@@ -4675,7 +4676,7 @@ console.log('âœ… showTab and insurance functions fixed!');
             }
             
             try {
-                const res = await fetch(`http://localhost:5000/api/messages/conversation/${conversationId}?limit=50`, {
+                const res = await fetch(`https://tamyokiy-backend.onrender.com/api/messages/conversation/${conversationId}?limit=50`, {
                     headers: { 'Authorization': `Bearer ${token}` }
                 });
                 const data = await res.json();
@@ -4797,7 +4798,7 @@ console.log('âœ… showTab and insurance functions fixed!');
             }
             
             try {
-                const convRes = await fetch(`http://localhost:5000/api/messages/conversation/${currentConversationId}?limit=1`, {
+                const convRes = await fetch(`https://tamyokiy-backend.onrender.com/api/messages/conversation/${currentConversationId}?limit=1`, {
                     headers: { 'Authorization': `Bearer ${token}` }
                 });
                 const convData = await convRes.json();
@@ -4818,7 +4819,7 @@ console.log('âœ… showTab and insurance functions fixed!');
                     return;
                 }
                 
-                const res = await fetch('http://localhost:5000/api/messages/send', {
+                const res = await fetch('https://tamyokiy-backend.onrender.com/api/messages/send', {
                     method: 'POST',
                     headers: {
                         'Content-Type': 'application/json',
@@ -4904,7 +4905,7 @@ console.log('âœ… showTab and insurance functions fixed!');
             }
             
             try {
-                const res = await fetch('http://localhost:5000/api/messages/send', {
+                const res = await fetch('https://tamyokiy-backend.onrender.com/api/messages/send', {
                     method: 'POST',
                     headers: {
                         'Content-Type': 'application/json',
@@ -4940,7 +4941,7 @@ console.log('âœ… showTab and insurance functions fixed!');
 
         async function updateUnreadMessageCount() {
             try {
-                const res = await fetch('http://localhost:5000/api/messages/unread/count', {
+                const res = await fetch('https://tamyokiy-backend.onrender.com/api/messages/unread/count', {
                     headers: { 'Authorization': `Bearer ${token}` }
                 });
                 const data = await res.json();
@@ -4974,7 +4975,7 @@ console.log('âœ… showTab and insurance functions fixed!');
             const container = document.getElementById('ratings');
             
             try {
-                const res = await fetch('http://localhost:5000/api/admin/ratings', {
+                const res = await fetch('https://tamyokiy-backend.onrender.com/api/admin/ratings', {
                     headers: { 'Authorization': `Bearer ${token}` }
                 });
                 const data = await res.json();
@@ -5082,7 +5083,7 @@ console.log('âœ… showTab and insurance functions fixed!');
             if (!confirm('Delete this rating?')) return;
             
             try {
-                const res = await fetch(`http://localhost:5000/api/admin/ratings/${ratingId}`, {
+                const res = await fetch(`https://tamyokiy-backend.onrender.com/api/admin/ratings/${ratingId}`, {
                     method: 'DELETE',
                     headers: { 'Authorization': `Bearer ${token}` }
                 });
@@ -5110,7 +5111,7 @@ console.log('âœ… showTab and insurance functions fixed!');
         async function refreshAssignmentStats() {
             try {
                 const token = localStorage.getItem('token');
-                const res = await fetch('http://localhost:5000/api/assignment/stats', {
+                const res = await fetch('https://tamyokiy-backend.onrender.com/api/assignment/stats', {
                     headers: { 'Authorization': `Bearer ${token}` }
                 });
                 const data = await res.json();
@@ -5148,7 +5149,7 @@ console.log('âœ… showTab and insurance functions fixed!');
 
         async function loadRecentAssignments() {
             try {
-                const res = await fetch('http://localhost:5000/api/assignment/recent', {
+                const res = await fetch('https://tamyokiy-backend.onrender.com/api/assignment/recent', {
                     headers: { 'Authorization': `Bearer ${token}` }
                 });
                 const data = await res.json();
@@ -5200,7 +5201,7 @@ console.log('âœ… showTab and insurance functions fixed!');
 
             try {
                 const token = localStorage.getItem('token');
-                const res = await fetch('http://localhost:5000/api/assignment/auto-assign', {
+                const res = await fetch('https://tamyokiy-backend.onrender.com/api/assignment/auto-assign', {
                     method: 'POST',
                     headers: {
                         'Content-Type': 'application/json',
@@ -5255,7 +5256,7 @@ console.log('âœ… showTab and insurance functions fixed!');
                 const status = document.getElementById('logStatusFilter')?.value || '';
                 const search = document.getElementById('logSearch')?.value.toLowerCase() || '';
                 
-                let url = 'http://localhost:5000/api/assignment/logs?limit=100';
+                let url = 'https://tamyokiy-backend.onrender.com/api/assignment/logs?limit=100';
                 if (status) url += `&status=${status}`;
                 
                 const res = await fetch(url, {
@@ -5493,7 +5494,7 @@ console.log('âœ… showTab and insurance functions fixed!');
 
         async function loadWarehouseStats() {
             try {
-                const res = await fetch('http://localhost:5000/api/warehouse/stats', {
+                const res = await fetch('https://tamyokiy-backend.onrender.com/api/warehouse/stats', {
                     headers: { 'Authorization': `Bearer ${token}` }
                 });
                 const data = await res.json();
@@ -5530,7 +5531,7 @@ console.log('âœ… showTab and insurance functions fixed!');
 
         async function loadWarehouses() {
             try {
-                const res = await fetch('http://localhost:5000/api/warehouse/warehouses', {
+                const res = await fetch('https://tamyokiy-backend.onrender.com/api/warehouse/warehouses', {
                     headers: { 'Authorization': `Bearer ${token}` }
                 });
                 const data = await res.json();
@@ -5624,7 +5625,7 @@ console.log('âœ… showTab and insurance functions fixed!');
                 const status = document.getElementById('inventoryStatusFilter')?.value || '';
                 const search = document.getElementById('inventorySearch')?.value || '';
                 
-                let url = 'http://localhost:5000/api/warehouse/inventory/' + (warehouseId || 'all');
+                let url = 'https://tamyokiy-backend.onrender.com/api/warehouse/inventory/' + (warehouseId || 'all');
                 const params = new URLSearchParams();
                 if (status) params.append('status', status);
                 if (search) params.append('search', search);
@@ -5711,7 +5712,7 @@ console.log('âœ… showTab and insurance functions fixed!');
             if (!confirm(`Update inventory status to ${status}?`)) return;
             
             try {
-                const res = await fetch(`http://localhost:5000/api/warehouse/inventory/${inventoryId}/status`, {
+                const res = await fetch(`https://tamyokiy-backend.onrender.com/api/warehouse/inventory/${inventoryId}/status`, {
                     method: 'PUT',
                     headers: {
                         'Content-Type': 'application/json',
@@ -5772,8 +5773,8 @@ console.log('âœ… showTab and insurance functions fixed!');
             };
             
             const url = editId ? 
-                `http://localhost:5000/api/warehouse/warehouses/${editId}` : 
-                'http://localhost:5000/api/warehouse/warehouses';
+                `https://tamyokiy-backend.onrender.com/api/warehouse/warehouses/${editId}` : 
+                'https://tamyokiy-backend.onrender.com/api/warehouse/warehouses';
             const method = editId ? 'PUT' : 'POST';
             
             try {
@@ -5800,7 +5801,7 @@ console.log('âœ… showTab and insurance functions fixed!');
 
         async function editWarehouse(warehouseId) {
             try {
-                const res = await fetch(`http://localhost:5000/api/warehouse/warehouses/${warehouseId}`, {
+                const res = await fetch(`https://tamyokiy-backend.onrender.com/api/warehouse/warehouses/${warehouseId}`, {
                     headers: { 'Authorization': `Bearer ${token}` }
                 });
                 const data = await res.json();
@@ -5834,7 +5835,7 @@ console.log('âœ… showTab and insurance functions fixed!');
             if (!confirm(`Delete warehouse "${warehouseName}"? This will remove all its data.`)) return;
             
             try {
-                const res = await fetch(`http://localhost:5000/api/warehouse/warehouses/${warehouseId}`, {
+                const res = await fetch(`https://tamyokiy-backend.onrender.com/api/warehouse/warehouses/${warehouseId}`, {
                     method: 'DELETE',
                     headers: { 'Authorization': `Bearer ${token}` }
                 });
@@ -5881,7 +5882,7 @@ console.log('âœ… showTab and insurance functions fixed!');
             }
             
             try {
-                const whRes = await fetch(`http://localhost:5000/api/warehouse/warehouses/${warehouseId}`, {
+                const whRes = await fetch(`https://tamyokiy-backend.onrender.com/api/warehouse/warehouses/${warehouseId}`, {
                     headers: { 'Authorization': `Bearer ${token}` }
                 });
                 const whData = await whRes.json();
@@ -5889,7 +5890,7 @@ console.log('âœ… showTab and insurance functions fixed!');
                     data.warehouseCode = whData.warehouse.code;
                 }
                 
-                const res = await fetch('http://localhost:5000/api/warehouse/inventory/receive', {
+                const res = await fetch('https://tamyokiy-backend.onrender.com/api/warehouse/inventory/receive', {
                     method: 'POST',
                     headers: {
                         'Content-Type': 'application/json',
@@ -5931,7 +5932,7 @@ console.log('âœ… showTab and insurance functions fixed!');
             
             try {
                 const token = localStorage.getItem('token');
-                const res = await fetch('http://localhost:5000/api/insurance/admin/claims', {
+                const res = await fetch('https://tamyokiy-backend.onrender.com/api/insurance/admin/claims', {
                     headers: { 'Authorization': `Bearer ${token}` }
                 });
                 const data = await res.json();
@@ -6150,7 +6151,7 @@ console.log('âœ… showTab and insurance functions fixed!');
             
             try {
                 const token = localStorage.getItem('token');
-                const res = await fetch(`http://localhost:5000/api/insurance/admin/${currentInsuranceClaimId}/approve`, {
+                const res = await fetch(`https://tamyokiy-backend.onrender.com/api/insurance/admin/${currentInsuranceClaimId}/approve`, {
                     method: 'PUT',
                     headers: {
                         'Content-Type': 'application/json',
@@ -6202,7 +6203,7 @@ console.log('âœ… showTab and insurance functions fixed!');
             
             try {
                 const token = localStorage.getItem('token');
-                const res = await fetch(`http://localhost:5000/api/insurance/admin/${currentInsuranceClaimId}/reject`, {
+                const res = await fetch(`https://tamyokiy-backend.onrender.com/api/insurance/admin/${currentInsuranceClaimId}/reject`, {
                     method: 'PUT',
                     headers: {
                         'Content-Type': 'application/json',
@@ -6253,7 +6254,7 @@ console.log('âœ… showTab and insurance functions fixed!');
             
             try {
                 const token = localStorage.getItem('token');
-                const res = await fetch(`http://localhost:5000/api/insurance/admin/${currentInsuranceClaimId}`, {
+                const res = await fetch(`https://tamyokiy-backend.onrender.com/api/insurance/admin/${currentInsuranceClaimId}`, {
                     method: 'DELETE',
                     headers: { 'Authorization': `Bearer ${token}` }
                 });
@@ -6279,7 +6280,7 @@ console.log('âœ… showTab and insurance functions fixed!');
             
             try {
                 const token = localStorage.getItem('token');
-                const res = await fetch(`http://localhost:5000/api/insurance/admin/${claimId}/paid`, {
+                const res = await fetch(`https://tamyokiy-backend.onrender.com/api/insurance/admin/${claimId}/paid`, {
                     method: 'PUT',
                     headers: {
                         'Content-Type': 'application/json',
@@ -6308,7 +6309,7 @@ console.log('âœ… showTab and insurance functions fixed!');
             
             try {
                 const token = localStorage.getItem('token');
-                const res = await fetch('http://localhost:5000/api/insurance/admin/claims', {
+                const res = await fetch('https://tamyokiy-backend.onrender.com/api/insurance/admin/claims', {
                     headers: { 'Authorization': `Bearer ${token}` }
                 });
                 const data = await res.json();

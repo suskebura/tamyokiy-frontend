@@ -1224,6 +1224,7 @@
             }
         }
     </style>
+    <script src="js/config.js"></script>
 </head>
 <body>
     <div class="glow-orb glow-orb-1"></div>
@@ -1352,7 +1353,7 @@
 
                 console.log('📡 Calling ETA API for:', trackingNumber);
                 
-                const response = await fetch(`http://localhost:5000/api/eta/shipment/${trackingNumber}`, {
+                const response = await fetch(`https://tamyokiy-backend.onrender.com/api/eta/shipment/${trackingNumber}`, {
                     method: 'GET',
                     headers: headers
                 });
@@ -1362,7 +1363,7 @@
                 // If 401, try without token
                 if (response.status === 401) {
                     console.log('🔄 Retrying ETA without token...');
-                    const retryResponse = await fetch(`http://localhost:5000/api/eta/shipment/${trackingNumber}`, {
+                    const retryResponse = await fetch(`https://tamyokiy-backend.onrender.com/api/eta/shipment/${trackingNumber}`, {
                         method: 'GET',
                         headers: {
                             'Content-Type': 'application/json'
@@ -1645,7 +1646,7 @@
             btn.innerHTML = '<i class="fas fa-spinner fa-pulse"></i> Tracking...';
 
             try {
-                const res = await fetch(`http://localhost:5000/api/public/track/${trackingNumber}`);
+                const res = await fetch(`https://tamyokiy-backend.onrender.com/api/public/track/${trackingNumber}`);
                 const data = await res.json();
 
                 loading.classList.remove('show');
@@ -1777,8 +1778,8 @@
             // ============================================================
             let qrHtml = '';
             if (s.qrCode) {
-                const qrUrl = `http://localhost:5000${s.qrCode}`;
-                const barcodeUrl = s.barcode ? `http://localhost:5000${s.barcode}` : null;
+                const qrUrl = `https://tamyokiy-backend.onrender.com${s.qrCode}`;
+                const barcodeUrl = s.barcode ? `https://tamyokiy-backend.onrender.com${s.barcode}` : null;
                 
                 qrHtml = `
                     <div class="qr-section" data-aos="fade-up" data-aos-delay="150">

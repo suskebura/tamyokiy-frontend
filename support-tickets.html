@@ -248,6 +248,7 @@
             }
         }
     </style>
+    <script src="js/config.js"></script>
 </head>
 <body>
     <div class="mouse-glow" id="mouseGlow"></div>
@@ -357,7 +358,7 @@
             const status = document.getElementById('statusFilter')?.value || '';
 
             try {
-                const url = `http://localhost:5000/api/tickets/my-tickets${status ? `?status=${status}` : ''}`;
+                const url = `https://tamyokiy-backend.onrender.com/api/tickets/my-tickets${status ? `?status=${status}` : ''}`;
                 const res = await fetch(url, {
                     headers: { 'Authorization': `Bearer ${token}` }
                 });

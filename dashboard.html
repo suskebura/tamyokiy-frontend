@@ -1285,6 +1285,7 @@
             .rating-modal-content .rating-actions { flex-direction: column; }
         }
     </style>
+    <script src="js/config.js"></script>
 </head>
 <body>
     <div class="mouse-glow" id="mouseGlow"></div>
@@ -1750,7 +1751,7 @@
             
             try {
                 const token = localStorage.getItem('token');
-                const res = await fetch('http://localhost:5000/api/refund/request', {
+                const res = await fetch('https://tamyokiy-backend.onrender.com/api/refund/request', {
                     method: 'POST',
                     headers: { 'Authorization': `Bearer ${token}` },
                     body: formData
@@ -1778,7 +1779,7 @@
         // ============================================================
         async function loadCarbonPaymentStats() {
             try {
-                const res = await fetch('http://localhost:5000/api/carbon/stats', {
+                const res = await fetch('https://tamyokiy-backend.onrender.com/api/carbon/stats', {
                     headers: { 'Authorization': `Bearer ${token}` }
                 });
                 const data = await res.json();
@@ -1817,7 +1818,7 @@
             if (!token) return;
 
             try {
-                const statsRes = await fetch('http://localhost:5000/api/carbon/stats', {
+                const statsRes = await fetch('https://tamyokiy-backend.onrender.com/api/carbon/stats', {
                     headers: { 'Authorization': `Bearer ${token}` }
                 });
                 const statsData = await statsRes.json();
@@ -1837,7 +1838,7 @@
                     }
                 }
 
-                const trendRes = await fetch('http://localhost:5000/api/carbon/trend', {
+                const trendRes = await fetch('https://tamyokiy-backend.onrender.com/api/carbon/trend', {
                     headers: { 'Authorization': `Bearer ${token}` }
                 });
                 const trendData = await trendRes.json();
@@ -2054,7 +2055,7 @@
             
             try {
                 // Step 1: Create shipment (saved as "pending_payment" status)
-                const res = await fetch('http://localhost:5000/api/tracking/create-pending', {
+                const res = await fetch('https://tamyokiy-backend.onrender.com/api/tracking/create-pending', {
                     method: 'POST',
                     headers: {
                         'Content-Type': 'application/json',
@@ -2093,7 +2094,7 @@
         // ===== LOAD CLIENT STATS =====
         async function loadClientStats() {
             try {
-                const res = await fetch('http://localhost:5000/api/client/reports', {
+                const res = await fetch('https://tamyokiy-backend.onrender.com/api/client/reports', {
                     headers: { 'Authorization': `Bearer ${token}` }
                 });
                 const data = await res.json();
@@ -2114,7 +2115,7 @@
         // ===== LOAD CLIENT INVOICES =====
         async function loadClientInvoices() {
             try {
-                const res = await fetch('http://localhost:5000/api/client/invoices', {
+                const res = await fetch('https://tamyokiy-backend.onrender.com/api/client/invoices', {
                     headers: { 'Authorization': `Bearer ${token}` }
                 });
                 const data = await res.json();
@@ -2156,7 +2157,7 @@
         // ===== LOAD CLIENT PAYMENTS =====
         async function loadClientPayments() {
             try {
-                const res = await fetch('http://localhost:5000/api/client/payments', {
+                const res = await fetch('https://tamyokiy-backend.onrender.com/api/client/payments', {
                     headers: { 'Authorization': `Bearer ${token}` }
                 });
                 const data = await res.json();
@@ -2201,7 +2202,7 @@
                 showToast('Please login first', 'error');
                 return;
             }
-            window.open(`http://localhost:5000/api/client/invoices/${trackingNumber}?token=${token}`, '_blank');
+            window.open(`https://tamyokiy-backend.onrender.com/api/client/invoices/${trackingNumber}?token=${token}`, '_blank');
         }
 
         function downloadInvoice(trackingNumber) {
@@ -2210,7 +2211,7 @@
                 showToast('Please login first', 'error');
                 return;
             }
-            window.open(`http://localhost:5000/api/client/invoices/${trackingNumber}?token=${token}`, '_blank');
+            window.open(`https://tamyokiy-backend.onrender.com/api/client/invoices/${trackingNumber}?token=${token}`, '_blank');
         }
 
         // ===== VIEW SHIPMENT DETAILS =====
@@ -2221,7 +2222,7 @@
             body.innerHTML = '<div style="text-align:center; padding:20px;"><i class="fas fa-spinner fa-pulse" style="font-size:2rem; color:#D4AF37;"></i><p>Loading...</p></div>';
             
             try {
-                const res = await fetch(`http://localhost:5000/api/client/shipments/${trackingNumber}`, {
+                const res = await fetch(`https://tamyokiy-backend.onrender.com/api/client/shipments/${trackingNumber}`, {
                     headers: { 'Authorization': `Bearer ${token}` }
                 });
                 const data = await res.json();
@@ -2414,7 +2415,7 @@
             btn.innerHTML = '<i class="fas fa-spinner fa-pulse"></i> Submitting...';
             
             try {
-                const response = await fetch('http://localhost:5000/api/rating/submit', {
+                const response = await fetch('https://tamyokiy-backend.onrender.com/api/rating/submit', {
                     method: 'POST',
                     headers: {
                         'Content-Type': 'application/json',
@@ -2514,7 +2515,7 @@
         // ===== VIEW DELIVERY PROOF PHOTOS =====
         async function viewDeliveryPhotos(trackingNumber) {
             try {
-                const res = await fetch(`http://localhost:5000/api/tracking/${trackingNumber}`, {
+                const res = await fetch(`https://tamyokiy-backend.onrender.com/api/tracking/${trackingNumber}`, {
                     headers: { 'Authorization': `Bearer ${token}` }
                 });
                 const shipment = await res.json();
@@ -2544,7 +2545,7 @@
                 
                 photos.forEach((photo, index) => {
                     const img = document.createElement('img');
-                    img.src = `http://localhost:5000${photo}`;
+                    img.src = `https://tamyokiy-backend.onrender.com${photo}`;
                     img.alt = `Delivery proof ${index + 1}`;
                     img.onclick = () => showFullscreen(photo, index, photos);
                     gallery.appendChild(img);
@@ -2580,7 +2581,7 @@
                     fsModal.onclick = () => fsModal.remove();
                     
                     const img = document.createElement('img');
-                    img.src = `http://localhost:5000${photoUrl}`;
+                    img.src = `https://tamyokiy-backend.onrender.com${photoUrl}`;
                     
                     const navDiv = document.createElement('div');
                     navDiv.className = 'gallery-nav';
@@ -2635,7 +2636,7 @@
         // ===== LOAD SHIPMENTS =====
         async function loadShipments() {
             try {
-                const res = await fetch('http://localhost:5000/api/tracking/my/shipments', {
+                const res = await fetch('https://tamyokiy-backend.onrender.com/api/tracking/my/shipments', {
                     headers: { 'Authorization': `Bearer ${token}` }
                 });
                 const shipments = await res.json();
@@ -2663,7 +2664,7 @@
                 for (const s of shipments) {
                     if (s.status === 'delivered') {
                         try {
-                            const ratingRes = await fetch(`http://localhost:5000/api/rating/shipment/${s.trackingNumber}`, {
+                            const ratingRes = await fetch(`https://tamyokiy-backend.onrender.com/api/rating/shipment/${s.trackingNumber}`, {
                                 headers: { 'Authorization': `Bearer ${token}` }
                             });
                             const ratingData = await ratingRes.json();
@@ -2822,7 +2823,7 @@
                     return;
                 }
 
-                const response = await fetch('http://localhost:5000/api/payment/create-checkout-session', {
+                const response = await fetch('https://tamyokiy-backend.onrender.com/api/payment/create-checkout-session', {
                     method: 'POST',
                     headers: {
                         'Content-Type': 'application/json',
@@ -2853,7 +2854,7 @@
         // ===== NOTIFICATION FUNCTIONS =====
         async function loadNotifications() {
             try {
-                const res = await fetch('http://localhost:5000/api/notifications', {
+                const res = await fetch('https://tamyokiy-backend.onrender.com/api/notifications', {
                     headers: { 'Authorization': `Bearer ${token}` }
                 });
                 const data = await res.json();
@@ -2900,7 +2901,7 @@
 
         async function markAsRead(id) {
             try {
-                await fetch(`http://localhost:5000/api/notifications/${id}/read`, {
+                await fetch(`https://tamyokiy-backend.onrender.com/api/notifications/${id}/read`, {
                     method: 'PUT',
                     headers: { 'Authorization': `Bearer ${token}` }
                 });
@@ -2912,7 +2913,7 @@
 
         async function markAllRead() {
             try {
-                await fetch('http://localhost:5000/api/notifications/read-all', {
+                await fetch('https://tamyokiy-backend.onrender.com/api/notifications/read-all', {
                     method: 'PUT',
                     headers: { 'Authorization': `Bearer ${token}` }
                 });
@@ -2947,7 +2948,7 @@
         // ===== LOGIN HISTORY FUNCTIONS =====
         async function loadLoginHistory() {
             try {
-                const res = await fetch('http://localhost:5000/api/login-history/recent', {
+                const res = await fetch('https://tamyokiy-backend.onrender.com/api/login-history/recent', {
                     headers: { 'Authorization': `Bearer ${token}` }
                 });
                 const data = await res.json();
@@ -2983,7 +2984,7 @@
 
         async function loadFullLoginHistory() {
             try {
-                const res = await fetch('http://localhost:5000/api/login-history/my-history?limit=50', {
+                const res = await fetch('https://tamyokiy-backend.onrender.com/api/login-history/my-history?limit=50', {
                     headers: { 'Authorization': `Bearer ${token}` }
                 });
                 const data = await res.json();

@@ -156,6 +156,7 @@
             }
         }
     </style>
+    <script src="js/config.js"></script>
 </head>
 <body>
     <div class="mouse-glow" id="mouseGlow"></div>
@@ -310,7 +311,7 @@
         // ===== LOAD STORED ITEMS =====
         async function loadStoredItems() {
             try {
-                const res = await fetch('http://localhost:5000/api/warehouse-client/my-items', {
+                const res = await fetch('https://tamyokiy-backend.onrender.com/api/warehouse-client/my-items', {
                     headers: { 'Authorization': `Bearer ${token}` }
                 });
                 const data = await res.json();
@@ -468,7 +469,7 @@
             btn.disabled = true;
             
             try {
-                const res = await fetch('http://localhost:5000/api/warehouse-client/request-dispatch', {
+                const res = await fetch('https://tamyokiy-backend.onrender.com/api/warehouse-client/request-dispatch', {
                     method: 'POST',
                     headers: {
                         'Content-Type': 'application/json',

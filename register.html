@@ -499,6 +499,7 @@
             }
         }
     </style>
+    <script src="js/config.js"></script>
 </head>
 <body>
     <div class="mouse-glow" id="mouseGlow"></div>
@@ -728,7 +729,7 @@
         // 📝 REGISTER USER - WITH EMAIL & PHONE OTP VERIFICATION
         // ============================================================
 
-        const API_BASE_URL = 'http://localhost:5000/api';
+        // API_BASE_URL is provided globally by js/config.js
         let emailVerified = false;
         let phoneVerified = false;
         let emailTimer = null;

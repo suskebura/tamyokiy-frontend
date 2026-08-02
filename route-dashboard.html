@@ -265,6 +265,7 @@
             .stats-grid { grid-template-columns: repeat(2, 1fr); }
         }
     </style>
+    <script src="js/config.js"></script>
 </head>
 <body>
     <!-- ===== 🔐 ADMIN ONLY ACCESS CHECK ===== -->
@@ -377,7 +378,7 @@
 
             try {
                 await loadStats();
-                let url = 'http://localhost:5000/api/routes?limit=100';
+                let url = 'https://tamyokiy-backend.onrender.com/api/routes?limit=100';
                 if (status) url += `&status=${status}`;
 
                 const res = await fetch(url, {
@@ -420,7 +421,7 @@
 
         async function loadStats() {
             try {
-                const res = await fetch('http://localhost:5000/api/routes/stats/summary', {
+                const res = await fetch('https://tamyokiy-backend.onrender.com/api/routes/stats/summary', {
                     headers: { 'Authorization': `Bearer ${token}` }
                 });
                 const data = await res.json();
@@ -534,7 +535,7 @@
             if (!confirm('Start this route? This will change status to "In Progress".')) return;
 
             try {
-                const res = await fetch(`http://localhost:5000/api/routes/${routeId}/status`, {
+                const res = await fetch(`https://tamyokiy-backend.onrender.com/api/routes/${routeId}/status`, {
                     method: 'PUT',
                     headers: {
                         'Content-Type': 'application/json',
@@ -558,7 +559,7 @@
             if (!confirm(`Delete route "${routeName}"?`)) return;
 
             try {
-                const res = await fetch(`http://localhost:5000/api/routes/${routeId}`, {
+                const res = await fetch(`https://tamyokiy-backend.onrender.com/api/routes/${routeId}`, {
                     method: 'DELETE',
                     headers: { 'Authorization': `Bearer ${token}` }
                 });

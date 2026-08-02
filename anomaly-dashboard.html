@@ -426,6 +426,7 @@
             .scoreboard-item { flex-wrap: wrap; }
         }
     </style>
+    <script src="js/config.js"></script>
 </head>
 <body>
     <div class="mouse-glow" id="mouseGlow"></div>
@@ -600,7 +601,7 @@
             window.location.href = 'login.html';
         }
 
-        const API_BASE = 'http://localhost:5000/api';
+        const API_BASE = API_BASE_URL; // from js/config.js
         let typeChart = null;
         let severityChart = null;
         let riskPredictionChart = null;
@@ -1085,7 +1086,7 @@
                     return;
                 }
 
-                const res = await fetch(`http://localhost:5000/api/anomaly/${id}`, {
+                const res = await fetch(`https://tamyokiy-backend.onrender.com/api/anomaly/${id}`, {
                     method: 'PUT',
                     headers: {
                         'Content-Type': 'application/json',

@@ -238,6 +238,7 @@
             .details-grid { grid-template-columns: 1fr; }
         }
     </style>
+    <script src="js/config.js"></script>
 </head>
 <body>
     <div class="mouse-glow" id="mouseGlow"></div>
@@ -448,7 +449,7 @@
             try {
                 console.log(`📊 Fetching forecast for ${months} months...`);
                 
-                const url = `http://localhost:5000/api/admin/reports/forecast?months=${months}`;
+                const url = `https://tamyokiy-backend.onrender.com/api/admin/reports/forecast?months=${months}`;
                 
                 const res = await fetch(url, {
                     method: 'GET',

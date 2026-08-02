@@ -310,6 +310,7 @@
             }
         }
     </style>
+    <script src="js/config.js"></script>
 </head>
 <body>
     <div class="mouse-glow" id="mouseGlow"></div>
@@ -534,7 +535,7 @@ TAMYOKIY Support Team`
 
         async function loadTickets() {
             try {
-                const res = await fetch('http://localhost:5000/api/tickets/admin/all', {
+                const res = await fetch('https://tamyokiy-backend.onrender.com/api/tickets/admin/all', {
                     headers: { 'Authorization': `Bearer ${token}` }
                 });
                 const data = await res.json();
@@ -790,7 +791,7 @@ TAMYOKIY Support Team`
             if (!confirm(`Update ticket status to ${status}?`)) return;
 
             try {
-                const res = await fetch(`http://localhost:5000/api/tickets/admin/${ticketId}/status`, {
+                const res = await fetch(`https://tamyokiy-backend.onrender.com/api/tickets/admin/${ticketId}/status`, {
                     method: 'PUT',
                     headers: {
                         'Content-Type': 'application/json',

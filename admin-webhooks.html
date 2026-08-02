@@ -327,6 +327,7 @@
             .stats-grid-webhook { grid-template-columns: 1fr; }
         }
     </style>
+    <script src="js/config.js"></script>
 </head>
 <body>
     <div class="mouse-glow" id="mouseGlow"></div>
@@ -500,7 +501,7 @@
         // ============================================================
         // 🔐 CONFIGURATION - FIXED
         // ============================================================
-        const API_BASE_URL = 'http://localhost:5000';
+        const API_BASE_URL = window.BACKEND_BASE_URL; // from js/config.js
         const token = localStorage.getItem('token');
         
         // Check if user is logged in
@@ -546,7 +547,7 @@
                 <div class="connection-error">
                     <i class="fas fa-wifi icon"></i>
                     <h3>Cannot Connect to Server</h3>
-                    <p>Make sure the server is running on <strong>http://localhost:5000</strong></p>
+                    <p>Make sure the server is running on <strong>https://tamyokiy-backend.onrender.com</strong></p>
                     <div style="margin-top:15px; display:flex; gap:10px; justify-content:center; flex-wrap:wrap;">
                         <button onclick="window.location.reload()" class="btn-gold-premium">
                             <i class="fas fa-sync-alt"></i> Refresh Page
@@ -556,7 +557,7 @@
                         </button>
                     </div>
                     <p style="color:#666; font-size:0.8rem; margin-top:20px;">
-                        Server should be running: <code>npm run dev</code>
+                        Backend deployed at: <code>https://tamyokiy-backend.onrender.com</code>
                     </p>
                 </div>
             `;
@@ -1197,7 +1198,7 @@
                         <div class="connection-error" style="padding:40px;">
                             <i class="fas fa-wifi icon"></i>
                             <h3>Cannot Connect to Server</h3>
-                            <p>Start the server with <code>npm run dev</code></p>
+                            <p>Backend deployed at: <code>https://tamyokiy-backend.onrender.com</code></p>
                         </div>
                     `;
                 }

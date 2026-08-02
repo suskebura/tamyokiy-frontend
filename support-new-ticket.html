@@ -178,6 +178,7 @@
             }
         }
     </style>
+    <script src="js/config.js"></script>
 </head>
 <body>
     <div class="mouse-glow" id="mouseGlow"></div>
@@ -373,7 +374,7 @@
             submitBtn.innerHTML = '<i class="fas fa-spinner fa-pulse"></i> Submitting...';
 
             try {
-                const res = await fetch('http://localhost:5000/api/tickets', {
+                const res = await fetch('https://tamyokiy-backend.onrender.com/api/tickets', {
                     method: 'POST',
                     headers: {
                         'Authorization': `Bearer ${token}`

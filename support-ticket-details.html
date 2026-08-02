@@ -250,6 +250,7 @@
             }
         }
     </style>
+    <script src="js/config.js"></script>
 </head>
 <body>
     <div class="mouse-glow" id="mouseGlow"></div>
@@ -332,7 +333,7 @@
 
         async function loadTicketDetails() {
             try {
-                const res = await fetch(`http://localhost:5000/api/tickets/${ticketId}`, {
+                const res = await fetch(`https://tamyokiy-backend.onrender.com/api/tickets/${ticketId}`, {
                     headers: { 'Authorization': `Bearer ${token}` }
                 });
                 const data = await res.json();
@@ -423,7 +424,7 @@
                             ${reply.attachments && reply.attachments.length > 0 ? `
                                 <div class="reply-attachments">
                                     ${reply.attachments.map(a => `
-                                        <a href="http://localhost:5000${a.url}" target="_blank">
+                                        <a href="https://tamyokiy-backend.onrender.com${a.url}" target="_blank">
                                             <i class="fas fa-paperclip"></i> ${a.filename}
                                         </a>
                                     `).join('')}
@@ -492,7 +493,7 @@
                         ${ticket.attachments && ticket.attachments.length > 0 ? `
                             <div style="margin-top:10px; display:flex; gap:8px; flex-wrap:wrap;">
                                 ${ticket.attachments.map(a => `
-                                    <a href="http://localhost:5000${a.url}" target="_blank" style="color:#9c27b0; text-decoration:none; padding:4px 12px; background:rgba(156,39,176,0.08); border-radius:12px; font-size:0.8rem;">
+                                    <a href="https://tamyokiy-backend.onrender.com${a.url}" target="_blank" style="color:#9c27b0; text-decoration:none; padding:4px 12px; background:rgba(156,39,176,0.08); border-radius:12px; font-size:0.8rem;">
                                         <i class="fas fa-paperclip"></i> ${a.filename}
                                     </a>
                                 `).join('')}
@@ -564,7 +565,7 @@
             btn.innerHTML = '<i class="fas fa-spinner fa-pulse"></i> Sending...';
 
             try {
-                const res = await fetch(`http://localhost:5000/api/tickets/${ticketId}/reply`, {
+                const res = await fetch(`https://tamyokiy-backend.onrender.com/api/tickets/${ticketId}/reply`, {
                     method: 'POST',
                     headers: {
                         'Content-Type': 'application/json',

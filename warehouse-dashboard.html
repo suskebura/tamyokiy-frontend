@@ -364,6 +364,7 @@
             .quick-receive .input-group { flex-direction: column; }
         }
     </style>
+    <script src="js/config.js"></script>
 </head>
 <body>
     <div class="mouse-glow" id="mouseGlow"></div>
@@ -506,7 +507,7 @@
 
         async function loadStats() {
             try {
-                const res = await fetch('http://localhost:5000/api/warehouse/stats', {
+                const res = await fetch('https://tamyokiy-backend.onrender.com/api/warehouse/stats', {
                     headers: { 'Authorization': `Bearer ${token}` }
                 });
                 const data = await res.json();
@@ -524,7 +525,7 @@
 
         async function loadWarehouses() {
             try {
-                const res = await fetch('http://localhost:5000/api/warehouse/warehouses', {
+                const res = await fetch('https://tamyokiy-backend.onrender.com/api/warehouse/warehouses', {
                     headers: { 'Authorization': `Bearer ${token}` }
                 });
                 const data = await res.json();
@@ -570,7 +571,7 @@
 
         async function loadWarehouseSelect() {
             try {
-                const res = await fetch('http://localhost:5000/api/warehouse/warehouses', {
+                const res = await fetch('https://tamyokiy-backend.onrender.com/api/warehouse/warehouses', {
                     headers: { 'Authorization': `Bearer ${token}` }
                 });
                 const data = await res.json();
@@ -589,13 +590,13 @@
             if (!warehouseId) { showToast('Select a warehouse', 'error'); return; }
             
             try {
-                const whRes = await fetch(`http://localhost:5000/api/warehouse/warehouses/${warehouseId}`, {
+                const whRes = await fetch(`https://tamyokiy-backend.onrender.com/api/warehouse/warehouses/${warehouseId}`, {
                     headers: { 'Authorization': `Bearer ${token}` }
                 });
                 const whData = await whRes.json();
                 if (!whData.success) { showToast('Warehouse not found', 'error'); return; }
                 
-                const res = await fetch('http://localhost:5000/api/warehouse/inventory/receive', {
+                const res = await fetch('https://tamyokiy-backend.onrender.com/api/warehouse/inventory/receive', {
                     method: 'POST',
                     headers: {
                         'Content-Type': 'application/json',
@@ -660,7 +661,7 @@
                     close: document.getElementById('whClose').value
                 }
             };
-            const url = editId ? `http://localhost:5000/api/warehouse/warehouses/${editId}` : 'http://localhost:5000/api/warehouse/warehouses';
+            const url = editId ? `https://tamyokiy-backend.onrender.com/api/warehouse/warehouses/${editId}` : 'https://tamyokiy-backend.onrender.com/api/warehouse/warehouses';
             const method = editId ? 'PUT' : 'POST';
             try {
                 const res = await fetch(url, {
@@ -681,7 +682,7 @@
 
         async function editWarehouse(warehouseId) {
             try {
-                const res = await fetch(`http://localhost:5000/api/warehouse/warehouses/${warehouseId}`, {
+                const res = await fetch(`https://tamyokiy-backend.onrender.com/api/warehouse/warehouses/${warehouseId}`, {
                     headers: { 'Authorization': `Bearer ${token}` }
                 });
                 const data = await res.json();
@@ -708,7 +709,7 @@
         async function deleteWarehouse(warehouseId) {
             if (!confirm('Delete this warehouse?')) return;
             try {
-                const res = await fetch(`http://localhost:5000/api/warehouse/warehouses/${warehouseId}`, {
+                const res = await fetch(`https://tamyokiy-backend.onrender.com/api/warehouse/warehouses/${warehouseId}`, {
                     method: 'DELETE',
                     headers: { 'Authorization': `Bearer ${token}` }
                 });
